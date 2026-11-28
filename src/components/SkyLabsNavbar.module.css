@@ -188,9 +188,26 @@
   border-radius: 2px;
 }
 
-.navLink:hover::after,
-.navLinkActive::after {
+.navLink:hover::after {
   width: 100%;
+}
+
+.navLinkActive::after {
+  display: none;
+}
+
+.navActiveIndicator {
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #ffffff;
+  border-radius: 2px;
+}
+
+:global([data-theme="light"]) .navActiveIndicator {
+  background-color: #111111;
 }
 
 /* Theme Toggle Link matching .navLink styling with zero icons */

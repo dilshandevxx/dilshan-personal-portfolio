@@ -3,7 +3,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { SkyLabsNavbar } from "@/components/SkyLabsNavbar";
 import MainFooter from "@/components/MainFooter";
 import { ProjectCard } from "@/components/ProjectCard";
@@ -132,7 +132,14 @@ export default function ProjectsPage() {
                   onClick={() => setSelectedCategory(cat)}
                   className={`${styles.filterTab} ${isActive ? styles.filterTabActive : ""}`}
                 >
-                  {cat}
+                  <span>{cat}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="projectFilterActiveLine"
+                      className={styles.filterTabIndicator}
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    />
+                  )}
                 </button>
               );
             })}
@@ -154,16 +161,18 @@ export default function ProjectsPage() {
               </button>
             </div>
           ) : (
-            <div className={styles.projectsGrid}>
-              {filteredProjects.map((project, idx) => (
-                <ProjectCard
-                  key={project.id || project.slug}
-                  project={convertArticleToProject(project)}
-                  index={idx}
-                  config={cardConfig}
-                />
-              ))}
-            </div>
+            <motion.div layout className={styles.projectsGrid}>
+              <AnimatePresence mode="popLayout">
+                {filteredProjects.map((project, idx) => (
+                  <ProjectCard
+                    key={project.id || project.slug}
+                    project={convertArticleToProject(project)}
+                    index={idx}
+                    config={cardConfig}
+                  />
+                ))}
+              </AnimatePresence>
+            </motion.div>
           )}
         </section>
       </main>

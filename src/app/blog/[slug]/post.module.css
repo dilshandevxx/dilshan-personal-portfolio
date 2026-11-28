@@ -199,3 +199,39 @@
   font-family: var(--font-mono, monospace);
   font-size: 0.8rem;
 }
+
+/* Light Mode Overrides */
+:global([data-theme="light"]) .articleContainer {
+  color: #272421;
+}
+
+:global([data-theme="light"]) .topNav,
+:global([data-theme="light"]) .footerArea {
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+:global([data-theme="light"]) .postTitle,
+:global([data-theme="light"]) .contentHeading {
+  color: #111111;
+}
+
+:global([data-theme="light"]) .postSubtitle,
+:global([data-theme="light"]) .authorBio {
+  color: #5e5953;
+}
+
+:global([data-theme="light"]) .contentArea {
+  color: #272421;
+}
+
+:global([data-theme="light"]) .tagPill,
+:global([data-theme="light"]) .codeBlock,
+:global([data-theme="light"]) .authorBox {
+  background-color: #ffffff;
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #272421;
+}
+
+:global([data-theme="light"]) .backLink:hover {
+  color: #111111;
+}

@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Project, projectsList, getProjectThumbnail, FALLBACK_THUMBNAILS } from "@/data/projects";
 import { SkyLabsNavbar } from "@/components/SkyLabsNavbar";
 import MainFooter from "@/components/MainFooter";
+import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 import { enrichProject, EnrichedProject } from "@/lib/projectEnricher";
 import { GeometricBadge, GeometricBadgeType } from "@/components/project-details/GeometricBadge";
 import { GithubIcon } from "@/components/SocialIcons";
@@ -113,6 +114,7 @@ export function ProjectDetailView({
 
   return (
     <div className={styles.pageRoot}>
+      <ReadingProgressBar />
       {/* 1. Global Navigation Bar */}
       <SkyLabsNavbar activeTab="projects" />
 

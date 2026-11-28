@@ -41,23 +41,32 @@
 }
 
 .seeAllLink {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-family: var(--font-display, "Plus Jakarta Sans", "Inter", sans-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #9da3af;
+  color: #ffffff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0;
+  padding: 0.6rem 1.35rem;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  transition: color 0.2s ease, gap 0.2s ease;
+  gap: 0.55rem;
+  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              color 0.2s ease,
+              border-color 0.2s ease,
+              transform 0.2s ease;
   white-space: nowrap;
 }
 
 .seeAllLink:hover {
-  color: #ffffff;
-  gap: 0.65rem;
+  background-color: #ff8bd2;
+  color: #000000;
+  border-color: #ff8bd2;
+  transform: translateY(-1px);
 }
 
 .arrowIcon {
@@ -204,11 +213,14 @@
 }
 
 :global([data-theme="light"]) .seeAllLink {
-  color: #5e5953;
+  color: #111111;
+  border-color: rgba(0, 0, 0, 0.2);
 }
 
 :global([data-theme="light"]) .seeAllLink:hover {
-  color: #111111;
+  background-color: #ff8bd2;
+  color: #000000;
+  border-color: #ff8bd2;
 }
 
 :global([data-theme="light"]) .cardLink {

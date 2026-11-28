@@ -11,9 +11,9 @@ export const metadata = {
 
 export default function BlogPage() {
   return (
-    <div style={{ backgroundColor: "#111111", minHeight: "100vh", width: "100%" }}>
+    <div className="themedPageShell">
       <SkyLabsNavbar />
-      <div style={{ maxWidth: "1040px", margin: "0 auto", padding: "7rem 1.5rem 5rem" }}>
+      <div style={{ flex: 1, maxWidth: "1040px", width: "100%", margin: "0 auto", padding: "7rem 1.5rem 5rem", boxSizing: "border-box" }}>
         <BlogFeed />
       </div>
       <MainFooter />

@@ -22,7 +22,7 @@ export default function ResumeRoutePage() {
   };
 
   return (
-    <div style={{ backgroundColor: '#111111', minHeight: '100vh', width: '100%' }}>
+    <div className="themedPageShell">
       <SkyLabsNavbar />
       <div className={styles.cvWrapper}>
         {/* ------------------------------------------------------------- */}

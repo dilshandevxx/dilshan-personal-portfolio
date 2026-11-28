@@ -215,29 +215,35 @@
   line-height: 1.55;
 }
 
-/* Sleek Minimalist Submit Button */
+/* Signature Sharp Submit Button (Matches Navbar CTA) */
 .submitBtn {
   width: 100%;
-  background-color: #ffffff;
-  color: #111111;
+  background-color: #ff8bd2;
+  color: #000000;
   border: none;
-  border-radius: 10px;
-  padding: 0.95rem 1.5rem;
-  font-family: var(--font-display, "Plus Jakarta Sans", sans-serif);
+  border-radius: 0;
+  padding: 0.9rem 1.75rem;
+  min-height: 46px;
+  font-family: var(--font-display, "Plus Jakarta Sans", "Inter", sans-serif);
   font-size: 0.92rem;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 2px 12px rgba(255, 139, 210, 0.3);
+  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.2s ease;
   margin-top: 0.4rem;
 }
 
 .submitBtn:hover:not(:disabled) {
-  background-color: #e4e4e7;
+  background-color: #ff70c7;
   transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgba(255, 139, 210, 0.45);
 }
 
 .submitArrow {
@@ -303,13 +309,14 @@
 .resetBtn {
   margin-top: 0.75rem;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 8px;
-  padding: 0.6rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0;
+  padding: 0.65rem 1.5rem;
   color: #ffffff;
-  font-family: var(--font-body, "Inter", sans-serif);
-  font-size: 0.84rem;
-  font-weight: 500;
+  font-family: var(--font-display, "Plus Jakarta Sans", "Inter", sans-serif);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -440,10 +447,22 @@
 }
 
 :global([data-theme="light"]) .submitBtn {
-  background-color: #111111;
-  color: #ffffff;
+  background-color: #ff8bd2;
+  color: #000000;
+  box-shadow: 0 2px 12px rgba(255, 139, 210, 0.35);
 }
 
 :global([data-theme="light"]) .submitBtn:hover:not(:disabled) {
-  background-color: #272421;
+  background-color: #ff70c7;
+  box-shadow: 0 4px 18px rgba(255, 139, 210, 0.5);
+}
+
+:global([data-theme="light"]) .resetBtn {
+  color: #111111;
+  border-color: rgba(0, 0, 0, 0.22);
+}
+
+:global([data-theme="light"]) .resetBtn:hover {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: #111111;
 }

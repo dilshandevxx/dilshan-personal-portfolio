@@ -4728,3 +4728,71 @@ html[data-portfolio-theme="light"] body {
     transform: translateX(0);
   }
 }
+
+/* Unified Theme-Aware Page Shell for Standalone Routes (/blog, /notes, /guides, /resume, 404) */
+.themedPageShell {
+  background-color: #111111;
+  color: #ffffff;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+[data-theme="light"] .themedPageShell {
+  background-color: #f9f7f2;
+  color: #111111;
+}
+
+.themedHeading {
+  color: #ffffff;
+}
+
+[data-theme="light"] .themedHeading {
+  color: #111111;
+}
+
+.themedMutedText {
+  color: #9da4ae;
+}
+
+[data-theme="light"] .themedMutedText {
+  color: #5e5953;
+}
+
+.themedSecondaryBtn {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  background: transparent;
+  font-family: var(--font-display, "Plus Jakarta Sans", "Inter", sans-serif);
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+  padding: 0.7rem 1.85rem;
+  min-width: 165px;
+  height: 44px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border-radius: 0;
+  transition: all 0.2s ease;
+}
+
+.themedSecondaryBtn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+[data-theme="light"] .themedSecondaryBtn {
+  border-color: rgba(0, 0, 0, 0.24);
+  color: #111111;
+}
+
+[data-theme="light"] .themedSecondaryBtn:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+  border-color: #111111;
+}

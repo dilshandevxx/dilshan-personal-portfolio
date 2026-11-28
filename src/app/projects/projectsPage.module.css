@@ -191,8 +191,7 @@
   font-weight: 600;
 }
 
-.filterTabActive::after {
-  content: "";
+.filterTabIndicator {
   position: absolute;
   bottom: -0.8rem;
   left: 0;
@@ -200,6 +199,10 @@
   height: 2px;
   background-color: #ffffff;
   border-radius: 1px;
+}
+
+:global([data-theme="light"]) .filterTabIndicator {
+  background-color: #111111;
 }
 
 /* 3. 3-Column Modern Rounded Card Grid matching reference */
@@ -481,18 +484,23 @@
 
 .resetBtn {
   margin-top: 1rem;
-  padding: 0.55rem 1.25rem;
-  border-radius: 9999px;
-  background-color: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #ffffff;
+  padding: 0.65rem 1.75rem;
+  border-radius: 0;
+  background-color: #ff8bd2;
+  border: none;
+  color: #000000;
+  font-family: var(--font-display, "Plus Jakarta Sans", "Inter", sans-serif);
   font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   cursor: pointer;
-  transition: all 0.2s ease;
+  box-shadow: 0 2px 12px rgba(255, 139, 210, 0.3);
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .resetBtn:hover {
-  background-color: rgba(255, 255, 255, 0.14);
+  background-color: #ff70c7;
+  transform: translateY(-1px);
 }
 
 /* =========================================================================
@@ -588,11 +596,11 @@
 }
 
 :global([data-theme="light"]) .resetBtn {
-  background-color: rgba(0, 0, 0, 0.06);
-  border-color: rgba(0, 0, 0, 0.12);
-  color: #111111;
+  background-color: #ff8bd2;
+  border: none;
+  color: #000000;
 }
 
 :global([data-theme="light"]) .resetBtn:hover {
-  background-color: rgba(0, 0, 0, 0.1);
+  background-color: #ff70c7;
 }

@@ -72,28 +72,32 @@
   margin-top: clamp(2.5rem, 4.5vw, 3.5rem);
 }
 
-/* Neon Lime-Green Action Button */
+/* Sharp Pink Signature Action Button (Matches Navbar CTA) */
 .aboutButton {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.55rem;
-  background-color: #a3e635;
-  /* Vibrant neon lime green */
+  background-color: #ff8bd2;
   color: #000000;
-  border: 1px solid #a3e635;
-  border-radius: 4px;
-  padding: 0.85rem 2.15rem;
-  font-family: var(--font-mono, "Google Sans Code", monospace);
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  border: none;
+  border-radius: 0;
+  padding: 0.72rem 2.25rem;
+  min-width: 175px;
+  height: 44px;
+  box-sizing: border-box;
+  font-family: var(--font-display, "Plus Jakarta Sans", "Inter", -apple-system, sans-serif);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   text-decoration: none;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.2s ease;
   cursor: pointer;
   user-select: none;
   white-space: nowrap;
-  box-shadow: 0 4px 20px rgba(163, 230, 53, 0.35);
+  box-shadow: 0 2px 12px rgba(255, 139, 210, 0.3);
 }
 
 .buttonArrow {
@@ -101,10 +105,13 @@
 }
 
 .aboutButton:hover {
-  background-color: #bef264;
-  border-color: #bef264;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(163, 230, 53, 0.55);
+  background-color: #ff70c7;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgba(255, 139, 210, 0.45);
+}
+
+.aboutButton:active {
+  transform: translateY(0);
 }
 
 .aboutButton:hover .buttonArrow {
@@ -112,7 +119,7 @@
 }
 
 .aboutButton:focus-visible {
-  outline: 2px solid #a3e635;
+  outline: 2px solid #ff8bd2;
   outline-offset: 4px;
 }
 

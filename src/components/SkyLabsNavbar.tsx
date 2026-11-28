@@ -104,15 +104,18 @@ export function SkyLabsNavbar({ activeTab }: SkyLabsNavbarProps) {
       <div className={styles.navContainer}>
         {/* Left Column: Brand Wordmark with Paw Print Theme Toggle */}
         <div className={styles.brandGroup}>
-          <button
+          <motion.button
             type="button"
             onClick={toggleTheme}
             className={styles.pawThemeToggleBtn}
             aria-label={theme === "light" ? "Switch to Night mode" : "Switch to Light mode"}
             title={theme === "light" ? "Switch to Night mode" : "Switch to Light mode"}
+            whileHover={{ scale: 1.08, rotate: -6 }}
+            whileTap={{ scale: 0.88, rotate: 12 }}
+            transition={{ type: "spring", stiffness: 500, damping: 24 }}
           >
             <IoPaw className={styles.brandPawIcon} aria-hidden="true" />
-          </button>
+          </motion.button>
           <Link href="/" className={styles.brandTextLink} title="Dilshan Works">
             <span className={styles.brandWordmark}>Dilshan Works</span>
           </Link>
@@ -130,6 +133,13 @@ export function SkyLabsNavbar({ activeTab }: SkyLabsNavbarProps) {
               }`}
             >
               EXPERTISE
+              {(activeTab === "services" || activeTab === "expertise") && (
+                <motion.span
+                  layoutId="navbarActiveLine"
+                  className={styles.navActiveIndicator}
+                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                />
+              )}
             </Link>
             <Link
               href="/projects"
@@ -140,6 +150,13 @@ export function SkyLabsNavbar({ activeTab }: SkyLabsNavbarProps) {
               }`}
             >
               WORKS
+              {(activeTab === "projects" || activeTab === "works" || pathname.startsWith("/projects")) && (
+                <motion.span
+                  layoutId="navbarActiveLine"
+                  className={styles.navActiveIndicator}
+                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                />
+              )}
             </Link>
             <Link
               href="/about"
@@ -150,6 +167,13 @@ export function SkyLabsNavbar({ activeTab }: SkyLabsNavbarProps) {
               }`}
             >
               ABOUT
+              {(activeTab === "about" || pathname === "/about") && (
+                <motion.span
+                  layoutId="navbarActiveLine"
+                  className={styles.navActiveIndicator}
+                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                />
+              )}
             </Link>
           </nav>
 

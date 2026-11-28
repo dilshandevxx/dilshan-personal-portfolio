@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { IoPaw } from "react-icons/io5";
 import { useTheme } from "@/components/ThemeContext";
@@ -16,6 +16,13 @@ export default function HeroSkyLabs() {
   const [ctaText, setCtaText] = useState("Say Hello");
   const [ctaUrl, setCtaUrl] = useState("mailto:dilshan.devxx@gmail.com");
   const { theme, toggleTheme } = useTheme();
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const bannerScale = useTransform(scrollYProgress, [0, 1], [1, 1.03]);
+  const bannerY = useTransform(scrollYProgress, [0, 1], [0, -24]);
 
   useEffect(() => {
     async function loadSettings() {
@@ -147,7 +154,7 @@ export default function HeroSkyLabs() {
   };
 
   return (
-    <section className={styles.heroSection} aria-label="Hero">
+    <section ref={heroRef} className={styles.heroSection} aria-label="Hero">
       {/* 1. Minimalist Top Navbar (Matching Exact Reference Image) */}
       <header
         className={`${styles.navHeader} ${!navVisible && !menuOpen ? styles.navHidden : ""
@@ -156,15 +163,18 @@ export default function HeroSkyLabs() {
         <div className={styles.navContainer}>
           {/* Brand Wordmark with Paw Print Theme Toggle */}
           <div className={styles.brandGroup}>
-            <button
+            <motion.button
               type="button"
               onClick={toggleTheme}
               className={styles.pawThemeToggleBtn}
               aria-label={theme === "light" ? "Switch to Night mode" : "Switch to Light mode"}
               title={theme === "light" ? "Switch to Night mode" : "Switch to Light mode"}
+              whileHover={{ scale: 1.08, rotate: -6 }}
+              whileTap={{ scale: 0.88, rotate: 12 }}
+              transition={{ type: "spring", stiffness: 500, damping: 24 }}
             >
               <IoPaw className={styles.brandPawIcon} aria-hidden="true" />
-            </button>
+            </motion.button>
             <Link href="/" className={styles.brandTextLink} title="Dilshan Works">
               <span className={styles.brandWordmark}>Dilshan Works</span>
             </Link>
@@ -180,6 +190,13 @@ export default function HeroSkyLabs() {
                   }`}
               >
                 EXPERTISE
+                {activeSection === "skills" && (
+                  <motion.span
+                    layoutId="heroNavActiveLine"
+                    className={styles.navActiveIndicator}
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                  />
+                )}
               </a>
               <Link
                 href="/projects"
@@ -187,6 +204,13 @@ export default function HeroSkyLabs() {
                   }`}
               >
                 WORKS
+                {activeSection === "projects" && (
+                  <motion.span
+                    layoutId="heroNavActiveLine"
+                    className={styles.navActiveIndicator}
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                  />
+                )}
               </Link>
               <Link
                 href="/about"
@@ -194,6 +218,13 @@ export default function HeroSkyLabs() {
                   }`}
               >
                 ABOUT
+                {activeSection === "about-me" && (
+                  <motion.span
+                    layoutId="heroNavActiveLine"
+                    className={styles.navActiveIndicator}
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                  />
+                )}
               </Link>
             </nav>
 
@@ -304,25 +335,41 @@ export default function HeroSkyLabs() {
       {/* 2. Main Hero Content — Left-Aligned Headline Matching Reference */}
       <div className={styles.heroContent}>
         <div className={styles.container}>
-          <motion.h1
-            className={styles.displayHeadline}
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <span className={styles.headlineRow}>Built with rigor.</span>
-            <span className={styles.headlineRow}>Designed for demanding scale.</span>
-          </motion.h1>
+          <h1 className={styles.displayHeadline}>
+            <span className={styles.headlineMask}>
+              <motion.span
+                className={styles.headlineRow}
+                initial={{ y: "105%", opacity: 0 }}
+                animate={{ y: "0%", opacity: 1 }}
+                transition={{ duration: 0.78, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+              >
+                Built with rigor.
+              </motion.span>
+            </span>
+            <span className={styles.headlineMask}>
+              <motion.span
+                className={styles.headlineRow}
+                initial={{ y: "105%", opacity: 0 }}
+                animate={{ y: "0%", opacity: 1 }}
+                transition={{ duration: 0.78, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              >
+                Designed for demanding scale.
+              </motion.span>
+            </span>
+          </h1>
         </div>
 
         {/* 3. Cinematic Looping Banner Video (Retained as Requested) */}
         <motion.div
           className={styles.bannerContainer}
-          initial={{ opacity: 0, y: 35 }}
+          initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.85, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className={styles.bannerFrame}>
+          <motion.div
+            className={styles.bannerFrame}
+            style={{ scale: bannerScale, y: bannerY }}
+          >
             <video
               className={styles.bannerVideo}
               autoPlay
@@ -338,7 +385,7 @@ export default function HeroSkyLabs() {
               <source src="/videos/hero.mp4" type="video/mp4" />
             </video>
             <div className={styles.bannerOverlay} />
-          </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>

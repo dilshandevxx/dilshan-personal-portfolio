@@ -5,6 +5,7 @@ import { siteConfig } from '@/data/content';
 import { postsData } from '@/data/notes';
 import { SkyLabsNavbar } from '@/components/SkyLabsNavbar';
 import MainFooter from '@/components/MainFooter';
+import { ReadingProgressBar } from '@/components/ReadingProgressBar';
 import { ArrowLeft, Bookmark } from 'lucide-react';
 import styles from './post.module.css';
 
@@ -92,7 +93,8 @@ export default async function BlogPostPage({ params }: PageProps) {
   };
 
   return (
-    <div style={{ backgroundColor: '#111111', minHeight: '100vh', width: '100%', paddingTop: '6.5rem' }}>
+    <div className="themedPageShell" style={{ paddingTop: '6.5rem' }}>
+      <ReadingProgressBar />
       <SkyLabsNavbar />
       <article className={styles.articleContainer}>
         {/* Top Navigation / Breadcrumbs */}

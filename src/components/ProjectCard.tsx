@@ -100,13 +100,16 @@ export function ProjectCard({
 
   return (
     <motion.article
+      layout
       className={`${styles.card} ${className || ""}`}
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.97 }}
       viewport={{ once: true, margin: "-30px" }}
       transition={{
+        layout: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
         duration: 0.45,
-        delay: Math.min(index * 0.05, 0.3),
+        delay: Math.min(index * 0.04, 0.25),
         ease: [0.16, 1, 0.3, 1],
       }}
     >
