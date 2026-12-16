@@ -376,7 +376,6 @@ export default function HeroSkyLabs() {
               loop
               muted
               playsInline
-              poster="/images/hero_phone_flare.jpg"
             >
               <source
                 src="https://res.cloudinary.com/dqfcsavwj/video/upload/v1782389244/hero-video_dimbpq.webm"
