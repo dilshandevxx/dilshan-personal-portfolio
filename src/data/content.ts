@@ -38,7 +38,7 @@ export const expertise = [
 // Each project plan uses its repository name as its permanent portfolio slug.
 function projectPlan(plan: Pick<Project,
   "slug" | "title" | "category" | "additionalCategories" | "imageAlt" | "description" | "longDescription" |
-  "architecture" | "highlights" | "challenges" | "tags"
+  "architecture" | "highlights" | "challenges" | "tags" | "cardCover"
 >): Project {
   return {
     ...plan,
@@ -53,11 +53,15 @@ function projectPlan(plan: Pick<Project,
   };
 }
 
-// Current portfolio entries shared by the homepage, project catalog and résumé.
+// Card photos are separate from the diagrams on individual project pages.
 // BEGIN portfolio projects
 export const portfolioProjects: Project[] = [
   {
     slug: "production-rag-platform",
+    cardCover: {
+      src: "/images/projects/covers/production-rag-platform.webp",
+      alt: "A dark teal reference book fans open around a red ribbon bookmark.",
+    },
     title: "Production RAG Platform",
     category: "AI/ML",
     additionalCategories: ["Backend"],
@@ -129,6 +133,10 @@ export const portfolioProjects: Project[] = [
   },
   {
     slug: "foodlence-backend",
+    cardCover: {
+      src: "/images/projects/covers/foodlence-backend.webp",
+      alt: "A phone frames a blood orange among slices of fresh citrus.",
+    },
     title: "FoodLence Backend",
     category: "Backend",
     additionalCategories: ["AI/ML"],
@@ -210,6 +218,10 @@ export const portfolioProjects: Project[] = [
   },
   {
     slug: "business-idea-generator",
+    cardCover: {
+      src: "/images/projects/covers/business-idea-generator.webp",
+      alt: "An orange paper starburst unfolds from a yellow notebook.",
+    },
     title: "IdeaSpark",
     category: "Full-Stack",
     additionalCategories: ["AI/ML"],
@@ -277,6 +289,10 @@ export const portfolioProjects: Project[] = [
   },
   {
     slug: "familycare-eldercare-system",
+    cardCover: {
+      src: "/images/projects/covers/familycare-eldercare-system.webp",
+      alt: "An older hand rests on a younger hand beside a sunlit window.",
+    },
     title: "FamilyCare",
     date: "Existing",
     category: "Full-Stack",
@@ -330,6 +346,10 @@ export const portfolioProjects: Project[] = [
   },
   {
     slug: "distributed-llm-inference-platform",
+    cardCover: {
+      src: "/images/projects/covers/distributed-llm-inference-platform.webp",
+      alt: "Copper light catches the cooling fins of three parallel heat sinks.",
+    },
     title: "Distributed LLM Inference Platform",
     date: "Roadmap",
     category: "AI/ML",
@@ -377,6 +397,10 @@ export const portfolioProjects: Project[] = [
   },
   projectPlan({
     slug: "ledgersync-reconciliation-platform",
+    cardCover: {
+      src: "/images/projects/covers/ledgersync-reconciliation-platform.webp",
+      alt: "A receipt curves around two stacks of coins and a burgundy payment card.",
+    },
     title: "LedgerSync",
     category: "E-commerce",
     additionalCategories: ["Backend"],
@@ -394,6 +418,10 @@ export const portfolioProjects: Project[] = [
   }),
   projectPlan({
     slug: "docuflow-intelligent-document-processing",
+    cardCover: {
+      src: "/images/projects/covers/docuflow-intelligent-document-processing.webp",
+      alt: "Coral paper feeds through a compact document scanner.",
+    },
     title: "DocuFlow AI",
     category: "AI/ML",
     additionalCategories: ["Backend"],
@@ -411,6 +439,10 @@ export const portfolioProjects: Project[] = [
   }),
   projectPlan({
     slug: "routewise-logistics-optimization",
+    cardCover: {
+      src: "/images/projects/covers/routewise-logistics-optimization.webp",
+      alt: "A yellow delivery van follows a winding road through a forest.",
+    },
     title: "RouteWise",
     category: "Logistics",
     additionalCategories: ["Full-Stack"],
@@ -428,6 +460,10 @@ export const portfolioProjects: Project[] = [
   }),
   projectPlan({
     slug: "demandiq-retail-forecasting-platform",
+    cardCover: {
+      src: "/images/projects/covers/demandiq-retail-forecasting-platform.webp",
+      alt: "A small metal shopping cart holds a pile of lemons.",
+    },
     title: "DemandIQ",
     category: "E-commerce",
     additionalCategories: ["AI/ML"],
@@ -445,6 +481,10 @@ export const portfolioProjects: Project[] = [
   }),
   projectPlan({
     slug: "releasepilot-progressive-delivery",
+    cardCover: {
+      src: "/images/projects/covers/releasepilot-progressive-delivery.webp",
+      alt: "A yellow paper plane leads four white planes in formation.",
+    },
     title: "ReleasePilot",
     category: "DevOps",
     imageAlt: "A rollout branches between two versions of a service.",
@@ -461,6 +501,10 @@ export const portfolioProjects: Project[] = [
   }),
   projectPlan({
     slug: "inspectai-industrial-quality-inspection",
+    cardCover: {
+      src: "/images/projects/covers/inspectai-industrial-quality-inspection.webp",
+      alt: "A magnifying glass reveals a loose thread in red woven fabric.",
+    },
     title: "InspectAI",
     category: "AI/ML",
     imageAlt: "Fabric samples pass through visual inspection and review.",
@@ -477,6 +521,10 @@ export const portfolioProjects: Project[] = [
   }),
   projectPlan({
     slug: "voicedesk-multilingual-support-ai",
+    cardCover: {
+      src: "/images/projects/covers/voicedesk-multilingual-support-ai.webp",
+      alt: "A cream call headset and its coiled cable rest on a pink surface.",
+    },
     title: "VoiceDesk AI",
     category: "AI/ML",
     imageAlt: "Audio from a headset becomes a transcript for review.",
@@ -493,6 +541,10 @@ export const portfolioProjects: Project[] = [
   }),
   projectPlan({
     slug: "tenantcore-enterprise-saas",
+    cardCover: {
+      src: "/images/projects/covers/tenantcore-enterprise-saas.webp",
+      alt: "A key hangs in the open door of a row of green lockers.",
+    },
     title: "TenantCore",
     category: "SaaS",
     additionalCategories: ["Backend"],
@@ -510,6 +562,10 @@ export const portfolioProjects: Project[] = [
   }),
   projectPlan({
     slug: "buildforge-ci-optimization",
+    cardCover: {
+      src: "/images/projects/covers/buildforge-ci-optimization.webp",
+      alt: "A removed keycap reveals the switch in a small mechanical keyboard.",
+    },
     title: "BuildForge",
     category: "DevOps",
     imageAlt: "Code changes feed a test runner and a results checklist.",
@@ -526,6 +582,10 @@ export const portfolioProjects: Project[] = [
   }),
   projectPlan({
     slug: "dispatchos-field-service-platform",
+    cardCover: {
+      src: "/images/projects/covers/dispatchos-field-service-platform.webp",
+      alt: "An open orange toolbox holds neatly arranged field service tools.",
+    },
     title: "DispatchOS",
     category: "Logistics",
     additionalCategories: ["Full-Stack"],
@@ -543,6 +603,10 @@ export const portfolioProjects: Project[] = [
   }),
   projectPlan({
     slug: "cloudport-enterprise-deployment-toolkit",
+    cardCover: {
+      src: "/images/projects/covers/cloudport-enterprise-deployment-toolkit.webp",
+      alt: "An orange network cable connects to a compact silver server.",
+    },
     title: "CloudPort",
     category: "DevOps",
     imageAlt: "A deployment package moves through a cloud to a server.",
@@ -559,6 +623,10 @@ export const portfolioProjects: Project[] = [
   }),
   projectPlan({
     slug: "streampulse-iot-monitoring-platform",
+    cardCover: {
+      src: "/images/projects/covers/streampulse-iot-monitoring-platform.webp",
+      alt: "A temperature sensor rests against blocks of melting ice.",
+    },
     title: "StreamPulse",
     category: "IoT",
     additionalCategories: ["Data Engineering"],
@@ -576,6 +644,10 @@ export const portfolioProjects: Project[] = [
   }),
   projectPlan({
     slug: "contractlens-ai-contract-intelligence",
+    cardCover: {
+      src: "/images/projects/covers/contractlens-ai-contract-intelligence.webp",
+      alt: "A glass lens magnifies a red mark on a document beside a fountain pen.",
+    },
     title: "ContractLens",
     category: "AI/ML",
     imageAlt: "A magnifier links a contract to its renewal calendar.",
@@ -592,6 +664,10 @@ export const portfolioProjects: Project[] = [
   }),
   projectPlan({
     slug: "experimenthub-feature-experimentation",
+    cardCover: {
+      src: "/images/projects/covers/experimenthub-feature-experimentation.webp",
+      alt: "A round red cup and a square blue cup hold two servings of espresso.",
+    },
     title: "ExperimentHub",
     category: "Data Engineering",
     additionalCategories: ["E-commerce"],

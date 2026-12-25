@@ -67,6 +67,7 @@ export interface ProjectSectionConfig {
 
 export interface Project {
   additionalCategories?: PortfolioCategory[];
+  cardCover?: { src: string; alt: string };
   imageAlt?: string;
   evidence?: { label: string; text: string; url: string };
   resume?: string;
@@ -103,6 +104,14 @@ export interface Project {
 
   // Visible sections toggle
   sectionConfig?: ProjectSectionConfig;
+}
+
+export const DEFAULT_PROJECT_LINK_COLOR = "#ffadd9";
+
+// Older CMS settings saved the former sky blue as an explicit color.
+export function projectLinkColor(value?: string) {
+  const color = value?.trim();
+  return !color || color.toLowerCase() === "#38bdf8" ? DEFAULT_PROJECT_LINK_COLOR : color;
 }
 
 export const PROJECT_THUMBNAILS: Record<string, string> = {

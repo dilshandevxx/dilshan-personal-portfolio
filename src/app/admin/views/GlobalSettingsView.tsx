@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import styles from "../admin.module.css";
 import { CMSGlobalSettings, DEFAULT_GLOBAL_SETTINGS } from "@/services/cmsDataStore";
+import { DEFAULT_PROJECT_LINK_COLOR, projectLinkColor } from "@/data/projects";
 
 interface GlobalSettingsViewProps {
   initialSubTab?: "nav" | "branding" | "social" | "footer" | "seo" | "cards";
@@ -767,7 +768,7 @@ export const GlobalSettingsView: React.FC<GlobalSettingsViewProps> = ({
                 <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.85rem", padding: "0.85rem", backgroundColor: "#141518", border: "1px solid #292b31", borderRadius: "8px" }}>
                   <input
                     type="color"
-                    value={formData.projectCardConfig?.actionLinksColor || "#38bdf8"}
+                    value={projectLinkColor(formData.projectCardConfig?.actionLinksColor)}
                     onChange={(e) =>
                       handleChange("projectCardConfig", {
                         ...(formData.projectCardConfig || DEFAULT_GLOBAL_SETTINGS.projectCardConfig!),
@@ -787,14 +788,14 @@ export const GlobalSettingsView: React.FC<GlobalSettingsViewProps> = ({
 
                   <input
                     type="text"
-                    value={formData.projectCardConfig?.actionLinksColor || "#38bdf8"}
+                    value={projectLinkColor(formData.projectCardConfig?.actionLinksColor)}
                     onChange={(e) =>
                       handleChange("projectCardConfig", {
                         ...(formData.projectCardConfig || DEFAULT_GLOBAL_SETTINGS.projectCardConfig!),
                         actionLinksColor: e.target.value,
                       })
                     }
-                    placeholder="#38bdf8"
+                    placeholder={DEFAULT_PROJECT_LINK_COLOR}
                     className={styles.input}
                     style={{ width: "110px", fontFamily: "var(--font-mono, monospace)", fontSize: "0.85rem", textAlign: "center" }}
                   />
@@ -803,7 +804,7 @@ export const GlobalSettingsView: React.FC<GlobalSettingsViewProps> = ({
                   <div style={{ display: "flex", alignItems: "center", gap: "0.45rem", marginLeft: "auto", flexWrap: "wrap" }}>
                     <span style={{ fontSize: "0.72rem", color: "#71717a", marginRight: "0.2rem" }}>Presets:</span>
                     {[
-                      { name: "Sky", color: "#38bdf8" },
+                      { name: "Blush", color: DEFAULT_PROJECT_LINK_COLOR },
                       { name: "Emerald", color: "#34d399" },
                       { name: "Indigo", color: "#818cf8" },
                       { name: "Amber", color: "#fbbf24" },
@@ -811,7 +812,7 @@ export const GlobalSettingsView: React.FC<GlobalSettingsViewProps> = ({
                       { name: "Purple", color: "#c084fc" },
                       { name: "White", color: "#f4f4f5" },
                     ].map((preset) => {
-                      const isActive = (formData.projectCardConfig?.actionLinksColor || "#38bdf8").toLowerCase() === preset.color.toLowerCase();
+                      const isActive = projectLinkColor(formData.projectCardConfig?.actionLinksColor).toLowerCase() === preset.color.toLowerCase();
                       return (
                         <button
                           key={preset.color}
@@ -988,7 +989,7 @@ export const GlobalSettingsView: React.FC<GlobalSettingsViewProps> = ({
                         {formData.projectCardConfig?.showArticleLink !== false && (
                           <span
                             style={{
-                              color: formData.projectCardConfig?.actionLinksColor || "#38bdf8",
+                              color: projectLinkColor(formData.projectCardConfig?.actionLinksColor),
                               textDecoration: "underline",
                               textUnderlineOffset: "3px",
                               cursor: "pointer",
@@ -1000,7 +1001,7 @@ export const GlobalSettingsView: React.FC<GlobalSettingsViewProps> = ({
                         {formData.projectCardConfig?.showDemoLink !== false && (
                           <span
                             style={{
-                              color: formData.projectCardConfig?.actionLinksColor || "#38bdf8",
+                              color: projectLinkColor(formData.projectCardConfig?.actionLinksColor),
                               textDecoration: "underline",
                               textUnderlineOffset: "3px",
                               cursor: "pointer",
@@ -1012,7 +1013,7 @@ export const GlobalSettingsView: React.FC<GlobalSettingsViewProps> = ({
                         {formData.projectCardConfig?.showSourceLink !== false && (
                           <span
                             style={{
-                              color: formData.projectCardConfig?.actionLinksColor || "#38bdf8",
+                              color: projectLinkColor(formData.projectCardConfig?.actionLinksColor),
                               textDecoration: "underline",
                               textUnderlineOffset: "3px",
                               cursor: "pointer",
@@ -1030,7 +1031,7 @@ export const GlobalSettingsView: React.FC<GlobalSettingsViewProps> = ({
                               border: "none",
                               padding: 0,
                               font: "inherit",
-                              color: formData.projectCardConfig?.actionLinksColor || "#38bdf8",
+                              color: projectLinkColor(formData.projectCardConfig?.actionLinksColor),
                               cursor: "pointer",
                               display: "inline-flex",
                               alignItems: "center",

@@ -28,7 +28,6 @@ export default function ProjectsClient() {
     showDemoLink: true,
     showSourceLink: true,
     showStackButton: true,
-    actionLinksColor: "#38bdf8",
   });
 
   useEffect(() => {

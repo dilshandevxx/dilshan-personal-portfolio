@@ -5,7 +5,7 @@
  * persistent client & API synchronization.
  */
 
-import { projectsList as initialProjectsList, Project, getProjectThumbnail } from "@/data/projects";
+import { projectsList as initialProjectsList, Project, getProjectThumbnail, DEFAULT_PROJECT_LINK_COLOR } from "@/data/projects";
 import { PROJECTS_DATA } from "@/data/projectsData";
 import { siteConfig } from "@/data/content";
 import { isSanityConfigured, sanityFetch, sanityMutate } from "@/sanity/client";
@@ -282,7 +282,7 @@ export const DEFAULT_GLOBAL_SETTINGS: CMSGlobalSettings = {
     showDemoLink: true,
     showSourceLink: true,
     showStackButton: true,
-    actionLinksColor: "#38bdf8",
+    actionLinksColor: DEFAULT_PROJECT_LINK_COLOR,
   },
 };
 

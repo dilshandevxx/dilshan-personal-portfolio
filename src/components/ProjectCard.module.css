@@ -39,7 +39,7 @@
 .imageFrame {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9.6;
+  aspect-ratio: 16 / 10;
   border-radius: 12px;
   overflow: hidden;
   background-color: #1a1b1f;
@@ -72,7 +72,7 @@
   font-weight: 500;
   line-height: 1.28;
   letter-spacing: -0.015em;
-  color: #f4f5f7;
+  color: #f2eee8;
   margin: 0;
   transition: color 0.2s ease;
 }
@@ -84,7 +84,7 @@
 }
 
 .cardInner:hover .titleLink {
-  color: #ffffff;
+  color: var(--project-accent, #ffadd9);
 }
 
 /* Keep status and categories below the illustration. */
@@ -96,7 +96,7 @@
   font-family: var(--font-body, "Inter", sans-serif);
   font-size: 0.8rem;
   font-weight: 400;
-  color: #b1b7bf;
+  color: #c4bfb8;
   letter-spacing: 0.01em;
   margin: 0;
 }
@@ -111,7 +111,7 @@
   font-family: var(--font-body, "Inter", sans-serif);
   font-size: 0.88rem;
   line-height: 1.55;
-  color: #9ca3af;
+  color: #b5b0aa;
   margin: 0;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -135,7 +135,7 @@
   font-family: var(--font-sans, "Inter", -apple-system, sans-serif);
   font-size: 0.88rem;
   font-weight: 500;
-  color: var(--action-color, #38bdf8);
+  color: var(--action-color, var(--project-accent, #ffadd9));
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
@@ -171,7 +171,7 @@
 }
 
 .stackToggleActive {
-  color: #818cf8;
+  text-decoration-thickness: 2px;
 }
 
 .toggleArrow {
@@ -195,8 +195,8 @@
 }
 
 .techPill {
-  background-color: #1f2128;
-  color: #cbd5e1;
+  background-color: #292724;
+  color: #e1dad1;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 4px;
   padding: 0.2rem 0.5rem;
@@ -207,8 +207,8 @@
 }
 
 .techPill:hover {
-  background-color: #272a33;
-  color: #ffffff;
+  background-color: #393532;
+  color: #f2eee8;
 }
 
 /* =========================================================================
@@ -251,7 +251,7 @@
 :global([data-theme="paper"]) .cardInner:hover .titleLink,
 :global([data-theme="sage"]) .cardInner:hover .titleLink,
 :global([data-theme="sandstone"]) .cardInner:hover .titleLink {
-  color: #15803d;
+  color: #813256;
 }
 
 :global([data-theme="light"]) .cardMeta,
@@ -272,7 +272,7 @@
 :global([data-theme="paper"]) .cardDesc,
 :global([data-theme="sage"]) .cardDesc,
 :global([data-theme="sandstone"]) .cardDesc {
-  color: #4b5563;
+  color: #554f49;
 }
 
 :global([data-theme="light"]) .actionsRow,
@@ -290,7 +290,7 @@
 :global([data-theme="paper"]) .stackToggleBtn,
 :global([data-theme="sage"]) .stackToggleBtn,
 :global([data-theme="sandstone"]) .stackToggleBtn {
-  color: #285676;
+  color: #813256;
 }
 
 :global([data-theme="light"]) .actionLink:hover,
@@ -315,7 +315,7 @@
 :global([data-theme="paper"]) .techPill,
 :global([data-theme="sage"]) .techPill,
 :global([data-theme="sandstone"]) .techPill {
-  background-color: #f1f5f9;
-  color: #334155;
-  border-color: #e2e8f0;
+  background-color: #f5f0ea;
+  color: #453e38;
+  border-color: #e3dbd1;
 }

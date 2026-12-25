@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Project, getProjectThumbnail } from "@/data/projects";
+import { type Project, getProjectThumbnail, projectLinkColor } from "@/data/projects";
 import { ProjectCardLayoutConfig } from "@/services/cmsDataStore";
 import { AnimatePresence, motion } from "framer-motion";
 import styles from "./ProjectCard.module.css";
@@ -44,7 +44,6 @@ export function ProjectCard({
       showDemoLink: true,
       showSourceLink: true,
       showStackButton: true,
-      actionLinksColor: "#38bdf8",
     };
   });
 
@@ -87,6 +86,10 @@ export function ProjectCard({
     index,
     project.coverImage
   );
+  // Keep custom CMS uploads ahead of the default editorial covers.
+  const cover = thumbnail === `/images/projects/${project.slug}.svg`
+    ? project.cardCover
+    : undefined;
 
   // Visibility flags based on Admin Panel configurations
   const showCategory = activeConfig.showCategory !== false && Boolean(project.category);
@@ -95,7 +98,7 @@ export function ProjectCard({
   const showDemo = !planned && activeConfig.showDemoLink !== false && Boolean(demoUrl);
   const showSource = activeConfig.showSourceLink !== false && Boolean(githubUrl);
   const showStack = activeConfig.showStackButton !== false && stack.length > 0;
-  const actionColor = activeConfig.actionLinksColor || "#38bdf8";
+  const actionColor = projectLinkColor(activeConfig.actionLinksColor);
 
   const hasAnyAction = showArticle || showDemo || showSource || showStack;
 
@@ -121,10 +124,10 @@ export function ProjectCard({
           aria-label={`View details for ${project.title}`}
         >
           <Image
-            src={thumbnail}
-            alt={project.imageAlt || project.title}
+            src={cover?.src ?? thumbnail}
+            alt={cover?.alt || project.imageAlt || project.title}
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1279px) 33vw, 310px"
             loading={priority ? "eager" : "lazy"}
             className={styles.cardImage}
           />
