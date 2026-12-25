@@ -4,7 +4,7 @@ import type { SiteConfig } from '@/types/content';
 export const portfolioProfile = {
   name: "Dilshan",
   email: "dilshandev.me@gmail.com",
-  headline: "I build AI systems and scalable software.",
+  headline: ["I build AI applications.", "And the systems that run them."],
   intro: "I’m a software engineer in Colombo, Sri Lanka. I work on document search, language models and the web apps people use to interact with them.",
   summary: "I build Python services and TypeScript applications. My recent work includes searching documents, matching ingredients from food labels and streaming model responses to the browser.",
   featured: ["production-rag-platform", "foodlence-backend", "business-idea-generator"],

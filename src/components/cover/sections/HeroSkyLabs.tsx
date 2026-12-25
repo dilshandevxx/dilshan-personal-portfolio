@@ -7,6 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 import { IoPaw } from "react-icons/io5";
 import { useTheme } from "@/components/ThemeContext";
 import { cmsDataStore } from "@/services/cmsDataStore";
+import { portfolioProfile } from "@/data/content";
 import styles from "./HeroSkyLabs.module.css";
 
 export default function HeroSkyLabs() {
@@ -343,7 +344,7 @@ export default function HeroSkyLabs() {
                 animate={{ y: "0%", opacity: 1 }}
                 transition={{ duration: 0.78, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
               >
-                Built with rigor.
+                {portfolioProfile.headline[0]}{" "}
               </motion.span>
             </span>
             <span className={styles.headlineMask}>
@@ -353,7 +354,7 @@ export default function HeroSkyLabs() {
                 animate={{ y: "0%", opacity: 1 }}
                 transition={{ duration: 0.78, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
               >
-                Designed for demanding scale.
+                {portfolioProfile.headline[1]}
               </motion.span>
             </span>
           </h1>
