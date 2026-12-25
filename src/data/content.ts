@@ -1,4 +1,587 @@
-import { SiteConfig } from '@/types/content';
+import type { Project } from "./projects";
+import type { SiteConfig } from '@/types/content';
+
+export const portfolioProfile = {
+  name: "Dilshan",
+  email: "dilshandev.me@gmail.com",
+  headline: "I build AI systems and scalable software.",
+  intro: "I’m a software engineer in Colombo, Sri Lanka. I work on document search, language models and the web apps people use to interact with them.",
+  summary: "I build Python services and TypeScript applications. My recent work includes searching documents, matching ingredients from food labels and streaming model responses to the browser.",
+  featured: ["production-rag-platform", "foodlence-backend", "business-idea-generator"],
+  writing: ["production-rag-architectures-and-reranking", "quantizing-open-weights-llms-with-vllm", "zero-downtime-kubernetes-gitops"],
+} as const;
+
+export const expertise = [
+  {
+    id: "ai-ml",
+    name: "Search and language models",
+    description: "I combine keyword and vector search to find useful passages, then stream answers with references back to the reader.",
+    tags: ["Python", "pgvector", "Gemini", "Hybrid search"],
+    project: "production-rag-platform",
+  },
+  {
+    id: "backend",
+    name: "APIs and data",
+    description: "I build APIs that turn messy input into structured results. In FoodLence, that means connecting scanned labels to ingredient records and family profiles.",
+    tags: ["FastAPI", "PostgreSQL", "SQLAlchemy", "Docker"],
+    project: "foodlence-backend",
+  },
+  {
+    id: "full-stack",
+    name: "Web applications",
+    description: "I connect React interfaces to backend services. In IdeaSpark, you can start reading a response while the model is still writing it.",
+    tags: ["TypeScript", "Next.js", "React", "Server-sent events"],
+    project: "business-idea-generator",
+  },
+] as const;
+
+// Each project plan uses its repository name as its permanent portfolio slug.
+function projectPlan(plan: Pick<Project,
+  "slug" | "title" | "category" | "description" | "longDescription" |
+  "architecture" | "highlights" | "challenges" | "tags"
+>): Project {
+  return {
+    ...plan,
+    status: "Planned",
+    date: "Roadmap",
+    tagline: plan.description,
+    githubUrl: `https://github.com/dilshandevxx/${plan.slug}`,
+    stars: 0,
+    metricsDetail: [],
+    stackLayers: [],
+  };
+}
+
+// Current portfolio entries shared by the homepage, project catalog and résumé.
+// BEGIN portfolio projects
+export const portfolioProjects: Project[] = [
+  {
+    slug: "production-rag-platform",
+    title: "Production RAG Platform",
+    category: "Research",
+    tagline: "Ask questions about uploaded documents and follow citations back to the source.",
+    description: "Search documents and stream answers with citations.",
+    longDescription: "A search for an exact term and a question in everyday language can point to different passages. This application combines both kinds of search and links answers to the passages it retrieves.",
+    architecture: "FastAPI splits documents into passages and stores their embeddings in PostgreSQL with pgvector. At query time, the retrieval service merges keyword and vector rankings. Gemini uses the selected passages to stream an answer to the browser.",
+    highlights: [
+      "Combine search rankings and remove duplicate passages.",
+      "Format citations so a reader can check the source.",
+      "Stream answers with server-sent events."
+    ],
+    challenges: "Balancing exact keyword matches with semantic similarity while avoiding duplicate results.",
+    tags: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "pgvector",
+      "Gemini",
+      "Redis",
+      "Docker",
+      "SQLAlchemy"
+    ],
+    githubUrl: "https://github.com/dilshandevxx/Production_RAG_Platform",
+    stackLayers: [
+      {
+        layer: "API & Services",
+        technologies: [
+          "Python",
+          "FastAPI",
+          "Pydantic",
+          "asyncio"
+        ]
+      },
+      {
+        layer: "Retrieval & Data",
+        technologies: [
+          "PostgreSQL",
+          "pgvector",
+          "SQLAlchemy",
+          "Alembic"
+        ]
+      },
+      {
+        layer: "AI & Runtime",
+        technologies: [
+          "Google Gemini",
+          "Redis",
+          "Docker Compose"
+        ]
+      }
+    ],
+    featured: true,
+    date: "Existing",
+    stars: 0,
+    highlight: true,
+    metricsDetail: [],
+    image: "/images/projects/production-rag-platform.svg",
+    aliases: [],
+    writeupUrl: "",
+    status: "Existing",
+    evidence: {
+      label: "View the evaluation dataset",
+      text: "The evaluation set contains 10 questions, including two that the documents cannot answer. It checks whether retrieval finds relevant sources and whether the system can recognize missing evidence.",
+      url: "https://github.com/dilshandevxx/Production_RAG_Platform/blob/main/evaluations/datasets/benchmark_qa.json"
+    },
+    imageAlt: "Documents flow through a search index into a chat response.",
+    resume: "Combined keyword and vector retrieval, linked responses to source passages and streamed answers with FastAPI."
+  },
+  {
+    slug: "foodlence-backend",
+    title: "FoodLence Backend",
+    category: "Use Cases",
+    tagline: "Connect scanned ingredient lists to individual and family allergy profiles.",
+    description: "Compare scanned ingredients with family profiles and flag uncertain matches.",
+    longDescription: "I led platform, OCR and profile integration on the FoodLence team. My work connected text from scanned labels to user and family profiles, personalized warnings and the Docker services behind the API.",
+    architecture: "The API takes text from optical character recognition (OCR) and separates it into ingredient phrases. The matching service looks up names and synonyms, then evaluates possible matches against the selected profile. Confidence scores flag results for review.",
+    highlights: [
+      "Connect OCR output to the analysis API.",
+      "Keep individual and family profiles separate.",
+      "Return personalized warnings with match confidence."
+    ],
+    challenges: "Handling incomplete or misspelled ingredient names without hiding uncertainty.",
+    tags: [
+      "Python",
+      "FastAPI",
+      "spaCy",
+      "scikit-learn",
+      "RapidFuzz",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "Alembic"
+    ],
+    githubUrl: "https://github.com/dilshandevxx/FoodLence-Backend",
+    stackLayers: [
+      {
+        layer: "API",
+        technologies: [
+          "Python",
+          "FastAPI",
+          "JWT"
+        ]
+      },
+      {
+        layer: "Text & Matching",
+        technologies: [
+          "spaCy",
+          "RapidFuzz",
+          "scikit-learn"
+        ]
+      },
+      {
+        layer: "Persistence",
+        technologies: [
+          "PostgreSQL",
+          "SQLAlchemy",
+          "Alembic"
+        ]
+      }
+    ],
+    featured: true,
+    date: "Existing",
+    stars: 0,
+    highlight: true,
+    metricsDetail: [],
+    image: "/images/projects/foodlence-backend.svg",
+    aliases: [],
+    writeupUrl: "",
+    status: "Existing",
+    seoTitle: "FoodLence Backend",
+    seoKeywords: [
+      "Python",
+      "FastAPI",
+      "spaCy",
+      "scikit-learn",
+      "RapidFuzz",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "Alembic"
+    ],
+    demoUrl: "",
+    evidence: {
+      label: "Read the model evaluation",
+      text: "The team’s v0.4.0 classifier identified 478 of 482 ingredient phrases correctly on an internal test set. Repeated phrases and prior use of that set limit how well the result predicts performance on new labels. This measured ingredient classification only.",
+      url: "https://github.com/dilshandevxx/FoodLence-Backend/blob/main/ml/models/v0_4_0/final_evaluation_report.md"
+    },
+    imageAlt: "A label scanner passes ingredient text to a matcher and a profile check.",
+    resume: "Led platform, OCR and profile integration for a team project. Connected scanned text to family profiles and personalized warnings, and packaged the API in Docker."
+  },
+  {
+    slug: "business-idea-generator",
+    title: "IdeaSpark",
+    category: "Product",
+    tagline: "Choose a topic and audience, then read a business idea as it takes shape.",
+    description: "Stream a business idea from a topic and target audience.",
+    longDescription: "Waiting for an entire model response leaves a blank page. IdeaSpark displays each part as it arrives, so readers can start with the premise while the rest of the proposal is still being generated.",
+    architecture: "Next.js opens an event stream to FastAPI. The backend forwards chunks from Gemini or an OpenAI-compatible provider. The browser renders the incoming Markdown until it receives the end of the stream.",
+    highlights: [
+      "Choose a preset or describe a custom audience.",
+      "Render Markdown as the response arrives.",
+      "Try the interface locally with a simulated stream when no model key is available."
+    ],
+    challenges: "Keeping the interface usable while a long response arrives in small pieces.",
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "FastAPI",
+      "Python",
+      "Gemini",
+      "OpenAI-compatible API",
+      "SSE"
+    ],
+    githubUrl: "https://github.com/dilshandevxx/business-idea-generator",
+    stackLayers: [
+      {
+        layer: "Frontend",
+        technologies: [
+          "Next.js",
+          "TypeScript",
+          "Tailwind CSS"
+        ]
+      },
+      {
+        layer: "Backend",
+        technologies: [
+          "Python",
+          "FastAPI",
+          "SSE"
+        ]
+      },
+      {
+        layer: "Model Integration",
+        technologies: [
+          "Google Gemini",
+          "OpenAI-compatible API"
+        ]
+      }
+    ],
+    featured: true,
+    date: "Existing",
+    stars: 0,
+    highlight: true,
+    metricsDetail: [],
+    image: "/images/projects/business-idea-generator.svg",
+    aliases: [],
+    writeupUrl: "",
+    status: "Existing",
+    evidence: {
+      label: "Inspect the streaming endpoint",
+      text: "The demo uses the same event format as the live model. This lets developers exercise the browser’s streaming behavior locally without a provider key.",
+      url: "https://github.com/dilshandevxx/business-idea-generator/blob/Main/saas/api/index.py"
+    },
+    imageAlt: "A prompt enters a model and emerges as a stream of formatted text.",
+    resume: "Built a Next.js interface that renders Markdown incrementally from FastAPI. Added a simulated stream for local demos without an API key."
+  },
+  {
+    slug: "familycare-eldercare-system",
+    title: "FamilyCare",
+    date: "Existing",
+    category: "Open Source",
+    tagline: "Find caregivers and follow family updates in a shared dashboard.",
+    description: "A university team project for coordinating eldercare.",
+    longDescription: "FamilyCare brings caregiver discovery and family updates into one web application. Visitors can explore caregiver profiles, while families sign in to see their own dashboard, updates and messages.",
+    highlights: [
+      "Browse caregiver profiles.",
+      "Sign in to view updates and alerts.",
+      "Exchange messages with caregivers."
+    ],
+    architecture: "React renders public caregiver listings and a private dashboard. The Node.js API handles sign-in and retrieves records from MySQL.",
+    challenges: "Separating public listings from family records and private conversations.",
+    tags: [
+      "React",
+      "Node.js",
+      "MySQL",
+      "JWT",
+      "Vercel"
+    ],
+    stars: 0,
+    featured: false,
+    highlight: false,
+    githubUrl: "https://github.com/dilshandevxx/FamilyCare-Univercity-Project",
+    metricsDetail: [],
+    stackLayers: [
+      {
+        layer: "Frontend",
+        technologies: [
+          "React"
+        ]
+      },
+      {
+        layer: "Backend",
+        technologies: [
+          "Node.js",
+          "JWT"
+        ]
+      },
+      {
+        layer: "Persistence",
+        technologies: [
+          "MySQL"
+        ]
+      }
+    ],
+    image: "/images/projects/familycare-eldercare-system.svg",
+    aliases: [],
+    status: "Existing",
+    imageAlt: "Caregiver and family accounts connect through a protected dashboard."
+  },
+  {
+    slug: "distributed-llm-inference-platform",
+    title: "Distributed LLM Inference Platform",
+    date: "Roadmap",
+    category: "Research",
+    tagline: "A proposal for sharing GPU capacity across several language models.",
+    description: "Planned architecture for routing requests across shared GPUs.",
+    longDescription: "This design explores how a service could share a limited pool of GPUs among models. It documents the scheduling trade-offs and a validation plan. Implementation and load testing are still planned.",
+    highlights: [
+      "Compare dynamic batching with separate request queues.",
+      "Evaluate GPU placement and autoscaling.",
+      "Measure time to first token and throughput under shared load."
+    ],
+    architecture: "A gateway would send requests to a model router. An admission queue would apply tenant quotas before dispatching work to GPU workers. The control plane would track capacity and model rollouts.",
+    challenges: "Balancing queue time, GPU utilization and fair access across tenants.",
+    tags: [
+      "Python",
+      "vLLM",
+      "Kubernetes",
+      "NVIDIA GPU Operator",
+      "KEDA",
+      "Prometheus"
+    ],
+    stars: 0,
+    image: "/images/projects/distributed-llm-inference-platform.svg",
+    featured: false,
+    highlight: false,
+    githubUrl: "https://github.com/dilshandevxx/dilshan-personal-portfolio/blob/main/project-proposals/distributed-llm-inference-platform/README.md",
+    metricsDetail: [],
+    stackLayers: [
+      {
+        layer: "Candidate stack",
+        technologies: [
+          "Python",
+          "vLLM",
+          "Kubernetes",
+          "NVIDIA GPU Operator",
+          "KEDA",
+          "Prometheus"
+        ]
+      }
+    ],
+    aliases: [],
+    status: "Planned",
+    imageAlt: "Proposed gateway routes queued requests to parallel GPU workers."
+  },
+  projectPlan({
+    slug: "ledgersync-reconciliation-platform",
+    title: "LedgerSync",
+    category: "Company",
+    description: "Match orders, processor settlements and bank deposits, then give finance teams an explanation for every difference.",
+    longDescription: "A shop records individual sales, a payment processor batches them after fees and a bank posts a single deposit. Refunds can appear on a different day. Comparing totals in a spreadsheet makes it difficult to distinguish a timing difference from a genuinely missing payment.",
+    architecture: "Start with a single application and a background importer. Stage files before committing a batch. The matcher writes proposed allocations in one transaction. The review service records decisions as new events and builds a read-only statement from approved records.",
+    highlights: [
+      "Write sample files and hand-calculate the expected ledger for normal sales, refunds and fees.",
+      "Build validation, deduplication and exact matching with database integration tests.",
+      "Add a payout timeline, manual resolution, dual approval and export.",
+    ],
+    challenges: "Never net different currencies or allocate a source amount twice. Leave ties open.",
+    tags: ["Java", "Spring Boot", "PostgreSQL", "React", "Docker"],
+  }),
+  projectPlan({
+    slug: "docuflow-intelligent-document-processing",
+    title: "DocuFlow AI",
+    category: "Use Cases",
+    description: "Extract invoice fields, check them against purchase orders and show reviewers the source of each discrepancy.",
+    longDescription: "An accounts payable team receives scanned invoices, PDFs and photographs in different layouts. Typing every field twice is slow, yet an apparently small recognition mistake can change a quantity or supplier identity. Reviewers need to inspect the original evidence before accepting a record.",
+    architecture: "Use an asynchronous worker for document processing. Separate text recognition from field mapping and arithmetic checks so the same document can be evaluated with several extractors. An export worker consumes approved records and saves a receipt.",
+    highlights: [
+      "Create three document layouts and label their fields and expected discrepancies.",
+      "Build text and OCR paths, then add a deterministic invoice schema and calculation checks.",
+      "Implement side-by-side review, correction history and receipt-based export.",
+    ],
+    challenges: "Use decimal arithmetic and explicit rounding rules. A missing total stays unknown.",
+    tags: ["Python", "FastAPI", "PaddleOCR", "PostgreSQL", "Next.js"],
+  }),
+  projectPlan({
+    slug: "routewise-logistics-optimization",
+    title: "RouteWise",
+    category: "Use Cases",
+    description: "Plan delivery routes around vehicle capacity and customer time windows, then revise unfinished stops when a driver becomes unavailable.",
+    longDescription: "A dispatcher can place nearby addresses on the same route and still miss delivery windows or overload a vehicle. A useful plan must explain which stops are feasible and what changes when a vehicle breaks down midway through a shift.",
+    architecture: "Keep optimization separate from dispatch. A solver worker reads an immutable input snapshot, runs under a time limit and returns a candidate. A dispatcher publishes a version. The driver view follows the published plan until another version is accepted.",
+    highlights: [
+      "Build a small depot fixture and a validator independent of the optimizer.",
+      "Implement the baseline and constrained solver with reproducible inputs.",
+      "Add the dispatch map, version approval and driver event simulator.",
+    ],
+    challenges: "Keep completed stops fixed and prevent conflicting assignments. Require an explicit handoff for parcels already on a vehicle.",
+    tags: ["Python", "OR-Tools", "FastAPI", "PostGIS", "React", "OpenStreetMap"],
+  }),
+  projectPlan({
+    slug: "demandiq-retail-forecasting-platform",
+    title: "DemandIQ",
+    category: "Research",
+    description: "Forecast demand by store and product, then explain how stock, supplier lead times and pack sizes affect a proposed order.",
+    longDescription: "A retailer can lose sales when a shelf is empty and waste stock when an order is too large. A zero in a sales file could mean no demand, a closed shop or an unavailable item. Planners need the assumptions behind a recommendation before they can trust it.",
+    architecture: "Separate demand estimation from replenishment policy. A scheduled job writes immutable predictions for a cutoff date. A deterministic calculator combines them with an inventory snapshot. Recalculate a changed order policy without retraining the model.",
+    highlights: [
+      "Generate two stores with weekday patterns, a holiday, a promotion and a stockout.",
+      "Backtest a same-weekday baseline and candidate over successive time windows.",
+      "Implement the order calculator and unit tests for inbound dates, buffers and rounding.",
+    ],
+    challenges: "Distinguish unavailable stock from verified zero sales. Exclude unknown demand from the primary accuracy comparison and report its coverage.",
+    tags: ["Python", "LightGBM", "Pandas", "MLflow", "PostgreSQL", "React"],
+  }),
+  projectPlan({
+    slug: "releasepilot-progressive-delivery",
+    title: "ReleasePilot",
+    category: "Product",
+    description: "Compare a canary release with its stable version, pause when evidence is incomplete and record every rollout decision.",
+    longDescription: "A release can pass unit tests and still introduce slow responses under realistic traffic. A deployment controller moves traffic, but the release owner needs to know which signals justified the move and how to undo it when those signals deteriorate.",
+    architecture: "Keep Argo Rollouts responsible for traffic and replica transitions. ReleasePilot should validate policy, record evidence and request the next permitted transition. Use a reconcile loop so restarts read actual cluster state before retrying a decision.",
+    highlights: [
+      "Deploy a stable service with per-version metrics and a repeatable workload.",
+      "Implement policy validation and replay stored windows through a pure decision function.",
+      "Connect decisions to one canary, persist approvals and expose the release timeline.",
+    ],
+    challenges: "Missing metrics and low sample counts are inconclusive. Bound the wait and require an operator decision.",
+    tags: ["Go", "Kubernetes", "Argo Rollouts", "Helm", "Prometheus", "Grafana", "GitHub Actions"],
+  }),
+  projectPlan({
+    slug: "inspectai-industrial-quality-inspection",
+    title: "InspectAI",
+    category: "Research",
+    description: "Locate possible defects in fabric images and let an inspector review each finding before it enters a quality report.",
+    longDescription: "An inspector working through a long fabric roll may see hundreds of nearly identical sections. Small marks can span two camera frames. Counting a defect twice can distort a supplier report, while a missed defect can reach the cutting table. A useful inspection tool should preserve the original image and the reason for each decision.",
+    architecture: "Start with an offline training job and a separate inference worker. Save the input manifest and model artifact for each run. Keep detection proposals immutable. Generate confirmed findings from human decisions so a new model never overwrites an inspector's record.",
+    highlights: [
+      "Define the annotation handbook and double-label a small sample.",
+      "Build the replay viewer and coordinate conversion tests before training.",
+      "Train a baseline and add reviewer corrections and overlap handling.",
+    ],
+    challenges: "Missing frames create an inspection gap. Never count unobserved fabric as clean.",
+    tags: ["Python", "PyTorch", "OpenCV", "YOLO", "FastAPI", "React"],
+  }),
+  projectPlan({
+    slug: "voicedesk-multilingual-support-ai",
+    title: "VoiceDesk AI",
+    category: "Use Cases",
+    description: "Turn consented support calls into timestamped transcripts, draft tickets and follow-up tasks for agent review in English, Sinhala and Tamil.",
+    longDescription: "Support agents often switch languages during a call and type a summary afterward. A wrong date or a missing promise can create a second call. Reviewers need to trace each proposed action back to the conversation, particularly when a caller uses more than one language.",
+    architecture: "Process recordings locally for the first pilot. Store restricted audio separately from redacted segments. Recompute the summary when a transcript revision changes and invalidate any previous approval. Keep ticket export independent from model inference.",
+    highlights: [
+      "Write a call script set with corrections, pauses, code-switching and ambiguous numbers.",
+      "Build transcription and playback for a single language. Validate timestamps manually.",
+      "Add redaction, source-linked action extraction and an editable approval screen.",
+    ],
+    challenges: "Never infer a commitment without a supporting segment. Present unresolved dates as questions.",
+    tags: ["Whisper", "Python", "FastAPI", "PostgreSQL", "Redis", "Next.js"],
+  }),
+  projectPlan({
+    slug: "tenantcore-enterprise-saas",
+    title: "TenantCore",
+    category: "Company",
+    description: "Give organizations separate workspaces, controlled membership and a transparent record of subscription usage.",
+    longDescription: "A business application needs to serve companies with different identity providers, plans and permissions. A person can be an administrator in one organization and a guest in another. Mixing those roles in a shared cache or background job could expose information to the wrong company.",
+    architecture: "Start with a modular application using one database. Resolve organization membership on the server before opening a tenant-scoped transaction. Keep the identity provider responsible for authentication. Store workspace roles and subscription rules in the application.",
+    highlights: [
+      "Define a role and entitlement matrix with expected allow and deny outcomes.",
+      "Build local sign-in, invitations and a single protected document resource.",
+      "Add usage events, seat limits, background exports and an audit view.",
+    ],
+    challenges: "Default to denied access when context is absent. Recheck membership at job execution and download time.",
+    tags: ["TypeScript", "NestJS", "PostgreSQL", "Keycloak", "React", "Docker"],
+  }),
+  projectPlan({
+    slug: "buildforge-ci-optimization",
+    title: "BuildForge",
+    category: "Product",
+    description: "Show which tests a code change might affect, explain the selection and compare it with the full continuous integration suite.",
+    longDescription: "Developers wait for unrelated tests in a growing repository, yet skipping a shared dependency can hide failures. Teams need a way to experiment with test selection while retaining an independent check on correctness.",
+    architecture: "Keep planning independent from execution. A read-only importer stores snapshots and timings. The planner returns a list of suites and dependency paths. A separate comparison job checks the proposed plan against complete test reports for the same commit.",
+    highlights: [
+      "Create a sample dependency graph with known cross-package changes.",
+      "Implement graph traversal and a human-readable explanation for every selected suite.",
+      "Add timing-based scheduling and full-suite comparison in advisory mode.",
+    ],
+    challenges: "Fall back to the full suite on unknown paths, incomplete graphs or shared configuration changes.",
+    tags: ["Go", "Python", "GitHub Actions", "PostgreSQL", "React", "Docker"],
+  }),
+  projectPlan({
+    slug: "dispatchos-field-service-platform",
+    title: "DispatchOS",
+    category: "Company",
+    description: "Assign work orders to qualified technicians, reserve the required parts and synchronize field updates when a device reconnects.",
+    longDescription: "A dispatcher can send the nearest available technician and still lose a visit because the job needs a different certification or a replacement part. Field crews may have unreliable connectivity. Dispatchers need to see which constraints made an appointment possible and when the plan has changed.",
+    architecture: "Start with a scheduling API, an assignment transaction and a device outbox. The server validates eligibility again when a dispatcher confirms. A technician receives only assigned jobs. Offline events are uploaded with a stable client identity and sequence.",
+    highlights: [
+      "Map the dispatcher's current workflow and write acceptance cases for eligibility and service deadlines.",
+      "Build assignment and reservation with two concurrent dispatcher sessions.",
+      "Add a mobile checklist and an offline event queue with duplicate replay tests.",
+    ],
+    challenges: "Never double-book a technician or promise an unavailable part. Release reservations on cancellation.",
+    tags: ["C#", "ASP.NET Core", "PostGIS", "Python", "React", "Flutter"],
+  }),
+  projectPlan({
+    slug: "cloudport-enterprise-deployment-toolkit",
+    title: "CloudPort",
+    category: "Company",
+    description: "Help a customer install, validate and upgrade a packaged application in a restricted environment, with a recovery plan for failed upgrades.",
+    longDescription: "A vendor's development cluster may have public image access, default storage and unrestricted networking. A customer site might have only an internal registry, a specific storage class and scheduled maintenance windows. Discovering these differences midway through deployment wastes the window and complicates recovery.",
+    architecture: "Use an operator-run command line tool with an immutable release manifest and a local run journal. Preflight should describe missing dependencies without changing them. Apply only the reviewed plan. Keep customer credentials in their existing secret store.",
+    highlights: [
+      "Package a small versioned service and create two environment fixtures.",
+      "Implement a read-only preflight with machine-readable and human-readable reports.",
+      "Build the offline bundle, approved plan and resumable installer.",
+    ],
+    challenges: "Stop when the target has changed since approval. Request a fresh plan.",
+    tags: ["Python", "Kubernetes", "Helm", "Docker", "PostgreSQL"],
+  }),
+  projectPlan({
+    slug: "streampulse-iot-monitoring-platform",
+    title: "StreamPulse",
+    category: "Use Cases",
+    description: "Replay vehicle sensor readings, detect sustained temperature excursions and distinguish a genuine incident from a gap in reporting.",
+    longDescription: "A dashboard showing the last temperature can look normal after a vehicle loses connectivity. When the vehicle reconnects, late readings may reveal a long excursion. Operators need both a current view and a historical timeline that explains when the data became available.",
+    architecture: "Separate device freshness from temperature evaluation. A durable ingest stage writes validated samples. A trip worker processes event-time windows and revisits the affected interval when late data arrives. Send only changes in incident state to a mock notification sink.",
+    highlights: [
+      "Write a trace generator for normal readings, short spikes, gaps and restarts.",
+      "Build ingestion, validation and a historical trip view.",
+      "Add duration rules, acknowledgment and a separate freshness indicator.",
+    ],
+    challenges: "Unknown conditions remain visible during a gap. Avoid filling missing readings with a normal value.",
+    tags: ["Go", "MQTT", "TimescaleDB", "Grafana", "React", "Python"],
+  }),
+  projectPlan({
+    slug: "contractlens-ai-contract-intelligence",
+    title: "ContractLens",
+    category: "Use Cases",
+    description: "Compare agreement versions and help reviewers trace proposed deadlines, obligations and clause changes to their original pages.",
+    longDescription: "Procurement teams receive a revised agreement with reordered sections, changed dates and wording that looks nearly identical to the previous version. A plain text diff can obscure the business change. Reviewers need a way to verify every extracted detail before adding it to a shared calendar.",
+    architecture: "Keep source ingestion, clause alignment and obligation extraction independently testable. Start with a heading and text-diff baseline. Use semantic similarity to suggest candidates. Preserve raw wording alongside normalized values. Only a reviewer can determine which version applies.",
+    highlights: [
+      "Draft paired fixtures containing moved, removed and amended clauses and mark expected differences.",
+      "Build text extraction, stable source navigation and the deterministic alignment baseline.",
+      "Evaluate semantic candidates and add approval, owner assignment and reminder previews.",
+    ],
+    challenges: "Keep conflicting or relative dates unresolved until the reviewer supplies context.",
+    tags: ["Python", "FastAPI", "Transformers", "PostgreSQL", "pgvector", "Next.js"],
+  }),
+  projectPlan({
+    slug: "experimenthub-feature-experimentation",
+    title: "ExperimentHub",
+    category: "Product",
+    description: "Assign users consistently to product variants, collect exposure events and compare outcomes with explicit quality checks.",
+    longDescription: "A team rolling out a new checkout can count people who never saw the change, assign returning visitors to different variants or declare a winner before enough data arrives. Teams need a repeatable assignment policy and clear definitions for exposure, conversion and guardrail metrics.",
+    architecture: "Separate flag evaluation from event processing. A client can use a previously validated configuration during a short outage and then fall back to the control experience when it expires. An analysis job snapshots eligible exposures and mature outcome windows before computing results.",
+    highlights: [
+      "Write a hypothesis and metric specification for one checkout experiment.",
+      "Build deterministic assignment and test the same fixtures in two languages.",
+      "Add event ingestion, deduplication and exposure attribution.",
+    ],
+    challenges: "Use identical assignment fixtures across SDKs. Freeze allocation during analysis or begin a separately tracked experiment.",
+    tags: ["Go", "TypeScript", "PostgreSQL", "Python", "React"],
+  }),
+];
+// END portfolio projects
 
 /**
  * EDITORIAL SITE CONFIGURATION

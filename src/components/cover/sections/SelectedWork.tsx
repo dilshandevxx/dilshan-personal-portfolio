@@ -1,159 +1,43 @@
-"use client";
-
-import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { portfolioProfile, portfolioProjects } from "@/data/content";
 import styles from "./SelectedWork.module.css";
 
-interface ProjectItem {
-  id: string;
-  name: string;
-  subtitle: string;
-  image: string;
-  slug: string;
-}
-
-const PROJECTS_LEFT: ProjectItem[] = [
-  {
-    id: "nespresso-digital",
-    name: "Nespresso Digital",
-    subtitle: "Mobile Flagship & E-Commerce Experience",
-    image: "/images/projects/showcase_nespresso.jpg",
-    slug: "creative-collective",
-  },
-  {
-    id: "invisible-machines",
-    name: "Invisible Machines",
-    subtitle: "Book Architecture & Typographic System",
-    image: "/images/projects/showcase_machines.jpg",
-    slug: "cloudwatch-telemetry",
-  },
-];
-
-const PROJECTS_RIGHT: ProjectItem[] = [
-  {
-    id: "design-trends-2026",
-    name: "Design Trends 2026",
-    subtitle: "Editorial Design, Trend Publication",
-    image: "/images/projects/showcase_trends.jpg",
-    slug: "brutalist-manifesto",
-  },
-  {
-    id: "simplify-kollo",
-    name: "Simplify",
-    subtitle: "Visual Identity, Kollo Media",
-    image: "/images/projects/showcase_simplify.webp",
-    slug: "warpspeed-protocol",
-  },
-];
-
 export default function SelectedWork() {
+  const featured = portfolioProfile.featured.flatMap((slug) =>
+    portfolioProjects.filter((project) => project.slug === slug && project.status === "Existing")
+  );
+
   return (
-    <section className={styles.projectsSection} id="projects" aria-label="Projects">
+    <section className={styles.section} id="projects" aria-labelledby="work-heading">
       <div className={styles.container}>
-        {/* Header */}
-        <div className={styles.header}>
-          <div className={styles.headerLeft}>
-            <h2 className={styles.title}>Projects</h2>
-          </div>
+        <h2 id="work-heading">Selected Work</h2>
+        <div className={styles.grid}>
+          {featured.map((project) => (
+            <article key={project.slug}>
+              <Link href={`/projects/${project.slug}`} className={styles.card}>
+                {project.image && (
+                  <Image
+                    src={project.image}
+                    width={960}
+                    height={560}
+                    alt={project.imageAlt || ""}
+                    className={styles.diagram}
+                  />
+                )}
+                <h3>
+                  {project.title}
+                  <ArrowUpRight size={21} aria-hidden="true" />
+                </h3>
+                <p>{project.tagline}</p>
+              </Link>
+            </article>
+          ))}
         </div>
-
-        {/* Editorial Staggered Layout: Left then Right Below, then Left Below and Right Below (4 Big Cards) */}
-        <div className={styles.editorialStaggerContainer}>
-          {/* Left Column (starts at y = 0) */}
-          <div className={styles.columnLeft}>
-            {PROJECTS_LEFT.map((item, idx) => (
-              <motion.div
-                key={item.id}
-                className={styles.projectCard}
-                initial={{ opacity: 0, y: 35 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.65, delay: idx * 0.12 }}
-              >
-                <Link
-                  href={`/projects#${item.slug}`}
-                  className={styles.cardLink}
-                  title={item.name}
-                >
-                  {/* Image Frame: 1:1 Square on Desktop, Rounded 14px on Mobile */}
-                  <div className={styles.imageCanvas}>
-                    <Image
-                      src={item.image}
-                      alt={item.name}
-                      fill
-                      sizes="(max-width: 820px) 100vw, 46vw"
-                      priority={idx === 0}
-                      className={styles.image}
-                    />
-
-                    {/* Desktop Overlay Title */}
-                    <div className={styles.cardOverlay}>
-                      <h3 className={styles.cardTitle}>{item.name}</h3>
-                    </div>
-                  </div>
-
-                  {/* Mobile Text Info (Underneath Image) */}
-                  <div className={styles.mobileInfo}>
-                    <h3 className={styles.mobileTitle}>{item.name}</h3>
-                    <p className={styles.mobileSubtitle}>{item.subtitle}</p>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Right Column (offset downwards for authentic staggered positioning) */}
-          <div className={styles.columnRight}>
-            {PROJECTS_RIGHT.map((item, idx) => (
-              <motion.div
-                key={item.id}
-                className={styles.projectCard}
-                initial={{ opacity: 0, y: 35 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.65, delay: 0.12 + idx * 0.12 }}
-              >
-                <Link
-                  href={`/projects#${item.slug}`}
-                  className={styles.cardLink}
-                  title={item.name}
-                >
-                  {/* Image Frame: 1:1 Square on Desktop, Rounded 14px on Mobile */}
-                  <div className={styles.imageCanvas}>
-                    <Image
-                      src={item.image}
-                      alt={item.name}
-                      fill
-                      sizes="(max-width: 820px) 100vw, 46vw"
-                      priority={idx === 0}
-                      className={styles.image}
-                    />
-
-                    {/* Desktop Overlay Title */}
-                    <div className={styles.cardOverlay}>
-                      <h3 className={styles.cardTitle}>{item.name}</h3>
-                    </div>
-                  </div>
-
-                  {/* Mobile Text Info (Underneath Image) */}
-                  <div className={styles.mobileInfo}>
-                    <h3 className={styles.mobileTitle}>{item.name}</h3>
-                    <p className={styles.mobileSubtitle}>{item.subtitle}</p>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
-        {/* Rectangular [Talk Today] Style Button */}
-        <div className={styles.ctaWrapper}>
-          <Link href="/projects" className={styles.talkButton}>
-            View All Projects
-          </Link>
-        </div>
+        <Link className={styles.more} href="/projects">
+          All projects and proposals <ArrowRight size={18} aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );

@@ -25,8 +25,7 @@ export function ProjectCard({
   const [isStackExpanded, setIsStackExpanded] = useState(false);
 
   // Sync layout configuration (from props or live localStorage / CMS events)
-  const [activeConfig, setActiveConfig] = useState<Partial<ProjectCardLayoutConfig>>(() => {
-    if (config) return config;
+  const [storedConfig, setStoredConfig] = useState<Partial<ProjectCardLayoutConfig>>(() => {
     if (typeof window !== "undefined") {
       try {
         const stored = localStorage.getItem("dilshan_cms_settings_v2");
@@ -47,18 +46,17 @@ export function ProjectCard({
     };
   });
 
+  const activeConfig = config ?? storedConfig;
+
   useEffect(() => {
-    if (config) {
-      setActiveConfig(config);
-      return;
-    }
+    if (config) return;
     const update = () => {
       try {
         const stored = localStorage.getItem("dilshan_cms_settings_v2");
         if (stored) {
           const parsed = JSON.parse(stored);
           if (parsed.projectCardConfig) {
-            setActiveConfig(parsed.projectCardConfig);
+            setStoredConfig(parsed.projectCardConfig);
           }
         }
       } catch {}
@@ -74,10 +72,11 @@ export function ProjectCard({
     };
   }, [config]);
 
+  const planned = project.status === "Planned";
   const excerpt = project.description || project.tagline || "";
   const stack = project.tags || [];
   const articleUrl = project.writeupUrl || `/projects/${project.slug}`;
-  const githubUrl = project.githubUrl || `https://github.com/dilshandevxx/${project.slug}`;
+  const githubUrl = project.githubUrl || "";
   const demoUrl = project.demoUrl;
 
   const thumbnail = getProjectThumbnail(
@@ -89,9 +88,9 @@ export function ProjectCard({
 
   // Visibility flags based on Admin Panel configurations
   const showCategory = activeConfig.showCategory !== false && Boolean(project.category);
-  const showDate = activeConfig.showDate !== false && Boolean(project.date);
+  const showDate = activeConfig.showDate !== false && /^\d{4}/.test(project.date);
   const showArticle = activeConfig.showArticleLink !== false;
-  const showDemo = activeConfig.showDemoLink !== false && Boolean(demoUrl);
+  const showDemo = !planned && activeConfig.showDemoLink !== false && Boolean(demoUrl);
   const showSource = activeConfig.showSourceLink !== false && Boolean(githubUrl);
   const showStack = activeConfig.showStackButton !== false && stack.length > 0;
   const actionColor = activeConfig.actionLinksColor || "#38bdf8";
@@ -118,14 +117,14 @@ export function ProjectCard({
         <Link
           href={articleUrl}
           className={styles.imageFrame}
-          aria-label={`Read article for ${project.title}`}
+          aria-label={`View details for ${project.title}`}
         >
           <Image
             src={thumbnail}
-            alt={project.title}
+            alt={project.imageAlt || project.title}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
-            priority={index < 3}
+            loading={index < 3 ? "eager" : "lazy"}
             className={styles.cardImage}
           />
         </Link>
@@ -151,18 +150,11 @@ export function ProjectCard({
             </Link>
           </h3>
 
-          {/* Metadata: Category & Date */}
-          {(showCategory || showDate) && (
-            <div className={styles.cardMeta}>
-              {showCategory && <span>{project.category}</span>}
-              {showCategory && showDate && (
-                <span className={styles.metaDivider} aria-hidden="true">
-                  &bull;
-                </span>
-              )}
-              {showDate && <time>{project.date}</time>}
-            </div>
-          )}
+          <div className={styles.cardMeta}>
+            {showCategory && <span>{project.category} / </span>}
+            <span>{planned ? "Planned project" : "Existing project"}</span>
+            {showDate && <time>{project.date}</time>}
+          </div>
 
           {/* Excerpt / Clean Description */}
           {excerpt && (
@@ -191,7 +183,7 @@ export function ProjectCard({
             >
               {showArticle && (
                 <Link href={articleUrl} className={styles.actionLink}>
-                  Article
+                  Details
                 </Link>
               )}
 
@@ -213,7 +205,7 @@ export function ProjectCard({
                   rel="noopener noreferrer"
                   className={styles.actionLink}
                 >
-                  Source
+                  {planned ? "Proposal" : "Source"}
                 </a>
               )}
 

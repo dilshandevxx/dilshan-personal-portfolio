@@ -2622,6 +2622,10 @@ a.text-link:hover {
    ========================================================================== */
 
 .landing-page-wrapper {
+  --mobile-gutter: clamp(1rem, 5vw, 2rem);
+  --mobile-section-space: clamp(2.75rem, 12vw, 4rem);
+  --mobile-heading: clamp(1.75rem, 8.2vw, 2.25rem);
+  --mobile-heading-gap: clamp(1.5rem, 6.5vw, 2rem);
   min-height: 100vh;
   width: 100%;
   background-color: #000000;

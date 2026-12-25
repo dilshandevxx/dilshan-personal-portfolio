@@ -146,6 +146,22 @@
   transition: color 0.18s ease, filter 0.18s ease, text-underline-offset 0.18s ease;
 }
 
+@media (max-width: 768px) {
+  .cardInner {
+    padding-bottom: 0.5rem;
+  }
+
+  .actionsRow {
+    padding-top: 0.25rem;
+    row-gap: 0;
+  }
+
+  .actionLink,
+  .stackToggleBtn {
+    min-height: 44px;
+  }
+}
+
 .actionLink:hover,
 .stackToggleBtn:hover {
   filter: brightness(1.25);

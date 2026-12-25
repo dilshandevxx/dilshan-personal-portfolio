@@ -22,7 +22,7 @@
 
 @media (max-width: 640px) {
   .mainContainer {
-    padding: 1.5rem 1.25rem 4rem;
+    padding: 1rem var(--mobile-gutter) var(--mobile-section-space);
   }
 }
 
@@ -149,32 +149,30 @@
   color: #ffffff;
 }
 
-/* 2. Category Filter Tabs (Horizontal list matching exact reference design) */
+/* Keep every filter visible on narrow screens. */
 .filterNav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: clamp(1.15rem, 2.2vw, 2rem);
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 0.2rem clamp(1rem, 2vw, 1.8rem);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent);
   width: 100%;
+  --filter-muted: #afafb6;
 }
 
-.filterNav::-webkit-scrollbar {
-  display: none;
+:global([data-theme="light"]) .filterNav {
+  --filter-muted: #605c56;
 }
 
 .filterTab {
   background: transparent;
   border: none;
-  padding: 0.3rem 0;
+  min-height: 44px;
+  padding: 0.6rem 0;
   font-family: var(--font-body, "Inter", sans-serif);
   font-size: 0.88rem;
   font-weight: 500;
-  color: #71717a;
+  color: var(--filter-muted);
   cursor: pointer;
   transition: color 0.2s ease;
   white-space: nowrap;
@@ -182,32 +180,145 @@
   position: relative;
 }
 
-.filterTab:hover {
-  color: #d4d4d8;
-}
-
+.filterTab:hover,
 .filterTabActive {
-  color: #ffffff;
-  font-weight: 600;
+  color: inherit;
 }
 
 .filterTabIndicator {
   position: absolute;
-  bottom: -0.8rem;
+  bottom: 0;
   left: 0;
   right: 0;
   height: 2px;
-  background-color: #ffffff;
+  background-color: currentColor;
   border-radius: 1px;
-}
-
-:global([data-theme="light"]) .filterTabIndicator {
-  background-color: #111111;
 }
 
 /* 3. 3-Column Modern Rounded Card Grid matching reference */
 .gridSection {
   width: 100%;
+}
+
+.gridSection + .roadmap,
+.roadmap + .roadmap {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+}
+
+.roadmap {
+  scroll-margin-top: 7rem;
+  color: #f2eee8;
+  --plan-muted: #bcbebc;
+  --plan-line: rgba(242, 238, 232, 0.16);
+  --plan-link: #ffadd9;
+}
+
+:global([data-theme="light"]) .roadmap {
+  color: #24211e;
+  --plan-muted: #58544e;
+  --plan-line: rgba(36, 33, 30, 0.18);
+  --plan-link: #813256;
+}
+
+.roadmap h2 {
+  font: 650 clamp(1.75rem, 3vw, 2.5rem)/1.15 var(--font-display);
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.roadmapIntro,
+.planRow p {
+  color: var(--plan-muted);
+  font: 400 0.98rem/1.65 var(--font-body, sans-serif);
+  margin: 0;
+}
+
+.roadmapIntro {
+  max-width: 65ch;
+  margin: 0.85rem 0 2rem;
+}
+
+.planList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--plan-line);
+}
+
+.roadmap h2 + .planList {
+  margin-top: 1.5rem;
+}
+
+.articleLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  font: 600 1.08rem/1.5 var(--font-display);
+  color: inherit;
+  border-bottom: 1px solid var(--plan-line);
+}
+
+.articleLink svg {
+  flex-shrink: 0;
+}
+
+.articleLink:hover,
+.articleLink:focus-visible {
+  color: var(--plan-link);
+}
+
+.planRow {
+  display: grid;
+  grid-template-columns: minmax(11rem, 1fr) minmax(0, 2.7fr) auto;
+  align-items: baseline;
+  gap: 0.55rem clamp(1.5rem, 4vw, 4rem);
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--plan-line);
+}
+
+.planRow h3 {
+  font: 600 1.18rem/1.4 var(--font-display);
+  letter-spacing: -0.02em;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.planRow h3 a {
+  color: inherit;
+}
+
+.planLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  color: var(--plan-link);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.planRow a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.planRow a:focus-visible,
+.filterTab:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .planRow {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.25rem 0 0.9rem;
+  }
+
+  .planLink {
+    min-height: 44px;
+  }
 }
 
 .projectsGrid {

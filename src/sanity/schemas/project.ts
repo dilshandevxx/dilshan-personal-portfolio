@@ -1,3 +1,5 @@
+import { projectCategories } from "../../data/projectCategories";
+
 /**
  * Sanity Schema: Project Document
  */
@@ -36,19 +38,7 @@ export const projectSchema = {
       type: "string",
       fieldset: "basic",
       options: {
-        list: [
-          "AI/ML",
-          "DevOps",
-          "Systems",
-          "Full-Stack",
-          "Platform Engineering",
-          "MLOps",
-          "Security",
-          "Distributed Systems",
-          "Data Engineering",
-          "Landing",
-          "Others",
-        ],
+        list: [...projectCategories],
       },
     },
     {

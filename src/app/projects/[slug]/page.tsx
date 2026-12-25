@@ -36,16 +36,19 @@ export async function generateMetadata({
     title: metaTitle,
     description: metaDesc,
     keywords,
+    alternates: {
+      canonical: `https://heydilshan.me/projects/${project.slug}`,
+    },
     openGraph: {
       title: metaTitle,
       description: metaDesc,
-      images: [project.image || (project as any).coverImage || "/images/project_collective.jpg"],
+      url: `https://heydilshan.me/projects/${project.slug}`,
+      type: "article",
     },
     twitter: {
       card: "summary_large_image",
       title: metaTitle,
       description: metaDesc,
-      images: [project.image || (project as any).coverImage || "/images/project_collective.jpg"],
     },
   };
 }
@@ -67,12 +70,32 @@ export default async function ProjectDetailPage({
   const previous = index > 0 ? all[index - 1] : null;
   const next = index < all.length - 1 ? all[index + 1] : null;
 
+  const projectJsonLd = {
+    "@context": "https://schema.org",
+    "@type": project.status === "Planned" ? "TechArticle" : "SoftwareSourceCode",
+    name: project.title,
+    description: project.tagline || project.description,
+    url: `https://heydilshan.me/projects/${project.slug}`,
+    ...(project.status === "Existing" && { codeRepository: project.githubUrl || undefined }),
+    author: {
+      "@type": "Person",
+      name: "Dilshan",
+      url: "https://heydilshan.me",
+    },
+  };
+
   return (
-    <ProjectDetailView
-      initialProject={project}
-      previous={previous}
-      next={next}
-      index={index}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
+      />
+      <ProjectDetailView
+        initialProject={project}
+        previous={previous}
+        next={next}
+        index={index}
+      />
+    </>
   );
 }

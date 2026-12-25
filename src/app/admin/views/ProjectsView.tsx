@@ -17,7 +17,8 @@ import {
   Sliders,
 } from "lucide-react";
 import styles from "../admin.module.css";
-import { Project, ProjectCategory, getProjectThumbnail } from "@/data/projects";
+import { Project, getProjectThumbnail } from "@/data/projects";
+import { projectFilters as categories } from "@/data/projectCategories";
 import { cmsDataStore, DEFAULT_GLOBAL_SETTINGS, ProjectCardLayoutConfig } from "@/services/cmsDataStore";
 
 interface ProjectsViewProps {
@@ -79,21 +80,6 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
       setSavingCardConfig(false);
     }
   };
-
-  const categories: string[] = [
-    "All",
-    "Product",
-    "Company",
-    "Research",
-    "Open Source",
-    "Distributed Systems",
-    "AI/ML",
-    "Full-Stack",
-    "Systems",
-    "Platform Engineering",
-    "Data Engineering",
-    "DevOps",
-  ];
 
   // Filtering
   const filteredProjects = projects.filter((p) => {
@@ -599,7 +585,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
           <div className={styles.sectionHeader}>
             <h3 className={styles.sectionTitle}>Project Categories & Taxonomy</h3>
             <p className={styles.sectionDescription}>
-              Overview of the structured engineering domains used for categorizing portfolio projects.
+              Categories used on the public Projects page.
             </p>
           </div>
 

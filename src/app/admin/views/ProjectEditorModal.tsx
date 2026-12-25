@@ -24,6 +24,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import styles from "../admin.module.css";
+import { projectCategories } from "@/data/projectCategories";
 import {
   Project,
   ProjectCategory,
@@ -132,7 +133,7 @@ export const ProjectEditorModal: React.FC<ProjectEditorModalProps> = ({
       setFormData({
         slug: "",
         title: "",
-        category: "Distributed Systems",
+        category: "Product",
         status: "Existing",
         featured: false,
         date: new Date().getFullYear().toString(),
@@ -652,19 +653,9 @@ export const ProjectEditorModal: React.FC<ProjectEditorModalProps> = ({
                     value={formData.category || "Product"}
                     onChange={(e) => handleChange("category", e.target.value as ProjectCategory)}
                   >
-                    <option value="Product">Product</option>
-                    <option value="Company">Company</option>
-                    <option value="Research">Research</option>
-                    <option value="Open Source">Open Source</option>
-                    <option value="AI/ML">AI/ML</option>
-                    <option value="Distributed Systems">Distributed Systems</option>
-                    <option value="Full-Stack">Full-Stack</option>
-                    <option value="Systems">Systems</option>
-                    <option value="Platform Engineering">Platform Engineering</option>
-                    <option value="MLOps">MLOps</option>
-                    <option value="Data Engineering">Data Engineering</option>
-                    <option value="DevOps">DevOps</option>
-                    <option value="Security">Security</option>
+                    {projectCategories.map((category) => (
+                      <option key={category} value={category}>{category}</option>
+                    ))}
                   </select>
                 </div>
 
