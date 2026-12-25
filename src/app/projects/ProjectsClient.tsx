@@ -10,10 +10,13 @@ import { Rss } from "lucide-react";
 import styles from "./projectsPage.module.css";
 import { cmsDataStore, ProjectCardLayoutConfig } from "@/services/cmsDataStore";
 import { projectsList, mergeProjectCatalog, type Project } from "@/data/projects";
-import { matchesProjectFilter, projectFilters, type ProjectFilter } from "@/data/projectCategories";
+import { matchesProjectFilter, projectCategories } from "@/data/projectCategories";
+
+const filters = ["All", "Current", "Planned", ...projectCategories] as const;
+type Filter = (typeof filters)[number];
 
 export default function ProjectsClient() {
-  const [selectedCategory, setSelectedCategory] = useState<ProjectFilter>("All");
+  const [selectedFilter, setSelectedFilter] = useState<Filter>("All");
   const [projects, setProjects] = useState<Project[]>(projectsList);
   const [cardConfig, setCardConfig] = useState<Partial<ProjectCardLayoutConfig>>({
     titleLines: 2,
@@ -62,21 +65,11 @@ export default function ProjectsClient() {
     };
   }, []);
 
-  const filteredProjects = projects.filter((project) =>
-    matchesProjectFilter(project, selectedCategory)
-  );
-  const sections = [
-    {
-      id: "current",
-      title: "Current projects",
-      projects: filteredProjects.filter((project) => project.status === "Existing"),
-    },
-    {
-      id: "roadmap",
-      title: "Future projects",
-      projects: filteredProjects.filter((project) => project.status === "Planned"),
-    },
-  ];
+  const filteredProjects = projects.filter((project) => {
+    if (selectedFilter === "Current") return project.status === "Existing";
+    if (selectedFilter === "Planned") return project.status === "Planned";
+    return matchesProjectFilter(project, selectedFilter);
+  });
 
   return (
     <div className={styles.pageRoot}>
@@ -96,18 +89,18 @@ export default function ProjectsClient() {
             </Link>
           </div>
 
-          <nav className={styles.filterNav} aria-label="Project categories">
-            {projectFilters.map((cat) => {
-              const isActive = selectedCategory === cat;
+          <nav className={styles.filterNav} aria-label="Project filters">
+            {filters.map((filter) => {
+              const isActive = selectedFilter === filter;
               return (
                 <button
-                  key={cat}
+                  key={filter}
                   type="button"
                   aria-pressed={isActive}
-                  onClick={() => setSelectedCategory(cat)}
+                  onClick={() => setSelectedFilter(filter)}
                   className={`${styles.filterTab} ${isActive ? styles.filterTabActive : ""}`}
                 >
-                  <span>{cat}</span>
+                  <span>{filter}</span>
                   {isActive && (
                     <motion.span
                       layoutId="projectFilterActiveLine"
@@ -124,11 +117,11 @@ export default function ProjectsClient() {
         {filteredProjects.length === 0 && (
           <div className={styles.emptyState}>
             <p className={styles.emptyTitle} role="status">
-              No projects in {selectedCategory} yet.
+              No projects match this filter yet.
             </p>
             <button
               type="button"
-              onClick={() => setSelectedCategory("All")}
+              onClick={() => setSelectedFilter("All")}
               className={styles.resetBtn}
             >
               View all projects
@@ -136,31 +129,19 @@ export default function ProjectsClient() {
           </div>
         )}
 
-        {sections.map((section) => section.projects.length > 0 && (
-          <section
-            key={section.id}
-            id={section.id}
-            className={styles.gridSection}
-            aria-labelledby={`${section.id}-heading`}
-          >
-            <h2 id={`${section.id}-heading`} className={styles.sectionTitle}>
-              {section.title}
-            </h2>
-            <motion.div layout className={styles.projectsGrid}>
-              <AnimatePresence initial={false}>
-                {section.projects.map((project, index) => (
-                  <ProjectCard
-                    key={project.slug}
-                    project={project}
-                    index={index}
-                    priority={section.id === "current" && index < 3}
-                    config={cardConfig}
-                  />
-                ))}
-              </AnimatePresence>
-            </motion.div>
-          </section>
-        ))}
+        <motion.div layout className={styles.projectsGrid}>
+          <AnimatePresence initial={false}>
+            {filteredProjects.map((project, index) => (
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                index={index}
+                priority={index < 4}
+                config={cardConfig}
+              />
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </main>
 
       <MainFooter />

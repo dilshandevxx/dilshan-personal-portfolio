@@ -133,7 +133,7 @@ export function ProjectCard({
         {/* 2. Content Block beneath image */}
         <div className={styles.cardBody}>
           {/* Main Title */}
-          <h3
+          <h2
             className={styles.cardTitle}
             style={
               activeConfig.titleLines
@@ -149,13 +149,13 @@ export function ProjectCard({
             <Link href={articleUrl} className={styles.titleLink}>
               {project.title}
             </Link>
-          </h3>
+          </h2>
 
           <div className={styles.cardMeta}>
             {showCategory && (
               <span>{[project.category, ...(project.additionalCategories ?? [])].join(", ")}</span>
             )}
-            <span>{planned ? "Planned" : "Existing"}</span>
+            <span>{planned ? "Planned" : "Current"}</span>
             {showDate && <time>{project.date}</time>}
           </div>
 
