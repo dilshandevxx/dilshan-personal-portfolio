@@ -133,7 +133,7 @@ export const ProjectEditorModal: React.FC<ProjectEditorModalProps> = ({
       setFormData({
         slug: "",
         title: "",
-        category: "Product",
+        category: "Full-Stack",
         status: "Existing",
         featured: false,
         date: new Date().getFullYear().toString(),
@@ -650,7 +650,7 @@ export const ProjectEditorModal: React.FC<ProjectEditorModalProps> = ({
                   <label className={styles.formLabel}>Category</label>
                   <select
                     className={styles.selectField}
-                    value={formData.category || "Product"}
+                    value={formData.category || "Full-Stack"}
                     onChange={(e) => handleChange("category", e.target.value as ProjectCategory)}
                   >
                     {projectCategories.map((category) => (
@@ -666,8 +666,8 @@ export const ProjectEditorModal: React.FC<ProjectEditorModalProps> = ({
                     value={formData.status || "Existing"}
                     onChange={(e) => handleChange("status", e.target.value as ProjectStatus)}
                   >
-                    <option value="Existing">Production Ready (Existing)</option>
-                    <option value="Planned">Architecture / Prototype (Planned)</option>
+                    <option value="Existing">Current project</option>
+                    <option value="Planned">Future project</option>
                   </select>
                 </div>
 

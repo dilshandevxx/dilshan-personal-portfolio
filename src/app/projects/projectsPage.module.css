@@ -1,167 +1,70 @@
-/* Projects Page — Krea.ai News/Gallery Editorial Grid Matching Reference Design */
-
 .pageRoot {
-  background-color: #111111;
+  --project-muted: #b6b8bf;
+  --project-line: rgb(242 238 232 / 16%);
+  --project-accent: #ffadd9;
   min-height: 100vh;
-  width: 100%;
-  color: #ffffff;
-  position: relative;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
   padding-top: 5.5rem;
-  box-sizing: border-box;
+  color: #f2eee8;
+  background: #151816;
+}
+
+:global([data-theme="light"]) .pageRoot {
+  --project-muted: #605c56;
+  --project-line: rgb(36 33 30 / 16%);
+  --project-accent: #813256;
+  color: #24211e;
+  background: #f9f7f2;
 }
 
 .mainContainer {
-  max-width: 1260px;
-  margin: 0 auto;
+  max-width: 1420px;
+  margin-inline: auto;
   padding: 2rem clamp(1.25rem, 4vw, 3rem) 7rem;
-  width: 100%;
   box-sizing: border-box;
 }
 
-@media (max-width: 640px) {
-  .mainContainer {
-    padding: 1rem var(--mobile-gutter) var(--mobile-section-space);
-  }
-}
-
-/* 1. Header Block */
 .headerBlock {
-  margin-bottom: clamp(3rem, 5vw, 4.5rem);
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 1.5rem;
-  width: 100%;
-}
-
-@media (max-width: 640px) {
-  .headerBlock {
-    margin-bottom: 2rem;
-  }
+  margin-bottom: clamp(2rem, 4vw, 3rem);
 }
 
 .titleRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
+}
+
+.pageTitle,
+.sectionTitle {
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-display, sans-serif);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
 }
 
 .pageTitle {
-  font-family: var(--font-display, "Plus Jakarta Sans", "Inter", -apple-system, sans-serif);
   font-size: clamp(2.5rem, 5vw, 3.8rem);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  color: #ffffff;
-  margin: 0;
-  line-height: 1.1;
 }
 
-.headerActions {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.iconBtn,
 .rssWrap {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #a1a1aa;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  outline: none;
+  border: 1px solid var(--project-line);
+  color: var(--project-muted);
 }
 
-.iconBtn:hover,
-.rssWrap:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.22);
-  color: #ffffff;
-}
-
-.iconBtnActive {
-  background-color: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.3);
-  color: #ffffff;
-}
-
-.rssIcon {
-  color: inherit;
-}
-
-/* Collapsible Search Input */
-.searchBarWrap {
-  overflow: hidden;
-  width: 100%;
-}
-
-.searchInputGroup {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  background-color: #181818;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 10px;
-  padding: 0.65rem 1rem;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.searchFieldIcon {
-  color: #71717a;
-  flex-shrink: 0;
-}
-
-.searchInput {
-  background: transparent;
-  border: none;
-  color: #ffffff;
-  font-family: var(--font-body, "Inter", sans-serif);
-  font-size: 0.92rem;
-  width: 100%;
-  outline: none;
-}
-
-.searchInput::placeholder {
-  color: #71717a;
-}
-
-.clearSearchBtn {
-  background: transparent;
-  border: none;
-  color: #71717a;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  padding: 2px;
-  transition: color 0.2s ease;
-}
-
-.clearSearchBtn:hover {
-  color: #ffffff;
-}
-
-/* Keep every filter visible on narrow screens. */
 .filterNav {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.2rem clamp(1rem, 2vw, 1.8rem);
-  border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent);
-  width: 100%;
-  --filter-muted: #afafb6;
-}
-
-:global([data-theme="light"]) .filterNav {
-  --filter-muted: #605c56;
+  border-bottom: 1px solid var(--project-line);
 }
 
 .filterTab {
@@ -169,549 +72,98 @@
   border: none;
   min-height: 44px;
   padding: 0.6rem 0;
-  font-family: var(--font-body, "Inter", sans-serif);
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--filter-muted);
+  font: 500 0.94rem/1.4 var(--font-body, sans-serif);
+  color: var(--project-muted);
   cursor: pointer;
-  transition: color 0.2s ease;
   white-space: nowrap;
-  outline: none;
   position: relative;
 }
 
 .filterTab:hover,
-.filterTabActive {
+.filterTabActive,
+.rssWrap:hover {
   color: inherit;
 }
 
 .filterTabIndicator {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  inset: auto 0 0;
   height: 2px;
-  background-color: currentColor;
-  border-radius: 1px;
+  background: var(--project-accent);
 }
 
-/* 3. 3-Column Modern Rounded Card Grid matching reference */
-.gridSection {
-  width: 100%;
-}
-
-.gridSection + .roadmap,
-.roadmap + .roadmap {
-  margin-top: clamp(3.5rem, 7vw, 6rem);
-}
-
-.roadmap {
-  scroll-margin-top: 7rem;
-  color: #f2eee8;
-  --plan-muted: #bcbebc;
-  --plan-line: rgba(242, 238, 232, 0.16);
-  --plan-link: #ffadd9;
-}
-
-:global([data-theme="light"]) .roadmap {
-  color: #24211e;
-  --plan-muted: #58544e;
-  --plan-line: rgba(36, 33, 30, 0.18);
-  --plan-link: #813256;
-}
-
-.roadmap h2 {
-  font: 650 clamp(1.75rem, 3vw, 2.5rem)/1.15 var(--font-display);
-  letter-spacing: -0.03em;
-  margin: 0;
-}
-
-.roadmapIntro,
-.planRow p {
-  color: var(--plan-muted);
-  font: 400 0.98rem/1.65 var(--font-body, sans-serif);
-  margin: 0;
-}
-
-.roadmapIntro {
-  max-width: 65ch;
-  margin: 0.85rem 0 2rem;
-}
-
-.planList {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--plan-line);
-}
-
-.roadmap h2 + .planList {
-  margin-top: 1.5rem;
-}
-
-.articleLink {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1.25rem 0;
-  font: 600 1.08rem/1.5 var(--font-display);
-  color: inherit;
-  border-bottom: 1px solid var(--plan-line);
-}
-
-.articleLink svg {
-  flex-shrink: 0;
-}
-
-.articleLink:hover,
-.articleLink:focus-visible {
-  color: var(--plan-link);
-}
-
-.planRow {
-  display: grid;
-  grid-template-columns: minmax(11rem, 1fr) minmax(0, 2.7fr) auto;
-  align-items: baseline;
-  gap: 0.55rem clamp(1.5rem, 4vw, 4rem);
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--plan-line);
-}
-
-.planRow h3 {
-  font: 600 1.18rem/1.4 var(--font-display);
-  letter-spacing: -0.02em;
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-.planRow h3 a {
-  color: inherit;
-}
-
-.planLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  width: fit-content;
-  color: var(--plan-link);
-  font-size: 0.92rem;
-  font-weight: 600;
-}
-
-.planRow a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.planRow a:focus-visible,
-.filterTab:focus-visible {
-  outline: 2px solid currentColor;
+.filterTab:focus-visible,
+.rssWrap:focus-visible,
+.resetBtn:focus-visible {
+  outline: 2px solid var(--project-accent);
   outline-offset: 3px;
 }
 
-@media (max-width: 760px) {
-  .planRow {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 1.25rem 0 0.9rem;
-  }
+.gridSection {
+  scroll-margin-top: 7rem;
+}
 
-  .planLink {
-    min-height: 44px;
-  }
+.gridSection + .gridSection {
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+  padding-top: clamp(2rem, 4vw, 3.25rem);
+  border-top: 1px solid var(--project-line);
+}
+
+.sectionTitle {
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 650;
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
 }
 
 .projectsGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.15rem, 2vw, 1.75rem);
-  width: 100%;
+  gap: clamp(1.25rem, 1.8vw, 1.6rem);
+}
+
+@media (min-width: 1280px) {
+  .projectsGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 1024px) {
   .projectsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
   }
 }
 
 @media (max-width: 640px) {
+  .mainContainer {
+    padding: 1rem var(--mobile-gutter, 1rem) var(--mobile-section-space, 3rem);
+  }
+
+  .headerBlock {
+    gap: 1rem;
+  }
+
   .projectsGrid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-/* Individual Card */
-.card {
-  position: relative;
-  width: 100%;
-}
-
-.cardLink {
-  display: flex;
-  flex-direction: column;
-  text-decoration: none;
-  color: inherit;
-  width: 100%;
-  outline: none;
-}
-
-.cardLink:focus-visible {
-  outline: 2px solid var(--color-primary, #8bb397);
-  outline-offset: 4px;
-  border-radius: 12px;
-}
-
-/* 4:3 Rounded Banner Image Canvas */
-.imageFrame {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: 12px;
-  overflow: hidden;
-  position: relative;
-  background-color: #181818;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-@media (max-width: 620px) {
-  .imageFrame {
-    aspect-ratio: 16 / 10;
-    border-radius: 14px;
-  }
-}
-
-.cardImage {
-  object-fit: cover;
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.cardLink:hover .cardImage {
-  transform: scale(1.035);
-}
-
-/* Card Content directly below image: Structured 5-Block Vertical System */
-.cardContent {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  flex: 1;
-  padding-top: 0.85rem;
-}
-
-/* 1. Line 1: Category Badge (Strictly 1 line, fixed 20px height) */
-.categoryLine {
-  height: 20px;
-  line-height: 20px;
-  margin-bottom: 0.4rem;
-  display: flex;
-  align-items: center;
-}
-
-.categoryBadge {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #71717a;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: inline-block;
-  line-height: 1;
-}
-
-/* 2. Lines 2-3: Main Title (Strictly 2 lines budget, clamped & fixed height) */
-.cardTitle {
-  font-family: var(--font-display, "Plus Jakarta Sans", "Inter", -apple-system, sans-serif);
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.35;
-  color: #ffffff;
-  letter-spacing: -0.015em;
-  margin: 0 0 0.45rem 0;
-  height: calc(1.35em * 2);
-  min-height: calc(1.35em * 2);
-  max-height: calc(1.35em * 2);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  transition: color 0.2s ease;
-}
-
-@media (max-width: 620px) {
-  .cardTitle {
-    font-size: 1.1rem;
-    line-height: 1.35;
-    height: calc(1.35em * 2);
-    min-height: calc(1.35em * 2);
-    max-height: calc(1.35em * 2);
-    margin-bottom: 0.4rem;
-  }
-}
-
-.cardLink:hover .cardTitle {
-  color: #f4f4f5;
-}
-
-/* 3. Lines 4-5: Small Description (Strictly 2 lines budget, clamped & fixed height) */
-.cardDescription {
-  font-family: var(--font-body, "Inter", sans-serif);
-  font-size: 0.84rem;
-  line-height: 1.45;
-  color: #888e99;
-  margin: 0 0 0.65rem 0;
-  height: calc(1.45em * 2);
-  min-height: calc(1.45em * 2);
-  max-height: calc(1.45em * 2);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-@media (max-width: 620px) {
-  .cardDescription {
-    font-size: 0.86rem;
-    line-height: 1.45;
-    height: calc(1.45em * 2);
-    min-height: calc(1.45em * 2);
-    max-height: calc(1.45em * 2);
-  }
-}
-
-/* 4. Lines 6-7: Tech Stack Slot (Strictly 2 lines budget, pills match category style) */
-.techStackSlot {
-  height: 48px;
-  min-height: 48px;
-  max-height: 48px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  align-content: flex-start;
-  overflow: hidden;
-  margin-bottom: 0.65rem;
-}
-
-.techBadge {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #8c93a0;
-  background-color: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 4px;
-  padding: 0.15rem 0.45rem;
-  line-height: 1.25;
-  white-space: nowrap;
-  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
-}
-
-.cardLink:hover .techBadge {
-  color: #d4d4d8;
-  border-color: rgba(255, 255, 255, 0.16);
-  background-color: rgba(255, 255, 255, 0.06);
-}
-
-.techBadgeMore {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.68rem;
-  font-weight: 500;
-  color: #52525b;
-  align-self: center;
-  padding: 0.15rem 0.3rem;
-}
-
-[data-theme="paper"] .categoryBadge,
-:global([data-theme="paper"]) .categoryBadge {
-  color: #71717a;
-}
-
-[data-theme="paper"] .techBadge,
-:global([data-theme="paper"]) .techBadge {
-  color: #52525b;
-  background-color: rgba(0, 0, 0, 0.04);
-  border-color: rgba(0, 0, 0, 0.09);
-}
-
-[data-theme="paper"] .cardLink:hover .techBadge,
-:global([data-theme="paper"]) .cardLink:hover .techBadge {
-  color: #27272a;
-  border-color: rgba(0, 0, 0, 0.18);
-  background-color: rgba(0, 0, 0, 0.07);
-}
-
-/* 5. Line 8: Date (Pinned to bottom row) */
-.dateRow {
-  margin-top: auto;
-  padding-top: 0.65rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  display: flex;
-  align-items: center;
-  height: 20px;
-  line-height: 20px;
-}
-
-[data-theme="paper"] .dateRow,
-:global([data-theme="paper"]) .dateRow {
-  border-top-color: rgba(0, 0, 0, 0.08);
-}
-
-.cardDate {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.72rem;
-  color: #52525b;
-  display: block;
-}
-
-/* Empty State */
 .emptyState {
+  padding-block: 3rem;
   text-align: center;
-  padding: 5rem 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
 }
 
 .emptyTitle {
-  font-family: var(--font-display, sans-serif);
-  font-size: 1.35rem;
-  font-weight: 600;
-  color: #ffffff;
   margin: 0;
-}
-
-.emptyDesc {
-  font-family: var(--font-body, sans-serif);
-  font-size: 0.92rem;
-  color: #71717a;
-  margin: 0;
+  color: var(--project-muted);
 }
 
 .resetBtn {
   margin-top: 1rem;
-  padding: 0.65rem 1.75rem;
-  border-radius: 0;
-  background-color: #ff8bd2;
+  padding: 0.75rem;
+  color: var(--project-accent);
+  background: transparent;
   border: none;
-  color: #000000;
-  font-family: var(--font-display, "Plus Jakarta Sans", "Inter", sans-serif);
-  font-size: 0.88rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
   cursor: pointer;
-  box-shadow: 0 2px 12px rgba(255, 139, 210, 0.3);
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.resetBtn:hover {
-  background-color: #ff70c7;
-  transform: translateY(-1px);
-}
-
-/* =========================================================================
-   LIGHT THEME OVERRIDES FOR PROJECTS PAGE
-   ========================================================================= */
-:global([data-theme="light"]) .pageRoot {
-  background-color: #f9f7f2;
-  color: #111111;
-}
-
-:global([data-theme="light"]) .pageTitle {
-  color: #111111;
-}
-
-:global([data-theme="light"]) .pageSubtitle {
-  color: #5e5953;
-}
-
-:global([data-theme="light"]) .searchInput {
-  background-color: #ffffff;
-  border-color: rgba(0, 0, 0, 0.1);
-  color: #111111;
-}
-
-:global([data-theme="light"]) .searchInput:focus {
-  border-color: #111111;
-}
-
-:global([data-theme="light"]) .searchIcon {
-  color: #71717a;
-}
-
-:global([data-theme="light"]) .filterPill {
-  color: #5e5953;
-  background-color: rgba(0, 0, 0, 0.04);
-  border-color: rgba(0, 0, 0, 0.08);
-}
-
-:global([data-theme="light"]) .filterPill:hover {
-  color: #111111;
-  background-color: rgba(0, 0, 0, 0.08);
-}
-
-:global([data-theme="light"]) .filterPillActive {
-  background-color: #111111;
-  color: #ffffff !important;
-  border-color: #111111;
-}
-
-:global([data-theme="light"]) .cardCanvas {
-  background-color: #ffffff;
-  border-color: rgba(0, 0, 0, 0.08);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
-}
-
-:global([data-theme="light"]) .cardCanvas:hover {
-  border-color: rgba(0, 0, 0, 0.2);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
-}
-
-:global([data-theme="light"]) .imageFrame {
-  background-color: #f0ebe1;
-}
-
-:global([data-theme="light"]) .cardTitle {
-  color: #111111;
-}
-
-:global([data-theme="light"]) .cardCanvas:hover .cardTitle {
-  color: #15803d;
-}
-
-:global([data-theme="light"]) .cardDesc {
-  color: #5e5953;
-}
-
-:global([data-theme="light"]) .techBadge {
-  background-color: #eee8dc;
-  border-color: #ded7c8;
-  color: #272421;
-}
-
-:global([data-theme="light"]) .cardDate {
-  color: #71717a;
-}
-
-:global([data-theme="light"]) .emptyTitle {
-  color: #111111;
-}
-
-:global([data-theme="light"]) .emptyDesc {
-  color: #5e5953;
-}
-
-:global([data-theme="light"]) .resetBtn {
-  background-color: #ff8bd2;
-  border: none;
-  color: #000000;
-}
-
-:global([data-theme="light"]) .resetBtn:hover {
-  background-color: #ff70c7;
 }

@@ -11,6 +11,7 @@ import styles from "./ProjectCard.module.css";
 interface ProjectCardProps {
   project: Project;
   index?: number;
+  priority?: boolean;
   className?: string;
   config?: Partial<ProjectCardLayoutConfig>;
 }
@@ -18,6 +19,7 @@ interface ProjectCardProps {
 export function ProjectCard({
   project,
   index = 0,
+  priority = false,
   className,
   config,
 }: ProjectCardProps) {
@@ -101,10 +103,9 @@ export function ProjectCard({
     <motion.article
       layout
       className={`${styles.card} ${className || ""}`}
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={false}
+      animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.97 }}
-      viewport={{ once: true, margin: "-30px" }}
       transition={{
         layout: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
         duration: 0.45,
@@ -124,7 +125,7 @@ export function ProjectCard({
             alt={project.imageAlt || project.title}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
-            loading={index < 3 ? "eager" : "lazy"}
+            loading={priority ? "eager" : "lazy"}
             className={styles.cardImage}
           />
         </Link>
@@ -151,8 +152,10 @@ export function ProjectCard({
           </h3>
 
           <div className={styles.cardMeta}>
-            {showCategory && <span>{project.category} / </span>}
-            <span>{planned ? "Planned project" : "Existing project"}</span>
+            {showCategory && (
+              <span>{[project.category, ...(project.additionalCategories ?? [])].join(", ")}</span>
+            )}
+            <span>{planned ? "Planned" : "Existing"}</span>
             {showDate && <time>{project.date}</time>}
           </div>
 
@@ -204,8 +207,9 @@ export function ProjectCard({
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.actionLink}
+                  aria-label={planned ? `Read the ${project.title} proposal on GitHub` : `View ${project.title} source on GitHub`}
                 >
-                  {planned ? "Proposal" : "Source"}
+                  {planned ? "GitHub plan" : "Source"}
                 </a>
               )}
 

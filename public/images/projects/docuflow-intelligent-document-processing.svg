@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560">
+<defs>
+  <pattern id="mesh" width="84" height="49" patternUnits="userSpaceOnUse"><path d="M0 0 84 49M84 0 0 49" fill="none" stroke="#9e573a" opacity=".16"/></pattern>
+  <linearGradient id="wash" x2="1" y2="1"><stop stop-color="#f9e8ce"/><stop offset="1" stop-color="#f0b886"/></linearGradient>
+  <g id="tile" stroke="#282732" stroke-width="3" stroke-linejoin="round">
+    <path d="M-112-12 0-78 112-12V0L0 66-112 0Z" fill="#9e573a"/>
+    <path d="M-112-12 0 54v12L-112 0Z" fill="#f0b886"/>
+    <path d="M-112-12 0-78 112-12 0 54Z" fill="currentColor"/>
+  </g>
+</defs>
+<path fill="url(#wash)" d="M0 0h960v560H0z"/>
+<path fill="url(#mesh)" d="M0 0h960v560H0z"/>
+<g transform="translate(0 610) scale(1 -1)" fill="none" stroke="#9e573a" stroke-width="3">
+  <path d="M-30 257 184 382 480 210 776 382 990 257M-30 279 184 404 480 232 776 404 990 279"/>
+  <path d="M-30 235 184 360 480 188 776 360 990 235" stroke-dasharray="10 9"/>
+  <path d="M280 615 480 498 680 615M320 615 480 522 640 615M360 615 480 546 600 615M200-32 480 132 760-32M240-32 480 108 720-32" opacity=".45"/>
+  <path d="M184 382 480 555 776 382" stroke-dasharray="9 9" opacity=".6"/>
+</g>
+<g transform="translate(184 228) scale(1)">
+  <path transform="translate(0 16)" d="M-112 0 0-66 112 0 0 66Z" fill="#9e573a" opacity=".19"/>
+  <use href="#tile" y="0" color="#f0b886"/>
+  <use href="#tile" y="-25" color="#fffcf5"/>
+  <path d="M-37-49H12L38-23V49H-37ZM12-49V-23H38M-19-3H18M-19 18H12" transform="translate(0 -37) matrix(.82 -.48 .82 .48 0 0) scale(.83)" fill="none" stroke="#282732" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(776 228) scale(1)">
+  <path transform="translate(0 16)" d="M-112 0 0-66 112 0 0 66Z" fill="#9e573a" opacity=".19"/>
+  <use href="#tile" y="0" color="#f0b886"/>
+  <use href="#tile" y="-25" color="#fffcf5"/>
+  <path d="M-36-40H-14M14-40H36V48H-36V-40M-14-50H14V-30H-14ZM-18 6-5 21 20-7" transform="translate(0 -37) matrix(.82 -.48 .82 .48 0 0) scale(.83)" fill="none" stroke="#282732" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(480 400) scale(1.28)">
+  <path transform="translate(0 16)" d="M-112 0 0-66 112 0 0 66Z" fill="#9e573a" opacity=".19"/>
+  <use href="#tile" y="0" color="#f0b886"/>
+  <use href="#tile" y="-25" color="#f0b886"/>
+  <use href="#tile" y="-50" color="#282732"/>
+  <path d="M-45-22V-45H-22M22-45H45V-22M45 22V45H22M-22 45H-45V22M-54 0H54M-24-22H24M-24 22H8" transform="translate(0 -62) matrix(.82 -.48 .82 .48 0 0) scale(.83)" fill="none" stroke="#f0b886" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

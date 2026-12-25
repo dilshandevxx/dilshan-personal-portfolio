@@ -37,7 +37,7 @@ export const expertise = [
 
 // Each project plan uses its repository name as its permanent portfolio slug.
 function projectPlan(plan: Pick<Project,
-  "slug" | "title" | "category" | "description" | "longDescription" |
+  "slug" | "title" | "category" | "additionalCategories" | "imageAlt" | "description" | "longDescription" |
   "architecture" | "highlights" | "challenges" | "tags"
 >): Project {
   return {
@@ -45,6 +45,7 @@ function projectPlan(plan: Pick<Project,
     status: "Planned",
     date: "Roadmap",
     tagline: plan.description,
+    image: `/images/projects/${plan.slug}.svg`,
     githubUrl: `https://github.com/dilshandevxx/${plan.slug}`,
     stars: 0,
     metricsDetail: [],
@@ -58,7 +59,8 @@ export const portfolioProjects: Project[] = [
   {
     slug: "production-rag-platform",
     title: "Production RAG Platform",
-    category: "Research",
+    category: "AI/ML",
+    additionalCategories: ["Backend"],
     tagline: "Ask questions about uploaded documents and follow citations back to the source.",
     description: "Search documents and stream answers with citations.",
     longDescription: "A search for an exact term and a question in everyday language can point to different passages. This application combines both kinds of search and links answers to the passages it retrieves.",
@@ -128,7 +130,8 @@ export const portfolioProjects: Project[] = [
   {
     slug: "foodlence-backend",
     title: "FoodLence Backend",
-    category: "Use Cases",
+    category: "Backend",
+    additionalCategories: ["AI/ML"],
     tagline: "Connect scanned ingredient lists to individual and family allergy profiles.",
     description: "Compare scanned ingredients with family profiles and flag uncertain matches.",
     longDescription: "I led platform, OCR and profile integration on the FoodLence team. My work connected text from scanned labels to user and family profiles, personalized warnings and the Docker services behind the API.",
@@ -208,7 +211,8 @@ export const portfolioProjects: Project[] = [
   {
     slug: "business-idea-generator",
     title: "IdeaSpark",
-    category: "Product",
+    category: "Full-Stack",
+    additionalCategories: ["AI/ML"],
     tagline: "Choose a topic and audience, then read a business idea as it takes shape.",
     description: "Stream a business idea from a topic and target audience.",
     longDescription: "Waiting for an entire model response leaves a blank page. IdeaSpark displays each part as it arrives, so readers can start with the premise while the rest of the proposal is still being generated.",
@@ -275,7 +279,7 @@ export const portfolioProjects: Project[] = [
     slug: "familycare-eldercare-system",
     title: "FamilyCare",
     date: "Existing",
-    category: "Open Source",
+    category: "Full-Stack",
     tagline: "Find caregivers and follow family updates in a shared dashboard.",
     description: "A university team project for coordinating eldercare.",
     longDescription: "FamilyCare brings caregiver discovery and family updates into one web application. Visitors can explore caregiver profiles, while families sign in to see their own dashboard, updates and messages.",
@@ -328,7 +332,8 @@ export const portfolioProjects: Project[] = [
     slug: "distributed-llm-inference-platform",
     title: "Distributed LLM Inference Platform",
     date: "Roadmap",
-    category: "Research",
+    category: "AI/ML",
+    additionalCategories: ["DevOps"],
     tagline: "A proposal for sharing GPU capacity across several language models.",
     description: "Planned architecture for routing requests across shared GPUs.",
     longDescription: "This design explores how a service could share a limited pool of GPUs among models. It documents the scheduling trade-offs and a validation plan. Implementation and load testing are still planned.",
@@ -373,8 +378,10 @@ export const portfolioProjects: Project[] = [
   projectPlan({
     slug: "ledgersync-reconciliation-platform",
     title: "LedgerSync",
-    category: "Company",
-    description: "Match orders, processor settlements and bank deposits, then give finance teams an explanation for every difference.",
+    category: "E-commerce",
+    additionalCategories: ["Backend"],
+    imageAlt: "Orders and bank deposits flow into a balance comparison.",
+    description: "Match online orders, payment settlements and deposits to flag differences.",
     longDescription: "A shop records individual sales, a payment processor batches them after fees and a bank posts a single deposit. Refunds can appear on a different day. Comparing totals in a spreadsheet makes it difficult to distinguish a timing difference from a genuinely missing payment.",
     architecture: "Start with a single application and a background importer. Stage files before committing a batch. The matcher writes proposed allocations in one transaction. The review service records decisions as new events and builds a read-only statement from approved records.",
     highlights: [
@@ -388,8 +395,10 @@ export const portfolioProjects: Project[] = [
   projectPlan({
     slug: "docuflow-intelligent-document-processing",
     title: "DocuFlow AI",
-    category: "Use Cases",
-    description: "Extract invoice fields, check them against purchase orders and show reviewers the source of each discrepancy.",
+    category: "AI/ML",
+    additionalCategories: ["Backend"],
+    imageAlt: "A scanner matches an invoice with a purchase order.",
+    description: "Extract invoice details and flag mismatches against purchase orders.",
     longDescription: "An accounts payable team receives scanned invoices, PDFs and photographs in different layouts. Typing every field twice is slow, yet an apparently small recognition mistake can change a quantity or supplier identity. Reviewers need to inspect the original evidence before accepting a record.",
     architecture: "Use an asynchronous worker for document processing. Separate text recognition from field mapping and arithmetic checks so the same document can be evaluated with several extractors. An export worker consumes approved records and saves a receipt.",
     highlights: [
@@ -403,8 +412,10 @@ export const portfolioProjects: Project[] = [
   projectPlan({
     slug: "routewise-logistics-optimization",
     title: "RouteWise",
-    category: "Use Cases",
-    description: "Plan delivery routes around vehicle capacity and customer time windows, then revise unfinished stops when a driver becomes unavailable.",
+    category: "Logistics",
+    additionalCategories: ["Full-Stack"],
+    imageAlt: "A package and a van connect through a route planner.",
+    description: "Plan delivery routes around van capacity, time windows and driver changes.",
     longDescription: "A dispatcher can place nearby addresses on the same route and still miss delivery windows or overload a vehicle. A useful plan must explain which stops are feasible and what changes when a vehicle breaks down midway through a shift.",
     architecture: "Keep optimization separate from dispatch. A solver worker reads an immutable input snapshot, runs under a time limit and returns a candidate. A dispatcher publishes a version. The driver view follows the published plan until another version is accepted.",
     highlights: [
@@ -418,8 +429,10 @@ export const portfolioProjects: Project[] = [
   projectPlan({
     slug: "demandiq-retail-forecasting-platform",
     title: "DemandIQ",
-    category: "Research",
-    description: "Forecast demand by store and product, then explain how stock, supplier lead times and pack sizes affect a proposed order.",
+    category: "E-commerce",
+    additionalCategories: ["AI/ML"],
+    imageAlt: "A sales chart connects shopping activity to stock planning.",
+    description: "Forecast store demand and suggest how much stock to reorder.",
     longDescription: "A retailer can lose sales when a shelf is empty and waste stock when an order is too large. A zero in a sales file could mean no demand, a closed shop or an unavailable item. Planners need the assumptions behind a recommendation before they can trust it.",
     architecture: "Separate demand estimation from replenishment policy. A scheduled job writes immutable predictions for a cutoff date. A deterministic calculator combines them with an inventory snapshot. Recalculate a changed order policy without retraining the model.",
     highlights: [
@@ -433,8 +446,9 @@ export const portfolioProjects: Project[] = [
   projectPlan({
     slug: "releasepilot-progressive-delivery",
     title: "ReleasePilot",
-    category: "Product",
-    description: "Compare a canary release with its stable version, pause when evidence is incomplete and record every rollout decision.",
+    category: "DevOps",
+    imageAlt: "A rollout branches between two versions of a service.",
+    description: "Compare canary and stable releases before expanding or rolling back.",
     longDescription: "A release can pass unit tests and still introduce slow responses under realistic traffic. A deployment controller moves traffic, but the release owner needs to know which signals justified the move and how to undo it when those signals deteriorate.",
     architecture: "Keep Argo Rollouts responsible for traffic and replica transitions. ReleasePilot should validate policy, record evidence and request the next permitted transition. Use a reconcile loop so restarts read actual cluster state before retrying a decision.",
     highlights: [
@@ -448,8 +462,9 @@ export const portfolioProjects: Project[] = [
   projectPlan({
     slug: "inspectai-industrial-quality-inspection",
     title: "InspectAI",
-    category: "Research",
-    description: "Locate possible defects in fabric images and let an inspector review each finding before it enters a quality report.",
+    category: "AI/ML",
+    imageAlt: "Fabric samples pass through visual inspection and review.",
+    description: "Detect fabric defects and send uncertain findings to an inspector.",
     longDescription: "An inspector working through a long fabric roll may see hundreds of nearly identical sections. Small marks can span two camera frames. Counting a defect twice can distort a supplier report, while a missed defect can reach the cutting table. A useful inspection tool should preserve the original image and the reason for each decision.",
     architecture: "Start with an offline training job and a separate inference worker. Save the input manifest and model artifact for each run. Keep detection proposals immutable. Generate confirmed findings from human decisions so a new model never overwrites an inspector's record.",
     highlights: [
@@ -463,8 +478,9 @@ export const portfolioProjects: Project[] = [
   projectPlan({
     slug: "voicedesk-multilingual-support-ai",
     title: "VoiceDesk AI",
-    category: "Use Cases",
-    description: "Turn consented support calls into timestamped transcripts, draft tickets and follow-up tasks for agent review in English, Sinhala and Tamil.",
+    category: "AI/ML",
+    imageAlt: "Audio from a headset becomes a transcript for review.",
+    description: "Turn English, Sinhala and Tamil support calls into draft tickets.",
     longDescription: "Support agents often switch languages during a call and type a summary afterward. A wrong date or a missing promise can create a second call. Reviewers need to trace each proposed action back to the conversation, particularly when a caller uses more than one language.",
     architecture: "Process recordings locally for the first pilot. Store restricted audio separately from redacted segments. Recompute the summary when a transcript revision changes and invalidate any previous approval. Keep ticket export independent from model inference.",
     highlights: [
@@ -478,8 +494,10 @@ export const portfolioProjects: Project[] = [
   projectPlan({
     slug: "tenantcore-enterprise-saas",
     title: "TenantCore",
-    category: "Company",
-    description: "Give organizations separate workspaces, controlled membership and a transparent record of subscription usage.",
+    category: "SaaS",
+    additionalCategories: ["Backend"],
+    imageAlt: "An access control layer separates two company workspaces.",
+    description: "Manage workspace permissions, invitations and subscription usage.",
     longDescription: "A business application needs to serve companies with different identity providers, plans and permissions. A person can be an administrator in one organization and a guest in another. Mixing those roles in a shared cache or background job could expose information to the wrong company.",
     architecture: "Start with a modular application using one database. Resolve organization membership on the server before opening a tenant-scoped transaction. Keep the identity provider responsible for authentication. Store workspace roles and subscription rules in the application.",
     highlights: [
@@ -493,8 +511,9 @@ export const portfolioProjects: Project[] = [
   projectPlan({
     slug: "buildforge-ci-optimization",
     title: "BuildForge",
-    category: "Product",
-    description: "Show which tests a code change might affect, explain the selection and compare it with the full continuous integration suite.",
+    category: "DevOps",
+    imageAlt: "Code changes feed a test runner and a results checklist.",
+    description: "Select tests affected by code changes and compare them with full CI runs.",
     longDescription: "Developers wait for unrelated tests in a growing repository, yet skipping a shared dependency can hide failures. Teams need a way to experiment with test selection while retaining an independent check on correctness.",
     architecture: "Keep planning independent from execution. A read-only importer stores snapshots and timings. The planner returns a list of suites and dependency paths. A separate comparison job checks the proposed plan against complete test reports for the same commit.",
     highlights: [
@@ -508,8 +527,10 @@ export const portfolioProjects: Project[] = [
   projectPlan({
     slug: "dispatchos-field-service-platform",
     title: "DispatchOS",
-    category: "Company",
-    description: "Assign work orders to qualified technicians, reserve the required parts and synchronize field updates when a device reconnects.",
+    category: "Logistics",
+    additionalCategories: ["Full-Stack"],
+    imageAlt: "A schedule connects repair requests to a technician on the road.",
+    description: "Assign technicians, reserve parts and sync field updates after offline visits.",
     longDescription: "A dispatcher can send the nearest available technician and still lose a visit because the job needs a different certification or a replacement part. Field crews may have unreliable connectivity. Dispatchers need to see which constraints made an appointment possible and when the plan has changed.",
     architecture: "Start with a scheduling API, an assignment transaction and a device outbox. The server validates eligibility again when a dispatcher confirms. A technician receives only assigned jobs. Offline events are uploaded with a stable client identity and sequence.",
     highlights: [
@@ -523,8 +544,9 @@ export const portfolioProjects: Project[] = [
   projectPlan({
     slug: "cloudport-enterprise-deployment-toolkit",
     title: "CloudPort",
-    category: "Company",
-    description: "Help a customer install, validate and upgrade a packaged application in a restricted environment, with a recovery plan for failed upgrades.",
+    category: "DevOps",
+    imageAlt: "A deployment package moves through a cloud to a server.",
+    description: "Check prerequisites, install software and rehearse recovery at customer sites.",
     longDescription: "A vendor's development cluster may have public image access, default storage and unrestricted networking. A customer site might have only an internal registry, a specific storage class and scheduled maintenance windows. Discovering these differences midway through deployment wastes the window and complicates recovery.",
     architecture: "Use an operator-run command line tool with an immutable release manifest and a local run journal. Preflight should describe missing dependencies without changing them. Apply only the reviewed plan. Keep customer credentials in their existing secret store.",
     highlights: [
@@ -538,8 +560,10 @@ export const portfolioProjects: Project[] = [
   projectPlan({
     slug: "streampulse-iot-monitoring-platform",
     title: "StreamPulse",
-    category: "Use Cases",
-    description: "Replay vehicle sensor readings, detect sustained temperature excursions and distinguish a genuine incident from a gap in reporting.",
+    category: "IoT",
+    additionalCategories: ["Data Engineering"],
+    imageAlt: "A sensor sends temperature readings to a monitoring chart.",
+    description: "Track vehicle temperatures and recover missing readings after outages.",
     longDescription: "A dashboard showing the last temperature can look normal after a vehicle loses connectivity. When the vehicle reconnects, late readings may reveal a long excursion. Operators need both a current view and a historical timeline that explains when the data became available.",
     architecture: "Separate device freshness from temperature evaluation. A durable ingest stage writes validated samples. A trip worker processes event-time windows and revisits the affected interval when late data arrives. Send only changes in incident state to a mock notification sink.",
     highlights: [
@@ -553,8 +577,9 @@ export const portfolioProjects: Project[] = [
   projectPlan({
     slug: "contractlens-ai-contract-intelligence",
     title: "ContractLens",
-    category: "Use Cases",
-    description: "Compare agreement versions and help reviewers trace proposed deadlines, obligations and clause changes to their original pages.",
+    category: "AI/ML",
+    imageAlt: "A magnifier links a contract to its renewal calendar.",
+    description: "Compare contract versions and trace changed deadlines to the source.",
     longDescription: "Procurement teams receive a revised agreement with reordered sections, changed dates and wording that looks nearly identical to the previous version. A plain text diff can obscure the business change. Reviewers need a way to verify every extracted detail before adding it to a shared calendar.",
     architecture: "Keep source ingestion, clause alignment and obligation extraction independently testable. Start with a heading and text-diff baseline. Use semantic similarity to suggest candidates. Preserve raw wording alongside normalized values. Only a reviewer can determine which version applies.",
     highlights: [
@@ -568,8 +593,10 @@ export const portfolioProjects: Project[] = [
   projectPlan({
     slug: "experimenthub-feature-experimentation",
     title: "ExperimentHub",
-    category: "Product",
-    description: "Assign users consistently to product variants, collect exposure events and compare outcomes with explicit quality checks.",
+    category: "Data Engineering",
+    additionalCategories: ["E-commerce"],
+    imageAlt: "A feature flag splits traffic into two measured variants.",
+    description: "Split traffic between product variants and compare conversion rates.",
     longDescription: "A team rolling out a new checkout can count people who never saw the change, assign returning visitors to different variants or declare a winner before enough data arrives. Teams need a repeatable assignment policy and clear definitions for exposure, conversion and guardrail metrics.",
     architecture: "Separate flag evaluation from event processing. A client can use a previously validated configuration during a short outage and then fall back to the control experience when it expires. An analysis job snapshots eligible exposures and mature outcome windows before computing results.",
     highlights: [

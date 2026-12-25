@@ -6,23 +6,18 @@ import { motion, AnimatePresence } from "framer-motion";
 import { SkyLabsNavbar } from "@/components/SkyLabsNavbar";
 import MainFooter from "@/components/MainFooter";
 import { ProjectCard } from "@/components/ProjectCard";
-import { ArrowUpRight, Rss } from "lucide-react";
+import { Rss } from "lucide-react";
 import styles from "./projectsPage.module.css";
 import { cmsDataStore, ProjectCardLayoutConfig } from "@/services/cmsDataStore";
 import { projectsList, mergeProjectCatalog, type Project } from "@/data/projects";
-import { projectFilters, type ProjectFilter } from "@/data/projectCategories";
-import { portfolioProfile, siteConfig } from "@/data/content";
-
-const articles = siteConfig.blogPosts.filter((post) =>
-  portfolioProfile.writing.some((slug) => slug === post.slug)
-);
+import { matchesProjectFilter, projectFilters, type ProjectFilter } from "@/data/projectCategories";
 
 export default function ProjectsClient() {
   const [selectedCategory, setSelectedCategory] = useState<ProjectFilter>("All");
   const [projects, setProjects] = useState<Project[]>(projectsList);
   const [cardConfig, setCardConfig] = useState<Partial<ProjectCardLayoutConfig>>({
     titleLines: 2,
-    descriptionLines: 2,
+    descriptionLines: 3,
     techStackLines: 2,
     showCategory: true,
     showDate: true,
@@ -67,12 +62,21 @@ export default function ProjectsClient() {
     };
   }, []);
 
-  const filteredProjects = projects.filter(
-    (project) => selectedCategory === "All" || project.category === selectedCategory
+  const filteredProjects = projects.filter((project) =>
+    matchesProjectFilter(project, selectedCategory)
   );
-  const showArticles = articles.length > 0 && (selectedCategory === "All" || selectedCategory === "Articles");
-  const work = filteredProjects.filter((project) => project.status !== "Planned");
-  const plans = filteredProjects.filter((project) => project.status === "Planned");
+  const sections = [
+    {
+      id: "current",
+      title: "Current projects",
+      projects: filteredProjects.filter((project) => project.status === "Existing"),
+    },
+    {
+      id: "roadmap",
+      title: "Future projects",
+      projects: filteredProjects.filter((project) => project.status === "Planned"),
+    },
+  ];
 
   return (
     <div className={styles.pageRoot}>
@@ -88,7 +92,7 @@ export default function ProjectsClient() {
               title="RSS Feed"
               aria-label="Subscribe to RSS Feed"
             >
-              <Rss size={16} className={styles.rssIcon} />
+              <Rss size={16} aria-hidden="true" />
             </Link>
           </div>
 
@@ -117,10 +121,10 @@ export default function ProjectsClient() {
           </nav>
         </header>
 
-        {filteredProjects.length === 0 && !showArticles && (
+        {filteredProjects.length === 0 && (
           <div className={styles.emptyState}>
             <p className={styles.emptyTitle} role="status">
-              No {selectedCategory.toLowerCase()} published yet.
+              No projects in {selectedCategory} yet.
             </p>
             <button
               type="button"
@@ -132,69 +136,31 @@ export default function ProjectsClient() {
           </div>
         )}
 
-        {work.length > 0 && (
-          <section className={styles.gridSection} aria-label="Existing projects">
+        {sections.map((section) => section.projects.length > 0 && (
+          <section
+            key={section.id}
+            id={section.id}
+            className={styles.gridSection}
+            aria-labelledby={`${section.id}-heading`}
+          >
+            <h2 id={`${section.id}-heading`} className={styles.sectionTitle}>
+              {section.title}
+            </h2>
             <motion.div layout className={styles.projectsGrid}>
-              <AnimatePresence mode="popLayout">
-                {work.map((project, idx) => (
+              <AnimatePresence initial={false}>
+                {section.projects.map((project, index) => (
                   <ProjectCard
                     key={project.slug}
                     project={project}
-                    index={idx}
+                    index={index}
+                    priority={section.id === "current" && index < 3}
                     config={cardConfig}
                   />
                 ))}
               </AnimatePresence>
             </motion.div>
           </section>
-        )}
-
-        {plans.length > 0 && (
-          <section className={styles.roadmap} id="roadmap" aria-labelledby="roadmap-heading">
-            <h2 id="roadmap-heading">Planned projects</h2>
-            <p className={styles.roadmapIntro}>
-              {selectedCategory === "Company" ? "Proposals for internal business operations." : "These are design proposals."} Each README describes the problem, proposed stack
-              and tests for a future implementation.
-            </p>
-            <ul className={styles.planList}>
-              {plans.map((project) => (
-                <li key={project.slug} className={styles.planRow}>
-                  <h3>
-                    <Link href={`/projects/${project.slug}`}>{project.title}</Link>
-                  </h3>
-                  <p>{project.description}</p>
-                  {project.githubUrl && (
-                    <a
-                      className={styles.planLink}
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Read the ${project.title} proposal on GitHub`}
-                    >
-                      GitHub README <ArrowUpRight size={16} aria-hidden="true" />
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {showArticles && (
-          <section className={styles.roadmap} aria-labelledby="articles-heading">
-            <h2 id="articles-heading">Articles</h2>
-            <ul className={styles.planList}>
-              {articles.map((post) => (
-                <li key={post.slug}>
-                  <Link href={`/blog/${post.slug}`} className={styles.articleLink}>
-                    <span>{post.title}</span>
-                    <ArrowUpRight size={18} aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+        ))}
       </main>
 
       <MainFooter />

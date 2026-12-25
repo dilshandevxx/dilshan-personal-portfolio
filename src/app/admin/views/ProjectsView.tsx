@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import styles from "../admin.module.css";
 import { Project, getProjectThumbnail } from "@/data/projects";
-import { projectFilters as categories } from "@/data/projectCategories";
+import { matchesProjectFilter, projectFilters as categories } from "@/data/projectCategories";
 import { cmsDataStore, DEFAULT_GLOBAL_SETTINGS, ProjectCardLayoutConfig } from "@/services/cmsDataStore";
 
 interface ProjectsViewProps {
@@ -88,8 +88,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
       p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
       p.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()));
 
-    const matchesCategory =
-      selectedCategory === "All" || p.category === selectedCategory;
+    const matchesCategory = matchesProjectFilter(p, selectedCategory);
 
     return matchesSearch && matchesCategory;
   });
@@ -593,7 +592,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
             {categories
               .filter((c) => c !== "All")
               .map((cat) => {
-                const count = projects.filter((p) => p.category === cat).length;
+                const count = projects.filter((p) => matchesProjectFilter(p, cat)).length;
                 return (
                   <div
                     key={cat}
@@ -743,7 +742,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                       onChange={(e) => setCardConfig({ ...cardConfig, showCategory: e.target.checked })}
                       style={{ accentColor: "#a3e635", width: "16px", height: "16px" }}
                     />
-                    <span>Show Category Line (Product, Research, Company)</span>
+                    <span>Show project categories</span>
                   </label>
                 </div>
 

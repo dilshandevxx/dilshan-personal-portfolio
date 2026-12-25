@@ -3,7 +3,7 @@ import { portfolioCategory, type PortfolioCategory } from "./projectCategories";
 export interface ProjectMetric { label: string; value: string; }
 export interface ProjectStackLayer { layer: string; technologies: string[]; }
 export type ProjectStatus = "Existing" | "Planned";
-export type ProjectCategory = PortfolioCategory | "AI/ML" | "AI Infrastructure" | "MLOps" | "Platform Engineering" | "SRE" | "Systems" | "Security" | "Distributed Systems" | "Data Engineering" | "DevOps" | "Full-Stack" | "Landing" | "Others";
+export type ProjectCategory = PortfolioCategory | "AI Infrastructure" | "MLOps" | "Platform Engineering" | "SRE" | "Systems" | "Security" | "Distributed Systems" | "Landing" | "Others";
 
 export interface ArchitectureStep {
   step: string;
@@ -66,6 +66,7 @@ export interface ProjectSectionConfig {
 }
 
 export interface Project {
+  additionalCategories?: PortfolioCategory[];
   imageAlt?: string;
   evidence?: { label: string; text: string; url: string };
   resume?: string;
@@ -172,7 +173,9 @@ export function resolveProjectContent(saved: Project, original: Project | undefi
   const category = portfolioCategory(saved.category, original?.category);
   if (!original) return { ...saved, category };
   const oldCover = previousCovers[saved.slug];
-  const legacy = oldCover && (saved.image || saved.coverImage) === oldCover;
+  const savedImage = saved.image || saved.coverImage;
+  const legacy = (oldCover && savedImage === oldCover) ||
+    (original.image && (!savedImage || FALLBACK_THUMBNAILS.includes(savedImage)));
   const status = saved.status === "Planned" || saved.status === "Existing"
     ? saved.status : original.status;
   const githubUrl = saved.githubUrl || original.githubUrl;
