@@ -1057,6 +1057,17 @@ button.navbar-button:hover .circle {
   flex: 1;
 }
 
+@media (max-width: 768px) {
+  .blog-stream-wrapper .segmented-pill-btn {
+    min-height: 40px;
+  }
+
+  .blog-stream-wrapper .search-unified-input {
+    min-width: 0;
+    font-size: 1rem;
+  }
+}
+
 .search-unified-input::placeholder {
   color: var(--color-text-muted);
 }

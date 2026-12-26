@@ -11,7 +11,7 @@
 
 @media (max-width: 768px) {
   .faqSection {
-    padding: clamp(3rem, 5vw, 4rem) clamp(1.5rem, 5vw, 2.5rem);
+    padding: var(--mobile-section-space) var(--mobile-gutter);
   }
 }
 
@@ -111,6 +111,33 @@
 .svgPlus {
   width: 18px;
   height: 18px;
+}
+
+@media (max-width: 768px) {
+  .header {
+    margin-bottom: var(--mobile-heading-gap);
+  }
+
+  .headline {
+    font-size: var(--mobile-heading);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .triggerButton {
+    padding: 1rem 0;
+    gap: 0.875rem;
+  }
+
+  .questionText {
+    font-size: 1rem;
+    text-wrap: pretty;
+  }
+
+  .plusIcon {
+    width: 28px;
+    height: 28px;
+  }
 }
 
 /* Answer Drawer */

@@ -33,6 +33,12 @@ export interface BlogPost {
   featured?: boolean;
 }
 
+export interface JourneyMilestone {
+  year: string;
+  title: string;
+  paragraphs: string[];
+}
+
 export interface TimelineEntry {
   period: string;
   role: string;

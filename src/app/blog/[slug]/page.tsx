@@ -6,6 +6,7 @@ import { postsData } from '@/data/notes';
 import { SkyLabsNavbar } from '@/components/SkyLabsNavbar';
 import MainFooter from '@/components/MainFooter';
 import { ReadingProgressBar } from '@/components/ReadingProgressBar';
+import { CopyShareButton } from '@/components/CopyShareButton';
 import { ArrowLeft, Bookmark } from 'lucide-react';
 import styles from './post.module.css';
 
@@ -67,6 +68,18 @@ export async function generateMetadata({ params }: PageProps) {
   return {
     title: `${post.title} — Dilshan`,
     description: post.summary,
+    alternates: {
+      canonical: `https://heydilshan.me/blog/${post.slug}`,
+    },
+    openGraph: {
+      title: `${post.title} — Dilshan`,
+      description: post.summary,
+      url: `https://heydilshan.me/blog/${post.slug}`,
+      type: 'article',
+      publishedTime: post.publishedAt,
+      authors: ['Dilshan'],
+      tags: post.tags,
+    },
   };
 }
 
@@ -92,8 +105,27 @@ export default async function BlogPostPage({ params }: PageProps) {
     }
   };
 
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: post.title,
+    description: post.summary,
+    datePublished: post.publishedAt,
+    author: {
+      '@type': 'Person',
+      name: 'Dilshan',
+      url: 'https://heydilshan.me',
+    },
+    keywords: post.tags.join(', '),
+    url: `https://heydilshan.me/blog/${post.slug}`,
+  };
+
   return (
     <div className="themedPageShell" style={{ paddingTop: '6.5rem' }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <ReadingProgressBar />
       <SkyLabsNavbar />
       <article className={styles.articleContainer}>
@@ -103,7 +135,10 @@ export default async function BlogPostPage({ params }: PageProps) {
             <ArrowLeft size={14} />
             <span>All Essays</span>
           </Link>
-          <span>{post.readingTime}</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <span>{post.readingTime}</span>
+            <CopyShareButton urlPath={`/blog/${post.slug}`} label="Share" />
+          </div>
         </nav>
 
         {/* Article Header */}
@@ -175,7 +210,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               Have thoughts, questions, or alternative perspectives on this essay?
             </p>
             <a
-              href={`mailto:dilshan.devxx@gmail.com?subject=Re:%20${encodeURIComponent(post.title)}`}
+              href={`mailto:dilshandev.me@gmail.com?subject=Re:%20${encodeURIComponent(post.title)}`}
               className={styles.emailPrompt}
             >
               <span>Send response via email</span>

@@ -7,7 +7,7 @@
 
 import { projectsList as initialProjectsList, Project, getProjectThumbnail, DEFAULT_PROJECT_LINK_COLOR } from "@/data/projects";
 import { PROJECTS_DATA } from "@/data/projectsData";
-import { siteConfig } from "@/data/content";
+import { projectBanner } from "@/data/content";
 import { isSanityConfigured, sanityFetch, sanityMutate } from "@/sanity/client";
 import { ALL_PROJECTS_QUERY, HOMEPAGE_SECTIONS_QUERY, MEDIA_ASSETS_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/queries";
 
@@ -141,6 +141,17 @@ const STORAGE_KEYS = {
 // Default seed for media library: only pure site media assets (no mock project card titles)
 const DEFAULT_MEDIA_ASSETS: CMSMediaAsset[] = [
   {
+    id: "media-engineering-workspace",
+    name: "Engineering Workspace",
+    url: projectBanner.src,
+    type: "image",
+    format: "WEBP",
+    width: 2098,
+    height: 749,
+    size: "192 KB",
+    createdAt: "2026-12-25T11:01:01Z",
+  },
+  {
     id: "media-video-1",
     name: "Skyline Banner Video",
     url: "/images/skyline_banner.mp4",
@@ -238,10 +249,10 @@ export const DEFAULT_HOMEPAGE_DATA: HomepageCMSData = {
   aboutHeading: "ABOUT ME",
   aboutButtonText: "ABOUT ME",
   aboutStatement: "I engineer high-throughput machine learning systems, low-latency model inference runtimes, and resilient cloud infrastructure built to perform deterministically under demanding production scale. My approach is simple — remove unnecessary complexity, optimize memory and latency boundaries, and build dependable systems with mathematical rigor.",
-  aboutBannerUrl: "/images/about-visual-banner.webp",
-  aboutBannerAlt: "Deep-tech autonomous hardware and satellite telemetry engineering",
+  aboutBannerUrl: projectBanner.src,
+  aboutBannerAlt: projectBanner.alt,
   contactHeadline: "Let's architect something dependable.",
-  contactEmail: "dilshan.devxx@gmail.com",
+  contactEmail: "dilshandev.me@gmail.com",
   contactAvailability: "Available for engineering roles & technical advisory",
   contactLocation: "Colombo, Sri Lanka (Available Worldwide)",
 };
@@ -258,13 +269,13 @@ export const DEFAULT_GLOBAL_SETTINGS: CMSGlobalSettings = {
     { id: "4", label: "CONTACT", url: "/#contact", order: 4 },
   ],
   ctaButtonText: "Say Hello",
-  ctaButtonUrl: "mailto:dilshan.devxx@gmail.com",
+  ctaButtonUrl: "mailto:dilshandev.me@gmail.com",
   accentColor: "#6366F1",
   socials: [
-    { id: "1", platform: "GitHub", url: "https://github.com", handle: "@dilshandevxx" },
-    { id: "2", platform: "LinkedIn", url: "https://linkedin.com", handle: "in/dilshan" },
-    { id: "3", platform: "Email", url: "mailto:dilshan.devxx@gmail.com", handle: "dilshan.devxx@gmail.com" },
-    { id: "4", platform: "Twitter / X", url: "https://x.com", handle: "@dilshan" },
+    { id: "1", platform: "GitHub", url: "https://github.com/dilshandevxx", handle: "@dilshandevxx" },
+    { id: "2", platform: "LinkedIn", url: "https://linkedin.com/in/heydilshan/", handle: "in/heydilshan" },
+    { id: "3", platform: "Email", url: "mailto:dilshandev.me@gmail.com", handle: "dilshandev.me@gmail.com" },
+    { id: "4", platform: "Twitter / X", url: "https://x.com/dilshanverse", handle: "@dilshanverse" },
   ],
   copyrightStatement: "Dilshan. All Rights Reserved.",
   footerTagline: "Dilshan engineers high-throughput machine learning systems and distributed architectures.",
@@ -285,6 +296,21 @@ export const DEFAULT_GLOBAL_SETTINGS: CMSGlobalSettings = {
     actionLinksColor: DEFAULT_PROJECT_LINK_COLOR,
   },
 };
+
+// Older homepage records persisted the original defaults alongside custom settings.
+function resolveHomepageBanner({ aboutBannerUrl, aboutBannerAlt }: Partial<HomepageCMSData>) {
+  if (!aboutBannerUrl || aboutBannerUrl === "/images/about-visual-banner.webp") {
+    return { aboutBannerUrl: projectBanner.src, aboutBannerAlt: projectBanner.alt };
+  }
+
+  const hasCustomAlt = aboutBannerAlt &&
+    aboutBannerAlt !== "Deep-tech autonomous hardware and satellite telemetry engineering" &&
+    aboutBannerAlt !== projectBanner.alt;
+  return {
+    aboutBannerUrl,
+    aboutBannerAlt: hasCustomAlt ? aboutBannerAlt : aboutBannerUrl === projectBanner.src ? projectBanner.alt : "",
+  };
+}
 
 const DEFAULT_ACTIVITY_LOGS: CMSActivityLog[] = [
   {
@@ -528,6 +554,7 @@ class CMSDataStore {
           return {
             ...DEFAULT_HOMEPAGE_DATA,
             ...sanityData,
+            ...resolveHomepageBanner(sanityData),
             introBioParagraphs:
               Array.isArray(sanityData.introBioParagraphs) && sanityData.introBioParagraphs.length > 0
                 ? sanityData.introBioParagraphs
@@ -557,6 +584,7 @@ class CMSDataStore {
         return {
           ...DEFAULT_HOMEPAGE_DATA,
           ...parsed,
+          ...resolveHomepageBanner(parsed),
           introBioParagraphs:
             Array.isArray(parsed.introBioParagraphs) && parsed.introBioParagraphs.length > 0
               ? parsed.introBioParagraphs
@@ -813,17 +841,21 @@ class CMSDataStore {
       try {
         const parsed = JSON.parse(local);
 
-        // Permanently migrate any legacy "Join 70K+ Readers" text in local cache
+        // Permanently migrate any legacy CTA text or old email in local cache
         const isLegacyCta =
           !parsed.ctaButtonText ||
           parsed.ctaButtonText.includes("70K") ||
           parsed.ctaButtonText.toLowerCase().includes("reader");
 
-        if (isLegacyCta) {
-          parsed.ctaButtonText = "Say Hello";
-          if (!parsed.ctaButtonUrl || parsed.ctaButtonUrl === "/#contact") {
-            parsed.ctaButtonUrl = "mailto:dilshan.devxx@gmail.com";
-          }
+        const isLegacyEmail =
+          !parsed.ctaButtonUrl ||
+          parsed.ctaButtonUrl === "/#contact" ||
+          parsed.ctaButtonUrl.includes("dilshan.devxx@gmail.com") ||
+          parsed.ctaButtonUrl.includes("hello@dilshan.dev");
+
+        if (isLegacyCta || isLegacyEmail) {
+          if (isLegacyCta) parsed.ctaButtonText = "Say Hello";
+          if (isLegacyEmail) parsed.ctaButtonUrl = "mailto:dilshandev.me@gmail.com";
           try {
             localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(parsed));
           } catch {}
@@ -833,10 +865,9 @@ class CMSDataStore {
           ...DEFAULT_GLOBAL_SETTINGS,
           ...parsed,
           ctaButtonText: isLegacyCta ? "Say Hello" : parsed.ctaButtonText,
-          ctaButtonUrl:
-            isLegacyCta && (!parsed.ctaButtonUrl || parsed.ctaButtonUrl === "/#contact")
-              ? "mailto:dilshan.devxx@gmail.com"
-              : parsed.ctaButtonUrl || "mailto:dilshan.devxx@gmail.com",
+          ctaButtonUrl: isLegacyEmail
+            ? "mailto:dilshandev.me@gmail.com"
+            : parsed.ctaButtonUrl || "mailto:dilshandev.me@gmail.com",
           navLinks:
             Array.isArray(parsed.navLinks) && parsed.navLinks.length > 0
               ? parsed.navLinks

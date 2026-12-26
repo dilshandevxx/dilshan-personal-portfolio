@@ -14,31 +14,47 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://heydilshan.me"),
   title: `${siteConfig.name} — ${siteConfig.siteName}`,
   description: siteConfig.sidebarBio,
   keywords: [
     "Dilshan",
+    "AI Infrastructure Engineer",
     "Full-Stack Developer",
-    "AI/ML Engineer",
-    "DevOps",
+    "Distributed Systems Architect",
+    "vLLM",
+    "RAG Architecture",
     "Machine Learning",
     "Next.js",
     "Python",
     "PyTorch",
     "Kubernetes",
   ],
-  authors: [{ name: siteConfig.name, url: siteConfig.social.github }],
+  authors: [{ name: siteConfig.name, url: "https://heydilshan.me" }],
+  creator: siteConfig.name,
+  alternates: {
+    canonical: "https://heydilshan.me",
+    types: {
+      "application/rss+xml": "https://heydilshan.me/feed.xml",
+    },
+  },
   openGraph: {
-    title: `${siteConfig.name} — ${siteConfig.siteName}`,
+    title: `${siteConfig.name} — AI Infrastructure & Full-Stack Systems Engineer`,
     description: siteConfig.sidebarBio,
+    url: "https://heydilshan.me",
+    siteName: siteConfig.siteName,
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — ${siteConfig.siteName}`,
+    title: `${siteConfig.name} — AI Infrastructure & Full-Stack Systems Engineer`,
     description: siteConfig.sidebarBio,
     creator: "@dilshanverse",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
   icons: {
     icon: [

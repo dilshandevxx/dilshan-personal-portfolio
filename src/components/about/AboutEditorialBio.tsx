@@ -36,7 +36,7 @@ interface AboutEditorialBioProps {
 
 export default function AboutEditorialBio({
   portraitSrc = "/dilshan_portrait.jpg",
-  updatedDate = "Updated August 16th, 2026",
+  updatedDate = "Updated December 2026",
 }: AboutEditorialBioProps) {
   const [isNewsletterOpen, setIsNewsletterOpen] = useState(false);
 
@@ -56,24 +56,20 @@ export default function AboutEditorialBio({
           {/* Left Column: Personal Narrative & Contact */}
           <div className={styles.heroLeftCol}>
             <p className={styles.proseParagraph}>
-              Hey, I&apos;m Dilshan! Welcome to my spot on the web for{" "}
-              <Link href="/blog" className={styles.greenInlineLink}>
-                writing
-              </Link>
-              ,{" "}
-              <Link href="/projects" className={styles.greenInlineLink}>
-                projects
-              </Link>
-              , and systems architecture! I&apos;m currently working as an AI/ML and full-stack systems
-              engineer, and in my free time I like working out, biking, playing video games, and reading.
-              I spend most of my time architecting deterministic, low-latency software.
+              I’m Dilshan, a software engineer based in Colombo. I build web applications and AI tools.
+              I like questions that come up when people actually use them. How can you check where
+              an answer came from? What should happen when a scanned label is hard to read?
+              My{" "}
+              <Link href="/projects" className={styles.greenInlineLink}>projects</Link>{" "}
+              and <Link href="/blog" className={styles.greenInlineLink}>writing</Link>{" "}
+              explore those questions. Away from the keyboard, I like biking, gaming and reading.
             </p>
 
             <p className={styles.proseParagraph}>
               This site is a space for self-expression and to share what I&apos;ve learned with the world,
               and has always had{" "}
               <strong className={styles.boldText}>
-                no ads, no affiliate links, no tracking or analytics, no sponsored posts, and no paywall
+                no ads, no affiliate links, no sponsored posts, and no paywall
               </strong>
               .
             </p>
@@ -105,8 +101,7 @@ export default function AboutEditorialBio({
               <Link href="/feed.xml" className={styles.greenInlineLink}>
                 RSS feed
               </Link>
-              . There&apos;s over a decade of articles and open-source code to peruse through, so please
-              enjoy!
+              . Explore my architecture deep dives and open-source code below!
             </p>
 
             {/* Contact Sub-section */}
@@ -119,8 +114,8 @@ export default function AboutEditorialBio({
               <ul className={styles.bulletList}>
                 <li className={styles.bulletItem}>
                   <span className={styles.bulletDimLabel}>Email:</span>{" "}
-                  <a href="mailto:dilshan.devxx@gmail.com" className={styles.greenInlineLink}>
-                    dilshan.devxx@gmail.com
+                  <a href="mailto:dilshandev.me@gmail.com" className={styles.greenInlineLink}>
+                    dilshandev.me@gmail.com
                   </a>
                 </li>
                 <li className={styles.bulletItem}>
@@ -168,7 +163,7 @@ export default function AboutEditorialBio({
 
           {/* Right Column: Top-Right Round Element (Logo initially -> Flips to Portrait) */}
           <div className={styles.heroRightCol}>
-            <TechMascot domainName="dilshan.dev" portraitSrc={portraitSrc} />
+            <TechMascot domainName="heydilshan.me" portraitSrc={portraitSrc} />
           </div>
         </div>
       </motion.section>
@@ -194,9 +189,7 @@ export default function AboutEditorialBio({
           <div className={styles.timelineRow}>
             <span className={styles.timelineYear}>2018–2020</span>
             <p className={styles.timelineDesc}>
-              <span className={styles.greenHighlight}>Computer Science Foundations:</span> Commenced
-              formal Computer Science degree, developing deep foundations in OS kernel design,
-              distributed algorithms, and networking protocols.
+              I started studying computer science, with a focus on operating systems, networks and algorithms.
             </p>
           </div>
 
@@ -204,10 +197,7 @@ export default function AboutEditorialBio({
           <div className={styles.timelineRow}>
             <span className={styles.timelineYear}>2020–2022</span>
             <p className={styles.timelineDesc}>
-              <span className={styles.greenHighlight}>Full-Stack Developer:</span> Built resilient
-              Linux utilities, high-concurrency Go microservices, and graduated with First Class
-              Distinction. <span className={styles.greenHighlight}>Wrote everything down</span> along
-              the way.
+              I built Linux utilities and services in Go and completed my degree with first class honours.
             </p>
           </div>
 
@@ -215,9 +205,7 @@ export default function AboutEditorialBio({
           <div className={styles.timelineRow}>
             <span className={styles.timelineYear}>2022–2024</span>
             <p className={styles.timelineDesc}>
-              <span className={styles.greenHighlight}>Cloud &amp; Distributed Architect:</span>{" "}
-              Architected containerized Kubernetes clusters, typed API boundaries, event-driven
-              data streaming, and zero-downtime deployment pipelines.
+              I worked on typed APIs, container deployments with Kubernetes and pipelines for releasing software.
             </p>
           </div>
 
@@ -225,29 +213,18 @@ export default function AboutEditorialBio({
           <div className={styles.timelineRow}>
             <span className={styles.timelineYear}>2024–now</span>
             <p className={styles.timelineDesc}>
-              <span className={styles.greenHighlight}>AI/ML &amp; Systems Engineer:</span> Building
-              LLM inference runtimes, vLLM / PagedAttention pipelines, autonomous agent
-              architectures, and still documenting:{" "}
+              I’ve been working on document search, streaming responses and ingredient matching. I share my{" "}
               <Link href="/blog" className={styles.greenHighlightLink}>
-                50+ posts
-              </Link>
-              ,{" "}
+                technical essays
+              </Link>{" "}
+              and{" "}
               <a
                 href="https://github.com/dilshandevxx"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.greenHighlightLink}
               >
-                25+ open-source repos
-              </a>
-              , and{" "}
-              <a
-                href="https://github.com/dilshandevxx"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.greenHighlightLink}
-              >
-                1,800+ stars on GitHub
+                open-source code on GitHub
               </a>
               .
             </p>
@@ -354,7 +331,6 @@ export default function AboutEditorialBio({
                   >
                     New Moon Theme
                   </a>
-                  , my custom syntax theme!
                 </li>
               </ul>
             </li>

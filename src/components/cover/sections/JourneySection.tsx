@@ -1,66 +1,45 @@
-"use client";
-
-import React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { journeyMilestones } from "@/data/timeline";
+import { Plus } from "lucide-react";
+import { engineeringJourney } from "@/data/content";
 import styles from "./JourneySection.module.css";
 
 export default function JourneySection() {
   return (
-    <section className={styles.journeySection} id="journey" aria-label="Career Milestones and Engineering Journey">
+    <section id="journey" aria-labelledby="journey-heading" className={styles.journeySection}>
       <div className={styles.journeyContainer}>
-        {/* Section Header — Direct & Clean, No Dots, No Eyebrow Tags */}
-        <motion.div
-          className={styles.journeyHeader}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <h2 className={styles.journeyHeadline}>The Engineering Journey</h2>
-        </motion.div>
+        <header className={styles.introduction}>
+          <h2 id="journey-heading" className={styles.journeyHeadline}>
+            My Engineering <em>Journey</em>
+          </h2>
+          <p>{engineeringJourney.intro}</p>
+          <Image
+            src="/images/about/engineering-journey.webp"
+            alt="Afternoon sun falls on a maths notebook, a glass of tea and a laptop beside a window overlooking palm trees."
+            width={1536}
+            height={1024}
+            sizes="(max-width: 840px) 90vw, (max-width: 1422px) 37vw, 522px"
+            className={styles.journeyImage}
+          />
+        </header>
 
-        {/* 3-Column Asymmetric Milestone Layout (Matching Reference Architecture & Chronology) */}
-        <div className={styles.journeyGrid}>
-          {/* -------------------------------------------------------------
-              COLUMN 1: Architectural Photo Frame (warm sunlit tones)
-              ------------------------------------------------------------- */}
-          <motion.div
-            className={styles.journeyPhotoCard}
-            initial={{ opacity: 0, scale: 0.97 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <Image
-              src="/images/about/journey_architecture.jpg"
-              alt="Architectural space in natural sunlight"
-              fill
-              sizes="(max-width: 1024px) 100vw, 380px"
-              className={styles.journeyImage}
-            />
-          </motion.div>
-
-          {/* -------------------------------------------------------------
-              COLUMNS 2 & 3: 2-Column Milestones with Clean Vertical Dividers
-              ------------------------------------------------------------- */}
-          <div className={styles.milestonesGrid}>
-            {journeyMilestones.map((milestone, idx) => (
-              <motion.div
-                key={milestone.year}
-                className={styles.milestoneItem}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.55, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <h3 className={styles.milestoneYear}>{milestone.year}</h3>
-                <p className={styles.milestoneDesc}>{milestone.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+        <ol className={styles.chapters}>
+          {engineeringJourney.milestones.map(({ year, title, paragraphs }) => (
+            <li key={year}>
+              <details name="engineering-journey" className={styles.chapter}>
+                <summary>
+                  <span className={styles.year}>{year}</span>
+                  <span className={styles.title}>{title}</span>
+                  <Plus size={20} strokeWidth={1.5} aria-hidden="true" />
+                </summary>
+                <div className={styles.story}>
+                  {paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </details>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

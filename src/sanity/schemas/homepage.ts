@@ -1,3 +1,5 @@
+import { projectBanner } from "@/data/content";
+
 /**
  * Sanity Schema: Homepage Singleton Document
  * Supports independent media overrides for featured project references
@@ -141,18 +143,18 @@ export const homepageSchema = {
     },
     {
       name: "aboutBannerUrl",
-      title: "About Showcase Banner Image URL",
+      title: "Projects Banner Image URL",
       type: "string",
       fieldset: "about",
-      initialValue: "/images/about-visual-banner.webp",
-      description: "Cinematic panoramic visual banner displayed directly under the About Me action button",
+      initialValue: projectBanner.src,
+      description: "Wide image above the Projects heading on the homepage",
     },
     {
       name: "aboutBannerAlt",
-      title: "About Showcase Banner Alt Text",
+      title: "Projects Banner Alt Text",
       type: "string",
       fieldset: "about",
-      initialValue: "Deep-tech autonomous hardware and satellite telemetry engineering",
+      initialValue: projectBanner.alt,
     },
 
     // 6. Contact Section
@@ -168,7 +170,7 @@ export const homepageSchema = {
       title: "Direct Contact Email",
       type: "string",
       fieldset: "contact",
-      initialValue: "dilshan.devxx@gmail.com",
+      initialValue: "dilshandev.me@gmail.com",
     },
     {
       name: "contactAvailability",

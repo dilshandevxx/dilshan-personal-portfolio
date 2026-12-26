@@ -308,7 +308,7 @@ export const GlobalSettingsView: React.FC<GlobalSettingsViewProps> = ({
                   className={styles.inputField}
                   value={formData.ctaButtonUrl || ""}
                   onChange={(e) => handleChange("ctaButtonUrl", e.target.value)}
-                  placeholder="e.g. mailto:dilshan.devxx@gmail.com"
+                  placeholder="e.g. mailto:dilshandev.me@gmail.com"
                 />
               </div>
             </div>

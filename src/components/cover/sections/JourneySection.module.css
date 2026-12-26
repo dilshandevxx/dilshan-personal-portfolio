@@ -1,168 +1,191 @@
-/* Journey & Career Milestones Section */
 .journeySection {
-  width: 100%;
-  background-color: #111111;
-  color: #ffffff;
-  padding: clamp(4.5rem, 7vw, 6.5rem) clamp(1.5rem, 4vw, 3rem);
-  box-sizing: border-box;
-  position: relative;
-  overflow: hidden;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  --ink: color-mix(in srgb, var(--color-text-heading) 95%, #bc9162);
+  --muted: color-mix(in srgb, var(--ink) 74%, var(--color-background));
+  --rule: color-mix(in srgb, var(--ink) 17%, transparent);
+  --ochre: #e8bd8d;
+  background-color: var(--color-background);
+  color: var(--ink);
+  border-block-start: 1px solid var(--rule);
+  padding: clamp(3rem, 5.8vw, 5.5rem) 5%;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-@media (max-width: 768px) {
-  .journeySection {
-    padding: clamp(3.5rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 2rem);
-  }
+:global([data-theme="light"]) .journeySection {
+  --ochre: #84471f;
 }
 
 .journeyContainer {
   max-width: 1280px;
-  margin: 0 auto;
-  width: 100%;
-}
-
-.journeyHeader {
-  margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.13fr);
+  gap: clamp(2rem, 6vw, 5.5rem);
+  align-items: start;
 }
 
 .journeyHeadline {
-  font-family: var(--font-display, "Plus Jakarta Sans", "Inter", -apple-system, sans-serif);
-  font-size: clamp(2.25rem, 3.8vw, 3.25rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  color: #ffffff;
-  margin: 0;
+  color: inherit;
+  font: 700 clamp(2.25rem, 3.9vw, 3.5rem)/1.08 var(--font-display);
+  letter-spacing: -0.04em;
 }
 
-/* Two-column layout: Sticky Architectural Photo (left) + 2-Column Milestones Grid (right) */
-.journeyGrid {
-  display: grid;
-  grid-template-columns: minmax(320px, 380px) 1fr;
-  gap: clamp(2.5rem, 4.5vw, 4.5rem);
-  align-items: start;
-  width: 100%;
+.journeyHeadline em {
+  display: block;
+  font: italic 500 1.13em/1.08 var(--font-artistic);
+  color: var(--ochre);
+  letter-spacing: -0.035em;
 }
 
-.journeyPhotoCard {
-  position: sticky;
-  top: 100px;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  border-radius: 14px;
-  overflow: hidden;
-  background-color: #181818;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.5);
+.introduction p {
+  margin-top: 1.15rem;
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  line-height: 1.58;
+  text-wrap: balance;
 }
 
 .journeyImage {
-  object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.journeyPhotoCard:hover .journeyImage {
-  transform: scale(1.035);
-}
-
-/* 2-Column Milestones Grid: 3 rows of 2 cards with clean, continuous alignment */
-.milestonesGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  column-gap: clamp(2rem, 3vw, 3.25rem);
-  row-gap: clamp(2.5rem, 3.5vw, 3.5rem);
-  align-items: start;
+  display: block;
   width: 100%;
+  height: auto;
+  margin-top: clamp(1.5rem, 2.4vw, 2.25rem);
+  border-radius: var(--border-radius-lg);
 }
 
-.milestoneItem {
-  display: flex;
-  flex-direction: column;
-  padding-top: 1.35rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  box-sizing: border-box;
+.chapters {
+  --date-width: clamp(6rem, 8.5vw, 7.75rem);
+  --gap: clamp(0.75rem, 1.4vw, 1.25rem);
+  list-style: none;
+  border-top: 1px solid var(--rule);
 }
 
-.milestoneYear {
-  font-family: var(--font-display, "Plus Jakarta Sans", "Inter", -apple-system, sans-serif);
-  font-size: clamp(1.15rem, 1.4vw, 1.3rem);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: #ffffff;
-  margin: 0 0 0.65rem 0;
+.chapter {
+  border-bottom: 1px solid var(--rule);
 }
 
-.milestoneDesc {
-  font-family: var(--font-body, "Inter", -apple-system, sans-serif);
-  font-size: clamp(0.88rem, 1vw, 0.94rem);
-  line-height: 1.68;
-  color: #9da4ae;
-  margin: 0;
+.chapter summary {
+  display: grid;
+  grid-template-columns: var(--date-width) 1fr auto;
+  gap: var(--gap);
+  align-items: center;
+  min-height: clamp(4.25rem, 5.85vw, 5.25rem);
+  padding-block: 1rem;
+  cursor: pointer;
+  list-style: none;
 }
 
-/* Responsive adjustments */
-@media (max-width: 1024px) {
-  .journeyGrid {
-    grid-template-columns: 1fr;
-    gap: 3rem;
+.chapter summary::-webkit-details-marker {
+  display: none;
+}
+
+.chapter summary:focus-visible {
+  outline: 2px solid var(--ochre);
+  outline-offset: 3px;
+}
+
+.year {
+  color: var(--muted);
+  font: 500 clamp(0.88rem, 1.1vw, 1rem)/1.4 var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  font: 500 clamp(1.18rem, 1.85vw, 1.65rem)/1.28 var(--font-artistic);
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.chapter summary svg {
+  color: var(--muted);
+  margin-inline-end: 5px;
+}
+
+.chapter[open] summary,
+.chapter[open] summary svg,
+.chapter summary:hover {
+  color: var(--ochre);
+}
+
+.chapter[open] summary svg {
+  transform: rotate(45deg);
+}
+
+.story {
+  margin-inline: calc(var(--date-width) + var(--gap)) 1.5rem;
+  padding-block: 0.4rem 1.6rem;
+  color: var(--muted);
+  font-size: clamp(0.94rem, 1.1vw, 1rem);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.story p + p {
+  margin-top: 0.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chapter summary,
+  .chapter summary svg {
+    transition: color 180ms ease, transform 220ms ease;
+  }
+}
+
+@media (max-width: 1050px) {
+  .story {
+    margin-inline: 0;
+  }
+}
+
+@media (max-width: 840px) {
+  .journeyContainer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
   }
 
-  .journeyPhotoCard {
-    position: static;
-    width: 100%;
-    max-width: 560px;
-    aspect-ratio: 16 / 9;
+  .journeyHeadline em {
+    display: inline;
+  }
+
+  .journeyImage {
     max-height: 340px;
-    margin: 0 auto 1rem 0;
+    object-fit: cover;
   }
 }
 
-@media (max-width: 680px) {
-  .milestonesGrid {
-    grid-template-columns: 1fr;
-    row-gap: 2rem;
+@media (max-width: 768px) {
+  .journeySection {
+    padding: var(--mobile-section-space) var(--mobile-gutter);
   }
 
-  .milestoneItem {
-    padding-top: 1rem;
+  .journeyHeadline {
+    font-size: var(--mobile-heading);
+    text-wrap: balance;
   }
 
-  .journeyPhotoCard {
-    max-width: 100%;
-    aspect-ratio: 16 / 10;
-    max-height: 260px;
+  .journeyImage {
+    margin-top: var(--mobile-heading-gap);
   }
 }
 
-/* =========================================================================
-   LIGHT THEME OVERRIDES FOR JOURNEY
-   ========================================================================= */
-:global([data-theme="light"]) .journeySection {
-  background-color: #f9f7f2;
-  color: #111111;
-  border-top-color: rgba(0, 0, 0, 0.07);
-}
+@media (max-width: 540px) {
+  .journeyHeadline em {
+    display: block;
+  }
 
-:global([data-theme="light"]) .journeyHeadline {
-  color: #111111;
-}
+  .journeyContainer {
+    gap: 1.5rem;
+  }
 
-:global([data-theme="light"]) .journeyPhotoCard {
-  background-color: #ffffff;
-  border-color: rgba(0, 0, 0, 0.08);
-  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.1);
-}
+  .chapters {
+    --date-width: 4.5rem;
+  }
 
-:global([data-theme="light"]) .milestoneItem {
-  border-top-color: rgba(0, 0, 0, 0.1);
-}
+  .year {
+    font-size: 0.84rem;
+  }
 
-:global([data-theme="light"]) .milestoneYear {
-  color: #111111;
-}
-
-:global([data-theme="light"]) .milestoneDesc {
-  color: #555555;
+  .chapter summary {
+    min-height: 4.5rem;
+  }
 }

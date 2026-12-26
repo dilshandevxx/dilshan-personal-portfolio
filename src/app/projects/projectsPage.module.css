@@ -25,24 +25,20 @@
 
 .headerBlock {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
   gap: 1.5rem;
   margin-bottom: clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--project-line);
 }
 
-.titleRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.pageTitle {
-  margin: 0;
-  color: inherit;
-  font-family: var(--font-display, sans-serif);
-  line-height: 1.15;
-  letter-spacing: -0.035em;
-  font-size: clamp(2.5rem, 5vw, 3.8rem);
-  font-weight: 700;
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .rssWrap {
@@ -60,7 +56,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.2rem clamp(1rem, 2vw, 1.8rem);
-  border-bottom: 1px solid var(--project-line);
 }
 
 .filterTab {

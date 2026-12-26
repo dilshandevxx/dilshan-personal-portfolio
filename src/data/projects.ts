@@ -115,6 +115,7 @@ export function projectLinkColor(value?: string) {
 }
 
 export const PROJECT_THUMBNAILS: Record<string, string> = {
+  "opsmind": "/images/projects/opsmind.svg",
   "production-rag-platform": "/images/projects/production-rag-platform.svg",
   "foodlence-backend": "/images/projects/foodlence-backend.svg",
   "business-idea-generator": "/images/projects/business-idea-generator.svg",

@@ -1,80 +1,35 @@
-/* =========================================================================
-   Visual Engineering Showcase Banner
-   Cinematic wide frame aligned with site layout grid.
-   Rounded container, subtle obsidian border, hardware-accelerated zoom hover.
-   Faithfully matching reference: panoramic widescreen, rounded corners, crisp border.
-   ========================================================================= */
-
 .showcaseSection {
-  background-color: #111111;
-  width: 100%;
-  padding: clamp(0.75rem, 1.5vw, 1.5rem) clamp(1.25rem, 4vw, 3rem) clamp(4rem, 6vw, 5.5rem);
-  box-sizing: border-box;
-  position: relative;
+  background-color: var(--color-background);
+  padding-inline: 5%;
   transition: background-color 0.3s ease;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  width: 100%;
 }
 
 .bannerFrame {
   position: relative;
-  width: 100%;
-  aspect-ratio: 1920 / 888;
-  min-height: 280px;
-  max-height: 720px;
-  border-radius: clamp(10px, 1.2vw, 16px);
+  margin-inline: auto;
+  max-width: 1280px;
+  aspect-ratio: 14 / 5;
   overflow: hidden;
-  background-color: #0c0d10;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.75);
+  border-radius: clamp(12px, 1.2vw, 16px);
+  background-color: var(--color-background-card);
 }
 
 .bannerImage {
   object-fit: cover;
-  object-position: center;
-  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.bannerFrame:hover .bannerImage {
-  transform: scale(1.02);
+@media (max-width: 900px) {
+  .bannerFrame {
+    aspect-ratio: 21 / 9;
+  }
 }
 
-/* =========================================================================
-   Responsive Breakpoints
-   ========================================================================= */
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .showcaseSection {
-    padding: 0.75rem 1.25rem clamp(3.5rem, 6vw, 4.5rem);
+    padding-inline: var(--mobile-gutter);
   }
 
   .bannerFrame {
-    border-radius: 14px;
     aspect-ratio: 16 / 9;
-    min-height: 220px;
   }
-}
-
-@media (max-width: 480px) {
-  .bannerFrame {
-    border-radius: 12px;
-    aspect-ratio: 16 / 10;
-    min-height: 200px;
-  }
-}
-
-/* =========================================================================
-   LIGHT THEME OVERRIDES FOR SHOWCASE BANNER
-   ========================================================================= */
-:global([data-theme="light"]) .showcaseSection {
-  background-color: #f9f7f2;
-}
-
-:global([data-theme="light"]) .bannerFrame {
-  border-color: rgba(0, 0, 0, 0.1);
-  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.12);
-  background-color: #f0ebe1;
 }

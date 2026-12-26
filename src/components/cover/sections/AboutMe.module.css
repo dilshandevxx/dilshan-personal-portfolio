@@ -140,23 +140,30 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .aboutSection {
-    padding: 4rem 1.25rem 4.5rem;
+    padding: var(--mobile-section-space) var(--mobile-gutter) 1.25rem;
+  }
+
+  .editorialGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
   }
 
   .statementText {
-    font-size: clamp(1.3rem, 5.5vw, 1.65rem);
-    line-height: 1.42;
+    font-size: clamp(1.125rem, 4.8vw, 1.5rem);
+    line-height: 1.5;
+    text-wrap: pretty;
   }
 
   .actionRow {
-    margin-top: 1.75rem;
+    margin-top: 1.5rem;
+    width: 100%;
   }
 
   .aboutButton {
     width: 100%;
-    max-width: 320px;
+    max-width: 28rem;
     justify-content: center;
     padding: 0.85rem 1.5rem;
     min-height: 48px;

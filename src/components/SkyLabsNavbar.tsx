@@ -18,7 +18,7 @@ export function SkyLabsNavbar({ activeTab }: SkyLabsNavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [navVisible, setNavVisible] = useState(true);
   const [ctaText, setCtaText] = useState("Say Hello");
-  const [ctaUrl, setCtaUrl] = useState("mailto:dilshan.devxx@gmail.com");
+  const [ctaUrl, setCtaUrl] = useState("mailto:dilshandev.me@gmail.com");
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
 
@@ -35,10 +35,15 @@ export function SkyLabsNavbar({ activeTab }: SkyLabsNavbarProps) {
           setCtaText("Say Hello");
         }
 
-        if (url && url !== "/#contact") {
+        if (
+          url &&
+          url !== "/#contact" &&
+          !url.includes("dilshan.devxx@gmail.com") &&
+          !url.includes("hello@dilshan.dev")
+        ) {
           setCtaUrl(url);
         } else {
-          setCtaUrl("mailto:dilshan.devxx@gmail.com");
+          setCtaUrl("mailto:dilshandev.me@gmail.com");
         }
       } catch {}
     }

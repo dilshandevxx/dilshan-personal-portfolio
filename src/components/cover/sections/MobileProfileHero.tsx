@@ -25,8 +25,8 @@ export default function MobileProfileHero() {
   const [activeStory, setActiveStory] = useState<StoryHighlight | null>(null);
   const [subscribed, setSubscribed] = useState(false);
 
-  const email = "dilshan.devxx@gmail.com";
-  const displayEmail = "hey@dilshan.dev";
+  const email = "dilshandev.me@gmail.com";
+  const displayEmail = "dilshandev.me@gmail.com";
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(email);
@@ -115,9 +115,9 @@ export default function MobileProfileHero() {
 
         {/* 6. Contact / Info Links */}
         <div className={styles.infoRow}>
-          <a href="https://dilshan.dev" target="_blank" rel="noopener noreferrer" className={styles.infoLink}>
+          <a href="https://heydilshan.me" target="_blank" rel="noopener noreferrer" className={styles.infoLink}>
             <Globe size={13} className={styles.infoIcon} />
-            <span>dilshan.dev</span>
+            <span>heydilshan.me</span>
           </a>
           <span className={styles.infoDot}>&middot;</span>
           <a href="tel:+94771234567" className={styles.infoLink}>

@@ -76,18 +76,7 @@ export default function ProjectsClient() {
 
       <main className={styles.mainContainer}>
         <header className={styles.headerBlock}>
-          <div className={styles.titleRow}>
-            <h1 className={styles.pageTitle}>Projects</h1>
-            <Link
-              href="/feed.xml"
-              className={styles.rssWrap}
-              title="RSS Feed"
-              aria-label="Subscribe to RSS Feed"
-            >
-              <Rss size={16} aria-hidden="true" />
-            </Link>
-          </div>
-
+          <h1 className={styles.visuallyHidden}>Works</h1>
           <nav className={styles.filterNav} aria-label="Project filters">
             {filters.map((filter) => {
               const isActive = selectedFilter === filter;
@@ -111,6 +100,14 @@ export default function ProjectsClient() {
               );
             })}
           </nav>
+          <Link
+            href="/feed.xml"
+            className={styles.rssWrap}
+            title="RSS Feed"
+            aria-label="Subscribe to RSS Feed"
+          >
+            <Rss size={16} aria-hidden="true" />
+          </Link>
         </header>
 
         {filteredProjects.length === 0 && (

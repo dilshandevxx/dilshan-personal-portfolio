@@ -588,19 +588,19 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
           </div>
 
           <div className={styles.formGroup}>
-            <label className={styles.formLabel}>About Showcase Banner Image URL</label>
+            <label className={styles.formLabel}>Projects Banner Image URL</label>
             <input
               type="text"
               className={styles.inputField}
               value={formData.aboutBannerUrl || ""}
               onChange={(e) => handleChange("aboutBannerUrl", e.target.value)}
-              placeholder="/images/about-visual-banner.webp or https://..."
+              placeholder={DEFAULT_HOMEPAGE_DATA.aboutBannerUrl}
             />
             {formData.aboutBannerUrl && (
-              <div className={styles.mediaPreviewContainer} style={{ height: "240px", marginTop: "0.75rem" }}>
+              <div className={styles.mediaPreviewContainer} style={{ aspectRatio: "14 / 5", height: "auto", marginTop: "0.75rem" }}>
                 <Image
                   src={formData.aboutBannerUrl}
-                  alt="About Showcase Banner Preview"
+                  alt="Projects banner preview"
                   fill
                   sizes="520px"
                   style={{ objectFit: "cover" }}

@@ -23,6 +23,15 @@ export async function generateMetadata({
   return {
     title: `${post.title} — ${siteConfig.siteName}`,
     description: post.description,
+    alternates: {
+      canonical: `https://heydilshan.me/notes/${post.slug}`,
+    },
+    openGraph: {
+      title: `${post.title} — ${siteConfig.siteName}`,
+      description: post.description,
+      url: `https://heydilshan.me/notes/${post.slug}`,
+      type: "article",
+    },
   };
 }
 
@@ -42,8 +51,26 @@ export default async function NoteDetailPage({
   const prevPost = currentIndex > 0 ? postsData[currentIndex - 1] : null;
   const nextPost = currentIndex < postsData.length - 1 ? postsData[currentIndex + 1] : null;
 
+  const noteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: post.title,
+    description: post.description,
+    keywords: post.tags.join(", "),
+    url: `https://heydilshan.me/notes/${post.slug}`,
+    author: {
+      "@type": "Person",
+      name: "Dilshan",
+      url: "https://heydilshan.me",
+    },
+  };
+
   return (
     <div className="themedPageShell">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(noteJsonLd) }}
+      />
       <ReadingProgressBar />
       <SkyLabsNavbar />
       <div style={{ flex: 1, padding: "7rem 1.5rem 5rem" }}>

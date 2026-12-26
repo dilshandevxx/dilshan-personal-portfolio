@@ -15,7 +15,7 @@ export default function HeroSkyLabs() {
   const [navVisible, setNavVisible] = useState(true);
   const [activeSection, setActiveSection] = useState<string>("");
   const [ctaText, setCtaText] = useState("Say Hello");
-  const [ctaUrl, setCtaUrl] = useState("mailto:dilshan.devxx@gmail.com");
+  const [ctaUrl, setCtaUrl] = useState("mailto:" + portfolioProfile.email);
   const { theme, toggleTheme } = useTheme();
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -23,7 +23,6 @@ export default function HeroSkyLabs() {
     offset: ["start start", "end start"],
   });
   const bannerScale = useTransform(scrollYProgress, [0, 1], [1, 1.03]);
-  const bannerY = useTransform(scrollYProgress, [0, 1], [0, -24]);
 
   useEffect(() => {
     async function loadSettings() {
@@ -38,10 +37,15 @@ export default function HeroSkyLabs() {
           setCtaText("Say Hello");
         }
 
-        if (url && url !== "/#contact") {
+        if (
+          url &&
+          url !== "/#contact" &&
+          !url.includes("dilshan.devxx@gmail.com") &&
+          !url.includes("hello@dilshan.dev")
+        ) {
           setCtaUrl(url);
         } else {
-          setCtaUrl("mailto:dilshan.devxx@gmail.com");
+          setCtaUrl("mailto:" + portfolioProfile.email);
         }
       } catch {}
     }
@@ -82,7 +86,7 @@ export default function HeroSkyLabs() {
       lastScrollY = currentScrollY;
 
       // Active section spy
-      const sectionIds = ["skills", "projects", "articles", "about-me", "faq", "contact"];
+      const sectionIds = ["projects", "skills", "articles", "contact"];
       const scrollPos = window.scrollY + 240;
       for (let i = sectionIds.length - 1; i >= 0; i--) {
         const id = sectionIds[i];
@@ -131,7 +135,7 @@ export default function HeroSkyLabs() {
       el.getBoundingClientRect().top + window.scrollY - navbarHeight;
     const startY = window.scrollY;
     const distance = targetY - startY;
-    const duration = 1000;
+    const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 550;
     let startTime: number | null = null;
 
     const easeInOutCubic = (t: number) =>
@@ -139,7 +143,7 @@ export default function HeroSkyLabs() {
 
     const step = (timestamp: number) => {
       if (!startTime) startTime = timestamp;
-      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const progress = duration ? Math.min((timestamp - startTime) / duration, 1) : 1;
       const ease = easeInOutCubic(progress);
 
       window.scrollTo(0, startY + distance * ease);
@@ -333,58 +337,39 @@ export default function HeroSkyLabs() {
         </AnimatePresence>
       </header>
 
-      {/* 2. Main Hero Content — Left-Aligned Headline Matching Reference */}
       <div className={styles.heroContent}>
         <div className={styles.container}>
           <h1 className={styles.displayHeadline}>
-            <span className={styles.headlineMask}>
-              <motion.span
-                className={styles.headlineRow}
-                initial={{ y: "105%", opacity: 0 }}
-                animate={{ y: "0%", opacity: 1 }}
-                transition={{ duration: 0.78, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-              >
-                {portfolioProfile.headline[0]}{" "}
-              </motion.span>
-            </span>
-            <span className={styles.headlineMask}>
-              <motion.span
-                className={styles.headlineRow}
-                initial={{ y: "105%", opacity: 0 }}
-                animate={{ y: "0%", opacity: 1 }}
-                transition={{ duration: 0.78, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-              >
-                {portfolioProfile.headline[1]}
-              </motion.span>
-            </span>
+            <span>{portfolioProfile.headline[0]}</span>{" "}
+            <span>{portfolioProfile.headline[1]}</span>
           </h1>
+          <p className={styles.intro}>{portfolioProfile.intro}</p>
+          <div className={styles.actions}>
+            <a href="#projects" onClick={(event) => handleSlowScroll(event, "projects")}>
+              View Projects <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+            <Link href="/resume">View Resume</Link>
+          </div>
         </div>
 
-        {/* 3. Cinematic Looping Banner Video (Retained as Requested) */}
         <motion.div
           className={styles.bannerContainer}
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+          initial={false}
         >
           <motion.div
             className={styles.bannerFrame}
-            style={{ scale: bannerScale, y: bannerY }}
+            style={{ scale: bannerScale }}
           >
             <video
               className={styles.bannerVideo}
+              aria-hidden="true"
               autoPlay
               loop
               muted
               playsInline
             >
-              <source
-                src="https://res.cloudinary.com/dqfcsavwj/video/upload/v1782389244/hero-video_dimbpq.webm"
-                type="video/webm"
-              />
               <source src="/videos/hero.mp4" type="video/mp4" />
             </video>
-            <div className={styles.bannerOverlay} />
           </motion.div>
         </motion.div>
       </div>

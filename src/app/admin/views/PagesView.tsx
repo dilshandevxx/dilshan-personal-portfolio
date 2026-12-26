@@ -47,7 +47,7 @@ export const PagesView: React.FC<PagesViewProps> = ({ pageType }) => {
     title: "Get In Touch",
     subtitle:
       "Have an engineering challenge, high-throughput architecture to discuss, or seeking a systems engineer?",
-    email: "dilshan.devxx@gmail.com",
+    email: "dilshandev.me@gmail.com",
     availabilityNote: "Available for engineering roles & technical advisory worldwide.",
     location: "Colombo, Sri Lanka",
   });

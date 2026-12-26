@@ -1,5 +1,5 @@
 import type { Project } from "./projects";
-import type { SiteConfig } from '@/types/content';
+import type { JourneyMilestone, SiteConfig } from '@/types/content';
 
 export const portfolioProfile = {
   name: "Dilshan",
@@ -10,6 +10,70 @@ export const portfolioProfile = {
   featured: ["production-rag-platform", "foodlence-backend", "business-idea-generator"],
   writing: ["production-rag-architectures-and-reranking", "quantizing-open-weights-llms-with-vllm", "zero-downtime-kubernetes-gitops"],
 } as const;
+
+export const projectBanner = {
+  src: "/images/engineering-workspace.webp",
+  alt: "Afternoon sunlight falls across two monitors, headphones and a mechanical keyboard on a walnut desk.",
+};
+
+// Homepage journey — keep the chapters in reading order.
+export const engineeringJourney = {
+  intro: "I started teaching myself to code before I knew I wanted to do it for a living.",
+  milestones: [
+    {
+      year: "Before 2022",
+      title: "Learning on my own",
+      paragraphs: [
+        "I wanted to understand how things worked. Programming gave me a way to try out an idea, see where it went wrong and work out why. Somewhere along the way, I started thinking I could make a career of it.",
+      ],
+    },
+    {
+      year: "2022",
+      title: "My third try at the A-levels",
+      paragraphs: [
+        "On my third attempt at the G.C.E. Advanced Levels, I earned three Bs in the Mathematics stream, one each in Combined Mathematics, Physics and Chemistry. I got into the Software Engineering programme at Sabaragamuwa University of Sri Lanka.",
+      ],
+    },
+    {
+      year: "2023",
+      title: "From exercises to applications",
+      paragraphs: [
+        "At university, I studied how the parts of an application fit together. Outside class, I kept learning on my own, looking for everyday problems I could solve with software.",
+      ],
+    },
+    {
+      year: "2024",
+      title: "Discovering AI and the cloud",
+      paragraphs: [
+        "Once a model works on my computer, how do I get it into an application other people can use? As I explored machine learning, that question drew me to AWS, DevOps and the work of keeping an application running as it grows.",
+      ],
+    },
+    {
+      year: "2025",
+      title: "Learning to deploy software",
+      paragraphs: [
+        "I studied Linux, Docker, virtualisation and AWS alongside my AI work. I wanted to understand which steps in a deployment I could automate.",
+        "I also started thinking about freelancing and the kinds of software local businesses might need.",
+      ],
+    },
+    {
+      year: "2026",
+      title: "What I’m building now",
+      paragraphs: [
+        "I’m building heydilshan.me with Next.js and TypeScript, trying out AI coding tools and exploring Sanity, Cloudinary and Supabase.",
+        "Could a phone flag potential allergens on a food label? I’m exploring that idea alongside my studies of language models, AI agents, vector search and guardrails.",
+        "For my IT services business, I’m looking into point-of-sale software and ways to automate tasks with n8n and APIs. I’m also learning Terraform and how to manage AWS costs.",
+      ],
+    },
+    {
+      year: "2027+",
+      title: "The engineer I want to become",
+      paragraphs: [
+        "My goal is to become an AI engineer who can take an idea from a first model to a reliable application. I want to go deeper into machine learning, deep learning and agent design, then learn how to deploy, monitor and scale those systems with MLOps and LLMOps.",
+      ],
+    },
+  ] satisfies JourneyMilestone[],
+};
 
 export const expertise = [
   {
@@ -56,6 +120,41 @@ function projectPlan(plan: Pick<Project,
 // Card photos are separate from the diagrams on individual project pages.
 // BEGIN portfolio projects
 export const portfolioProjects: Project[] = [
+  {
+    slug: "opsmind",
+    title: "OpsMind",
+    status: "Existing",
+    date: "Existing",
+    category: "DevOps",
+    additionalCategories: ["AI/ML", "Backend"],
+    cardCover: {
+      src: "/images/projects/covers/opsmind.webp",
+      alt: "A red warning beacon casts a reflection across a blue tabletop.",
+    },
+    image: "/images/projects/opsmind.svg",
+    imageAlt: "Separate log and metrics checks feed into one incident report.",
+    description: "Trace Kubernetes pod failures using logs and metrics.",
+    tagline: "A local lab for investigating Kubernetes failures and simulated service outages.",
+    longDescription: "A failed checkout can look the same to a customer whether a service ran out of memory or a payment request timed out. OpsMind lets you simulate both failures and follow the evidence behind each diagnosis. The investigation runs locally, with an optional review by Gemini agents.",
+    architecture: "FastAPI records the incident in PostgreSQL and sends two jobs through RabbitMQ. One Celery worker checks the logs while another examines the metrics. Both save their findings under the same incident ID so the report can show how the evidence fits together.",
+    highlights: [
+      "Investigate a failed Kubernetes pod using its exit status, recent events, logs and resource usage.",
+      "Compare related alerts across services and track an incident from acknowledgement to resolution.",
+      "Review findings with five optional Gemini agents and see what they recommend checking next.",
+      "Monitor queue demand and worker scaling with Prometheus, Grafana and KEDA.",
+    ],
+    challenges: "Correlating evidence from independent workers while keeping the local diagnosis available without an AI service.",
+    tags: ["Kubernetes", "Python", "FastAPI", "Celery", "RabbitMQ", "PostgreSQL", "Prometheus", "Grafana", "KEDA", "Gemini"],
+    stackLayers: [
+      { layer: "API and storage", technologies: ["Python", "FastAPI", "PostgreSQL"] },
+      { layer: "Investigation", technologies: ["Celery", "RabbitMQ", "Gemini"] },
+      { layer: "Infrastructure", technologies: ["Docker Compose", "Kubernetes", "KEDA"] },
+      { layer: "Monitoring", technologies: ["Prometheus", "Grafana"] },
+    ],
+    githubUrl: "",
+    stars: 0,
+    metricsDetail: [],
+  },
   {
     slug: "production-rag-platform",
     cardCover: {
@@ -694,7 +793,7 @@ export const portfolioProjects: Project[] = [
  * Replace placeholder entries with your own verified history.
  */
 export const siteConfig: SiteConfig = {
-  name: "Dilshan",
+  name: portfolioProfile.name,
   initials: "D",
   wordmark: "DILSHAN . DEV",
   edition: "First Folio — Vol. 2026",
@@ -724,26 +823,26 @@ export const siteConfig: SiteConfig = {
   socials: [
     {
       platform: "GitHub",
-      url: "https://github.com",
-      handle: "@dilshan",
+      url: "https://github.com/dilshandevxx",
+      handle: "@dilshandevxx",
       icon: "Github"
     },
     {
       platform: "LinkedIn",
-      url: "https://linkedin.com",
-      handle: "in/dilshan",
+      url: "https://linkedin.com/in/heydilshan/",
+      handle: "in/heydilshan",
       icon: "Linkedin"
     },
     {
       platform: "Email",
-      url: "mailto:hello@dilshan.dev",
-      handle: "hello@dilshan.dev",
+      url: "mailto:" + portfolioProfile.email,
+      handle: portfolioProfile.email,
       icon: "Mail"
     },
     {
       platform: "RSS Feed",
       url: "/feed.xml",
-      handle: "dilshan.dev/feed",
+      handle: "heydilshan.me/feed.xml",
       icon: "Rss"
     }
   ],
@@ -752,17 +851,17 @@ export const siteConfig: SiteConfig = {
     {
       id: "proj-1",
       slug: "dilshan-dev",
-      title: "dilshan.dev",
-      subtitle: "The source code of this personal website and digital garden",
-      description: "An editorial digital garden and software engineering portfolio built with Next.js App Router, TypeScript, and CSS tokens.",
-      longDescription: "Designed around fast static generation, accessibility, responsive drawer navigation, and zero-flash coordinated theme switching.",
+      title: "heydilshan.me",
+      subtitle: "The source code of this personal engineering portfolio",
+      description: "An editorial engineering portfolio and technical writing hub built with Next.js App Router, TypeScript, and CSS tokens.",
+      longDescription: "Designed around fast static generation, accessibility, structured SEO metadata, and zero-flash coordinated theme switching.",
       category: "UI & Architecture",
       year: "2026",
       stars: "1,840",
       stack: ["Next.js", "React 19", "TypeScript", "Tailwind CSS"],
       role: "Creator",
-      githubUrl: "https://github.com/example/lifestyle-portfolio",
-      demoUrl: "https://dilshan.dev",
+      githubUrl: "https://github.com/dilshandevxx/dilshan-personal-portfolio",
+      demoUrl: "https://heydilshan.me",
       articleUrl: "/blog/zero-dependency-web-design",
       architectureHighlights: [
         "Synchronous anti-flash theme script in document head",

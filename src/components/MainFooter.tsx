@@ -47,8 +47,13 @@ export default function MainFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/resume" className={styles.footerLink}>
+                  Resume / CV
+                </Link>
+              </li>
+              <li>
                 <Link href="/#contact" className={styles.footerLink}>
-                  Contact Us
+                  Contact
                 </Link>
               </li>
             </ul>

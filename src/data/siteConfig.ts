@@ -1,3 +1,5 @@
+import { portfolioProfile } from "./content";
+
 export interface SiteConfig {
   name: string;
   siteName: string;
@@ -19,15 +21,15 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   name: "Dilshan",
-  siteName: "dilshan.dev",
-  tagline: "AI/ML Engineer, Full-Stack Developer & DevOps Practitioner.",
-  sidebarBio: "I'm Dilshan — cultivating an open digital garden where neural architectures, resilient DevOps infrastructure, and thoughtful code grow in public.",
+  siteName: "heydilshan.me",
+  tagline: "AI Infrastructure Engineer, Full-Stack Developer & Distributed Systems Architect.",
+  sidebarBio: portfolioProfile.intro,
   social: {
     github: "https://github.com/dilshandevxx",
     linkedin: "https://linkedin.com/in/heydilshan/",
     facebook: "https://www.facebook.com/dilshan.here",
     x: "https://x.com/dilshanverse",
-    email: "dilshan.devxx@gmail.com",
+    email: portfolioProfile.email,
   },
   navigation: [
     { label: "Blog", icon: "book", path: "/blog" },

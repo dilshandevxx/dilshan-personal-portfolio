@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560">
+  <defs>
+    <linearGradient id="wash" x2="1" y2="1">
+      <stop stop-color="#def1fa"/>
+      <stop offset="1" stop-color="#89c2de"/>
+    </linearGradient>
+    <pattern id="mesh" width="84" height="49" patternUnits="userSpaceOnUse">
+      <path d="M0 0 84 49M84 0 0 49" fill="none" stroke="#316787" opacity=".17"/>
+    </pattern>
+    <g id="plate" stroke="#1b2d40" stroke-width="3">
+      <path d="M-112-12 0-78 112-12V0L0 66-112 0Z" fill="#397da4"/>
+      <path d="M-112-12 0 54v12L-112 0Z" fill="#99cfea"/>
+      <path d="M-112-12 0-78 112-12 0 54Z" fill="currentColor"/>
+    </g>
+    <g id="worker">
+      <path d="M-112 18 0-48 112 18 0 84Z" fill="#2e6183" opacity=".22"/>
+      <use href="#plate" color="#93c4df"/>
+      <use href="#plate" y="-25" color="#fff9ef"/>
+    </g>
+    <g id="route" fill="none">
+      <path d="M-30 240 184 365 480 192M-30 262 184 387 480 214M184 387 480 560M270-25 480 98" stroke="#397da4" stroke-width="3"/>
+      <path d="M-30 218 184 343 480 170M270 11 480 134" stroke="#397da4" stroke-dasharray="10 9" stroke-width="3"/>
+      <path d="m319 265 28 5-10 25" stroke="#1b2d40" stroke-width="5"/>
+    </g>
+  </defs>
+  <path fill="url(#wash)" d="M0 0H960V560H0Z"/>
+  <path fill="url(#mesh)" d="M0 0H960V560H0Z"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <use href="#route"/>
+    <use href="#route" transform="translate(960 0) scale(-1 1)"/>
+    <g transform="translate(184 387)">
+      <use href="#worker"/>
+      <g transform="matrix(.65 -.38 .65 .38 0 -37)" stroke="#1b2d40" stroke-width="7" fill="none">
+        <path d="M-43-52H14L43-23V52H-43ZM14-52V-23H43M-22-5H22M-22 14H22M-22 33H5"/>
+      </g>
+    </g>
+    <g transform="translate(776 387)">
+      <use href="#worker"/>
+      <g transform="matrix(.65 -.38 .65 .38 0 -37)" stroke="#1b2d40" stroke-width="7" fill="none">
+        <path d="M-57-43V44H58"/>
+        <path d="M-39 11H-20L-6-34 12 20 26-10H53" stroke="#c93b2b"/>
+      </g>
+    </g>
+    <g transform="translate(480 248) scale(1.28)">
+      <path d="M-112 18 0-48 112 18 0 84Z" fill="#2e6183" opacity=".22"/>
+      <use href="#plate" color="#93c4df"/>
+      <use href="#plate" y="-25" color="#93c4df"/>
+      <use href="#plate" y="-50" color="#1b2d40"/>
+      <g stroke="#172336" stroke-width="3">
+        <path d="M-47-65V-54A47 21 0 0 0 47-54V-65" fill="#397da4"/>
+        <ellipse cy="-65" rx="47" ry="21" fill="#d4edf6"/>
+        <path d="M-36-65V-96A36 36 0 0 1 36-96V-65A36 15 0 0 1-36-65Z" fill="#e94731"/>
+        <path d="M-22-79V-97Q-22-110-12-115" fill="none" stroke="#ffdcc0" stroke-width="6"/>
+        <path d="M-56-100-76-105M-48-126-62-140M0-148V-164M48-126 62-140M56-100 76-105" fill="none" stroke-width="4"/>
+      </g>
+    </g>
+  </g>
+</svg>

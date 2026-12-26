@@ -2,27 +2,26 @@
 
 .projectsSection {
   background-color: #111111;
-  padding: clamp(6.5rem, 9vw, 9rem) clamp(2rem, 4.5vw, 4rem) clamp(8rem, 12vw, 13rem);
+  padding: clamp(3rem, 5.8vw, 5.5rem) 5% clamp(8rem, 12vw, 13rem);
   position: relative;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
   width: 100%;
   box-sizing: border-box;
 }
 
 @media (max-width: 900px) {
   .projectsSection {
-    padding: 5.5rem 1.75rem 7rem;
+    padding-bottom: 7rem;
   }
 }
 
 @media (max-width: 640px) {
   .projectsSection {
-    padding: 4rem 1.25rem 5rem;
+    padding: var(--mobile-section-space) var(--mobile-gutter) 5rem;
   }
 }
 
 .container {
-  max-width: 1360px;
+  max-width: 1280px;
   margin: 0 auto;
   width: 100%;
 }
@@ -308,7 +307,6 @@
    ========================================================================= */
 :global([data-theme="light"]) .projectsSection {
   background-color: #f9f7f2;
-  border-top-color: rgba(0, 0, 0, 0.07);
 }
 
 :global([data-theme="light"]) .title {

@@ -66,7 +66,7 @@ export const siteSettingsSchema = {
       title: "CTA Button Destination",
       type: "string",
       fieldset: "nav",
-      initialValue: "mailto:dilshan.devxx@gmail.com",
+      initialValue: "mailto:dilshandev.me@gmail.com",
     },
 
     // Socials

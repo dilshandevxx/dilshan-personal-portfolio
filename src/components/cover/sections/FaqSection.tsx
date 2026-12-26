@@ -63,7 +63,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: "next-steps",
     question: "I'm ready to start. What's next?",
     answer:
-      "Simply get in touch via the contact section below or email me directly at dilshan.devxx@gmail.com. We'll set up an introductory deep-dive call to align on your vision, technical requirements, and timeline.",
+      "Simply get in touch via the contact section below or email me directly at dilshandev.me@gmail.com. We'll set up an introductory deep-dive call to align on your vision, technical requirements, and timeline.",
   },
 ];
 

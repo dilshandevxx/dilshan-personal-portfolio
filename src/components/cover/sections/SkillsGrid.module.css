@@ -5,7 +5,7 @@
 
 .servicesSection {
   background-color: #111111;
-  padding: clamp(5rem, 8vw, 8rem) clamp(1.5rem, 5vw, 4rem);
+  padding: clamp(3rem, 5.8vw, 5.5rem) 5%;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   position: relative;
   width: 100%;
@@ -270,17 +270,24 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .servicesSection {
-    padding: 3.5rem 1.25rem 4rem;
+    padding: var(--mobile-section-space) var(--mobile-gutter);
+  }
+
+  .headline {
+    font-size: var(--mobile-heading);
+    line-height: 1.15;
+    text-wrap: balance;
   }
 
   .headerBlock {
-    margin-bottom: 1.75rem;
+    margin-bottom: var(--mobile-heading-gap);
   }
 
   .itemTrigger {
-    padding: 1.15rem 0;
+    padding: 1rem 0;
+    gap: 0.875rem;
   }
 
   .titleGroup {
@@ -292,21 +299,33 @@
   }
 
   .cardTitle {
-    font-size: 1.05rem;
+    font-size: 1rem;
+    text-wrap: pretty;
   }
 
+  /* The open trigger already displays the domain name. */
   .expandedDomainTitle {
-    font-size: 1.35rem;
+    display: none;
+  }
+
+  .splitExpandedContainer {
+    padding: 0 0 1.25rem;
+    gap: 1rem;
   }
 
   .visualCardFrame {
-    aspect-ratio: 16 / 10;
-    max-height: 220px;
+    /* Frame the photo above the source images' caption strips. */
+    aspect-ratio: 2.35 / 1;
+    max-height: 200px;
     border-radius: 12px;
   }
 
+  .visualCardImage {
+    object-position: top;
+  }
+
   .pillTag {
-    font-size: 0.76rem;
+    font-size: 0.8125rem;
     padding: 0.32rem 0.8rem;
   }
 }
@@ -381,3 +400,12 @@
   border-color: rgba(0, 0, 0, 0.08);
   box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.08);
 }
+
+.example {
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: #ff8bd2;
+  text-underline-offset: 0.25rem;
+  align-self: flex-start;
+}
+:global([data-theme="light"]) .example { color: #843245; }

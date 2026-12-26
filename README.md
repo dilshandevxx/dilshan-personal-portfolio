@@ -6,10 +6,15 @@ An editorial-style personal website combining a digital-book landing page with a
 
 ## Architecture Overview
 
-1. **Digital-Book Landing Page (`/`)** — editorial frontispiece, biography, focus areas, and portfolio entry point.
-2. **Portfolio (`/portfolio`)** — overview, projects, writing, about, skills, life/library, resume, and contact.
+1. **Home (`/`)** — introduction, selected work, technical expertise, writing and contact.
+2. **About and résumé (`/about`, `/resume`)** — background, project experience and a printable CV.
 3. **Projects (`/projects`)** — existing repositories and a separately labelled engineering roadmap.
 4. **Project details (`/projects/[slug]`)** — overview, architecture, technical scope, risks, and GitHub documentation link.
+
+## Contact
+
+The homepage offers a direct email link and copy action using `portfolioProfile.email` in `src/data/content.ts`.
+To enable the optional web form, set the server-only variables `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` before building. Use a sender from a verified domain with [Resend](https://resend.com/docs/api-reference/emails/send-email). Restart the development server or rebuild after changing these settings.
 
 ## Project portfolio and roadmap
 
