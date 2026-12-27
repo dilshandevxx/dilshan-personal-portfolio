@@ -6,14 +6,42 @@ import { motion, AnimatePresence } from "framer-motion";
 import { SkyLabsNavbar } from "@/components/SkyLabsNavbar";
 import MainFooter from "@/components/MainFooter";
 import { ProjectCard } from "@/components/ProjectCard";
-import { Rss } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Rss } from "lucide-react";
 import styles from "./projectsPage.module.css";
 import { cmsDataStore, ProjectCardLayoutConfig } from "@/services/cmsDataStore";
 import { projectsList, mergeProjectCatalog, type Project } from "@/data/projects";
+import { additionalProjectPlans } from "@/data/content";
 import { matchesProjectFilter, projectCategories } from "@/data/projectCategories";
 
 const filters = ["All", "Current", "Planned", ...projectCategories] as const;
 type Filter = (typeof filters)[number];
+
+function PlannedRepositories({ projects }: { projects: Project[] }) {
+  const byUrl = new Map(additionalProjectPlans.map((plan) => [plan.githubUrl, plan]));
+  for (const project of projects) {
+    if (project.githubUrl) byUrl.set(project.githubUrl, project);
+  }
+  const plans = Array.from(byUrl.values()).sort((a, b) => a.title.localeCompare(b.title, "en"));
+
+  return (
+    <details className={styles.repositoryIndex}>
+      <summary>
+        Browse all {plans.length} GitHub repositories
+        <ChevronDown size={18} aria-hidden="true" />
+      </summary>
+      <ul data-lenis-prevent="">
+        {plans.map(({ githubUrl, title, description }) => (
+          <li key={githubUrl}>
+            <a href={githubUrl} target="_blank" rel="noopener noreferrer">
+              <span>{title} <ArrowUpRight size={15} aria-hidden="true" /></span>
+              {description}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
 
 export default function ProjectsClient() {
   const [selectedFilter, setSelectedFilter] = useState<Filter>("All");
@@ -109,6 +137,10 @@ export default function ProjectsClient() {
             <Rss size={16} aria-hidden="true" />
           </Link>
         </header>
+
+        {selectedFilter === "Planned" && cardConfig.showSourceLink !== false && (
+          <PlannedRepositories projects={filteredProjects} />
+        )}
 
         {filteredProjects.length === 0 && (
           <div className={styles.emptyState}>

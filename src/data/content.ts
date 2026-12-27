@@ -100,6 +100,36 @@ export const expertise = [
 ] as const;
 
 // Each project plan uses its repository name as its permanent portfolio slug.
+const plannedRepository = (slug: string) => `https://github.com/dilshandevxx/${slug}`;
+
+// Proposals with their own README, but no illustrated case study yet.
+export const additionalProjectPlans = [
+  ["agent-runtime-orchestrator", "Secure Agent Runtime & Orchestrator", "Resume interrupted agent workflows while enforcing tool permissions."],
+  ["ai-security-gateway", "AI Security Gateway", "Check model requests, responses and tool permissions in one place."],
+  ["ai-sre-incident-copilot", "AI SRE Incident Copilot", "Connect alerts to deployments, traces and runbooks during an incident."],
+  ["cloud-cost-intelligence", "Cloud Cost Intelligence Platform", "Trace unexpected cloud spending to the teams and workloads behind it."],
+  ["data-contract-governance-platform", "Data Contracts & Quality Platform", "Catch breaking data changes before they reach reports and models."],
+  ["database-replication-lab", "Database Replication & Recovery Lab", "Test replica lag, failover and recovery from backups."],
+  ["distributed-cache-engine", "Distributed Cache & Consistency Lab", "Measure how partitioning and replication affect a cache during failures."],
+  ["distributed-feature-store", "Distributed Feature Store", "Keep model inputs consistent between training and live predictions."],
+  ["distributed-observability-platform", "Distributed Observability Platform", "Correlate logs, metrics and traces while controlling storage costs."],
+  ["ebpf-network-observability", "eBPF Network Observability Agent", "Diagnose service connections using Linux kernel events."],
+  ["edge-model-serving-platform", "Edge Model Serving Platform", "Roll out model updates to devices with intermittent connectivity."],
+  ["event-driven-workflow-engine", "Event-Driven Workflow Engine", "Keep long-running workflows consistent through retries and duplicate events."],
+  ["gpu-workload-scheduler", "GPU Workload Scheduler", "Assign training and inference jobs to GPUs by capacity and priority."],
+  ["internal-developer-platform", "Internal Developer Platform", "Let developers provision services, databases and monitoring together."],
+  ["kubernetes-policy-operator", "Kubernetes Policy & Reliability Operator", "Find workload configurations that violate cluster policies and suggest fixes."],
+  ["llm-api-gateway", "LLM API Gateway & Model Router", "Route requests across hosted and self-managed language models."],
+  ["llm-evaluation-observability", "LLM Evaluation & Observability Workbench", "Compare quality, latency and cost as prompts and models change."],
+  ["multi-tenant-vector-search", "Multi-Tenant Vector Search Service", "Search embeddings while isolating each customer’s data."],
+  ["object-storage-service", "S3-Compatible Object Storage Service", "Explore multipart uploads, object metadata and storage lifecycles."],
+  ["production-mlops-platform", "Production MLOps Platform", "Track models from training and validation through deployment and monitoring."],
+  ["realtime-fraud-detection-platform", "Real-Time Fraud Detection Platform", "Score transactions as they arrive and keep an audit trail for each decision."],
+  ["resilient-api-platform", "Resilient API Platform & Load Lab", "Test how an API handles overload and slow dependencies."],
+  ["service-mesh-traffic-lab", "Service Mesh Traffic Management Lab", "Compare service latency and reliability under different traffic policies."],
+  ["zero-trust-cloud-foundation", "Zero-Trust Cloud Foundation", "Provision isolated cloud workloads with short-lived credentials and audit logs."],
+].map(([slug, title, description]) => ({ slug, title, description, githubUrl: plannedRepository(slug) }));
+
 function projectPlan(plan: Pick<Project,
   "slug" | "title" | "category" | "additionalCategories" | "imageAlt" | "description" | "longDescription" |
   "architecture" | "highlights" | "challenges" | "tags" | "cardCover"
@@ -110,7 +140,7 @@ function projectPlan(plan: Pick<Project,
     date: "Roadmap",
     tagline: plan.description,
     image: `/images/projects/${plan.slug}.svg`,
-    githubUrl: `https://github.com/dilshandevxx/${plan.slug}`,
+    githubUrl: plannedRepository(plan.slug),
     stars: 0,
     metricsDetail: [],
     stackLayers: [],
@@ -475,7 +505,7 @@ export const portfolioProjects: Project[] = [
     image: "/images/projects/distributed-llm-inference-platform.svg",
     featured: false,
     highlight: false,
-    githubUrl: "https://github.com/dilshandevxx/dilshan-personal-portfolio/blob/main/project-proposals/distributed-llm-inference-platform/README.md",
+    githubUrl: plannedRepository("distributed-llm-inference-platform"),
     metricsDetail: [],
     stackLayers: [
       {

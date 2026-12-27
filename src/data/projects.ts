@@ -181,14 +181,18 @@ export function mergeProjectCatalog(saved: Project[], catalog: Project[]): Proje
 // A saved copy of a starter project may still contain the old stock gallery.
 export function resolveProjectContent(saved: Project, original: Project | undefined): Project {
   const category = portfolioCategory(saved.category, original?.category);
-  if (!original) return { ...saved, category };
+  // Some CMS snapshots still point into the portfolio's former proposal folders.
+  const githubUrl = saved.githubUrl?.replace(
+    /^https:\/\/github\.com\/dilshandevxx\/dilshan-personal-portfolio\/(?:blob|tree)\/main\/project-proposals\/([\w-]+)(?:\/README\.md)?\/?(?:[?#].*)?$/i,
+    "https://github.com/dilshandevxx/$1",
+  ) || original?.githubUrl || "";
+  if (!original) return { ...saved, category, githubUrl };
   const oldCover = previousCovers[saved.slug];
   const savedImage = saved.image || saved.coverImage;
   const legacy = (oldCover && savedImage === oldCover) ||
     (original.image && (!savedImage || FALLBACK_THUMBNAILS.includes(savedImage)));
   const status = saved.status === "Planned" || saved.status === "Existing"
     ? saved.status : original.status;
-  const githubUrl = saved.githubUrl || original.githubUrl;
   if (!legacy) return { ...saved, category, status, githubUrl };
 
   return {

@@ -210,9 +210,9 @@ export function ProjectCard({
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.actionLink}
-                  aria-label={planned ? `Read the ${project.title} proposal on GitHub` : `View ${project.title} source on GitHub`}
+                  aria-label={planned ? `Open the ${project.title} repository on GitHub` : `View ${project.title} source on GitHub`}
                 >
-                  {planned ? "GitHub plan" : "Source"}
+                  {planned ? "GitHub repo" : "Source"}
                 </a>
               )}
 

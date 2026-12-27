@@ -23,11 +23,9 @@ The project catalogue deliberately separates existing work from future proposals
 - **Existing repository** — a repository and supporting README/source are present; completion and claims still require review.
 - **Planned** — a documentation-only proposal. It is not represented as implemented or production-tested.
 
-The 25 future project proposals include problem statements, candidate architecture and technology choices, functional scope, non-functional concerns, risks, validation strategy, milestones, and definition of done.
+Each planned project has a [dedicated GitHub repository](./project-proposals/README.md) with its own README. On the [Projects page](https://heydilshan.me/projects), select **Planned** and open the repository directory. Choose a project to read its proposal and clone the repository from GitHub.
 
-**[Explore the 25-project engineering roadmap](./project-proposals/README.md)**
-
-Proposal READMEs live under `project-proposals/<project-slug>/README.md`. They currently live in this central portfolio repository; they are not separate GitHub repositories. To publish each proposal as its own public repository, clone this repository, authenticate with GitHub CLI (`gh auth login`), and run `bash scripts/publish-proposals-as-repos.sh`. The script skips repositories that already exist.
+For a new proposal, create its repository first. Add the repository name as the slug in `src/data/content.ts` and link it in the directory. Keep the proposal and future implementation together in that repository.
 
 ## Theming & Visual System
 
@@ -45,11 +43,12 @@ Sage Green, Muted Blue, Terracotta, Lavender, Burgundy, and Graphite.
 The Projects page is driven by:
 
 ```text
+src/data/content.ts
 src/data/projects.ts
 src/components/ProjectCard.tsx
 src/app/projects/page.tsx
 src/app/projects/[slug]/page.tsx
-project-proposals/
+project-proposals/README.md
 ```
 
 ## Development

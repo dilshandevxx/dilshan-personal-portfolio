@@ -1,46 +1,47 @@
-# Project Proposals & Engineering Roadmap
+# Planned project repositories
 
-This directory contains **planned engineering projects**, not completed work. Each proposal is intentionally documentation-first: the README defines a problem, a possible architecture, engineering scope, risks, evaluation criteria, and staged milestones. Technology choices are hypotheses to validate, not commitments.
+Each project has its own GitHub repository. Open a project to read the proposal, then choose **Code** to copy the clone URL. Start work in that repository so the implementation and its documentation stay together.
 
-## Status policy
+These are plans. Each README outlines a proposed design and ways to test it.
 
-- **Planned** — proposal only; implementation has not started.
-- **In progress** — implementation is underway and linked evidence exists.
-- **Existing work** — a repository exists; completion and portfolio claims still require review.
-- **Completed** — only after the implementation, tests, deployment evidence (where applicable), and claims have been verified.
-
-No performance numbers, uptime claims, or production-readiness claims should be added without reproducible evidence.
-
-## Proposal index
-
-1. [Distributed LLM Inference Platform](./distributed-llm-inference-platform/README.md) — AI Infrastructure · Distributed Systems · Platform Engineering
-2. [LLM API Gateway & Model Router](./llm-api-gateway/README.md) — AI Engineering · Backend · Security · Reliability
-3. [Production MLOps Platform](./production-mlops-platform/README.md) — MLOps · DevOps · Data Engineering
-4. [Distributed Feature Store](./distributed-feature-store/README.md) — MLOps · Distributed Systems · Databases
-5. [Real-Time Fraud Detection Platform](./realtime-fraud-detection-platform/README.md) — Machine Learning · Streaming · Backend · Reliability
-6. [AI SRE Incident Copilot](./ai-sre-incident-copilot/README.md) — AI Engineering · SRE · Observability · Security
-7. [Internal Developer Platform](./internal-developer-platform/README.md) — Platform Engineering · Kubernetes · DevEx · Security
-8. [Kubernetes Policy & Reliability Operator](./kubernetes-policy-operator/README.md) — Platform Engineering · Kubernetes · Security · Go
-9. [Distributed Observability Platform](./distributed-observability-platform/README.md) — SRE · Distributed Systems · Data Engineering
-10. [eBPF Network Observability Agent](./ebpf-network-observability/README.md) — Linux Systems · Networking · Observability · Go
-11. [Multi-Tenant Vector Search Service](./multi-tenant-vector-search/README.md) — AI Infrastructure · Databases · Security
-12. [GPU Workload Scheduler](./gpu-workload-scheduler/README.md) — AI Infrastructure · Kubernetes · Scheduling
-13. [AI Security Gateway](./ai-security-gateway/README.md) — AI Security · AppSec · AI Engineering
-14. [LLM Evaluation & Observability Workbench](./llm-evaluation-observability/README.md) — AI Engineering · Evaluation · Data Engineering
-15. [Secure Agent Runtime & Orchestrator](./agent-runtime-orchestrator/README.md) — AI Agents · Distributed Systems · Security
-16. [Event-Driven Workflow Engine](./event-driven-workflow-engine/README.md) — Distributed Systems · Backend · Reliability
-17. [Distributed Cache & Consistency Lab](./distributed-cache-engine/README.md) — Distributed Systems · Databases · Performance
-18. [S3-Compatible Object Storage Service](./object-storage-service/README.md) — Cloud Engineering · Distributed Systems · Storage
-19. [Service Mesh Traffic Management Lab](./service-mesh-traffic-lab/README.md) — Networking · Kubernetes · SRE
-20. [Zero-Trust Cloud Foundation](./zero-trust-cloud-foundation/README.md) — Cloud Security · DevSecOps · Networking
-21. [Cloud Cost Intelligence Platform](./cloud-cost-intelligence/README.md) — FinOps · Cloud Engineering · Data Engineering
-22. [Database Replication & Recovery Lab](./database-replication-lab/README.md) — Databases · Distributed Systems · SRE
-23. [Edge Model Serving Platform](./edge-model-serving-platform/README.md) — AI Infrastructure · Edge Computing · MLOps
-24. [Data Contracts & Quality Platform](./data-contract-governance-platform/README.md) — Data Engineering · Platform Engineering · Reliability
-25. [Resilient API Platform & Load Lab](./resilient-api-platform/README.md) — Backend Engineering · SRE · Performance · Security
-
-## Engineering review standard
-
-Before implementation, record requirements and constraints. During implementation, validate architecture with tests and measurements. Before calling a project complete, document security, reliability, observability, deployment, recovery, cost, and known limitations.
-
-The proposals are intentionally diverse but connected: several can share common platform foundations, such as OpenTelemetry, GitOps, identity, CI pipelines, and infrastructure modules. Avoid implementing every project as an unrelated stack.
+| GitHub repository | Project goal |
+| --- | --- |
+| [AI Security Gateway](https://github.com/dilshandevxx/ai-security-gateway) | Check model requests, responses and tool permissions in one place. |
+| [AI SRE Incident Copilot](https://github.com/dilshandevxx/ai-sre-incident-copilot) | Connect alerts to deployments, traces and runbooks during an incident. |
+| [BuildForge](https://github.com/dilshandevxx/buildforge-ci-optimization) | Select tests affected by code changes and compare them with full CI runs. |
+| [Cloud Cost Intelligence Platform](https://github.com/dilshandevxx/cloud-cost-intelligence) | Trace unexpected cloud spending to the teams and workloads behind it. |
+| [CloudPort](https://github.com/dilshandevxx/cloudport-enterprise-deployment-toolkit) | Check prerequisites, install software and rehearse recovery at customer sites. |
+| [ContractLens](https://github.com/dilshandevxx/contractlens-ai-contract-intelligence) | Compare contract versions and trace changed deadlines to the source. |
+| [Data Contracts & Quality Platform](https://github.com/dilshandevxx/data-contract-governance-platform) | Catch breaking data changes before they reach reports and models. |
+| [Database Replication & Recovery Lab](https://github.com/dilshandevxx/database-replication-lab) | Test replica lag, failover and recovery from backups. |
+| [DemandIQ](https://github.com/dilshandevxx/demandiq-retail-forecasting-platform) | Forecast store demand and suggest how much stock to reorder. |
+| [DispatchOS](https://github.com/dilshandevxx/dispatchos-field-service-platform) | Assign technicians, reserve parts and sync field updates after offline visits. |
+| [Distributed Cache & Consistency Lab](https://github.com/dilshandevxx/distributed-cache-engine) | Measure how partitioning and replication affect a cache during failures. |
+| [Distributed Feature Store](https://github.com/dilshandevxx/distributed-feature-store) | Keep model inputs consistent between training and live predictions. |
+| [Distributed LLM Inference Platform](https://github.com/dilshandevxx/distributed-llm-inference-platform) | Planned architecture for routing requests across shared GPUs. |
+| [Distributed Observability Platform](https://github.com/dilshandevxx/distributed-observability-platform) | Correlate logs, metrics and traces while controlling storage costs. |
+| [DocuFlow AI](https://github.com/dilshandevxx/docuflow-intelligent-document-processing) | Extract invoice details and flag mismatches against purchase orders. |
+| [eBPF Network Observability Agent](https://github.com/dilshandevxx/ebpf-network-observability) | Diagnose service connections using Linux kernel events. |
+| [Edge Model Serving Platform](https://github.com/dilshandevxx/edge-model-serving-platform) | Roll out model updates to devices with intermittent connectivity. |
+| [Event-Driven Workflow Engine](https://github.com/dilshandevxx/event-driven-workflow-engine) | Keep long-running workflows consistent through retries and duplicate events. |
+| [ExperimentHub](https://github.com/dilshandevxx/experimenthub-feature-experimentation) | Split traffic between product variants and compare conversion rates. |
+| [GPU Workload Scheduler](https://github.com/dilshandevxx/gpu-workload-scheduler) | Assign training and inference jobs to GPUs by capacity and priority. |
+| [InspectAI](https://github.com/dilshandevxx/inspectai-industrial-quality-inspection) | Detect fabric defects and send uncertain findings to an inspector. |
+| [Internal Developer Platform](https://github.com/dilshandevxx/internal-developer-platform) | Let developers provision services, databases and monitoring together. |
+| [Kubernetes Policy & Reliability Operator](https://github.com/dilshandevxx/kubernetes-policy-operator) | Find workload configurations that violate cluster policies and suggest fixes. |
+| [LedgerSync](https://github.com/dilshandevxx/ledgersync-reconciliation-platform) | Match online orders, payment settlements and deposits to flag differences. |
+| [LLM API Gateway & Model Router](https://github.com/dilshandevxx/llm-api-gateway) | Route requests across hosted and self-managed language models. |
+| [LLM Evaluation & Observability Workbench](https://github.com/dilshandevxx/llm-evaluation-observability) | Compare quality, latency and cost as prompts and models change. |
+| [Multi-Tenant Vector Search Service](https://github.com/dilshandevxx/multi-tenant-vector-search) | Search embeddings while isolating each customer’s data. |
+| [Production MLOps Platform](https://github.com/dilshandevxx/production-mlops-platform) | Track models from training and validation through deployment and monitoring. |
+| [Real-Time Fraud Detection Platform](https://github.com/dilshandevxx/realtime-fraud-detection-platform) | Score transactions as they arrive and keep an audit trail for each decision. |
+| [ReleasePilot](https://github.com/dilshandevxx/releasepilot-progressive-delivery) | Compare canary and stable releases before expanding or rolling back. |
+| [Resilient API Platform & Load Lab](https://github.com/dilshandevxx/resilient-api-platform) | Test how an API handles overload and slow dependencies. |
+| [RouteWise](https://github.com/dilshandevxx/routewise-logistics-optimization) | Plan delivery routes around van capacity, time windows and driver changes. |
+| [S3-Compatible Object Storage Service](https://github.com/dilshandevxx/object-storage-service) | Explore multipart uploads, object metadata and storage lifecycles. |
+| [Secure Agent Runtime & Orchestrator](https://github.com/dilshandevxx/agent-runtime-orchestrator) | Resume interrupted agent workflows while enforcing tool permissions. |
+| [Service Mesh Traffic Management Lab](https://github.com/dilshandevxx/service-mesh-traffic-lab) | Compare service latency and reliability under different traffic policies. |
+| [StreamPulse](https://github.com/dilshandevxx/streampulse-iot-monitoring-platform) | Track vehicle temperatures and recover missing readings after outages. |
+| [TenantCore](https://github.com/dilshandevxx/tenantcore-enterprise-saas) | Manage workspace permissions, invitations and subscription usage. |
+| [VoiceDesk AI](https://github.com/dilshandevxx/voicedesk-multilingual-support-ai) | Turn English, Sinhala and Tamil support calls into draft tickets. |
+| [Zero-Trust Cloud Foundation](https://github.com/dilshandevxx/zero-trust-cloud-foundation) | Provision isolated cloud workloads with short-lived credentials and audit logs. |
