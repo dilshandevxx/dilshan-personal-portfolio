@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import {
   LayoutDashboard,
+  ChartNoAxesCombined,
   Home,
   FolderKanban,
   FileText,
@@ -19,6 +20,7 @@ import styles from "../admin.module.css";
 
 export type AdminViewType =
   | "overview"
+  | "analytics"
   | "homepage-hero"
   | "homepage-intro"
   | "homepage-featured"
@@ -127,6 +129,15 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
             >
               <LayoutDashboard size={16} />
               {!collapsed && <span>Overview</span>}
+            </button>
+            <button
+              type="button"
+              title="Analytics"
+              className={`${styles.navItemBtn} ${currentView === "analytics" ? styles.navItemBtnActive : ""}`}
+              onClick={() => handleItemClick("analytics")}
+            >
+              <ChartNoAxesCombined size={16} />
+              {!collapsed && <span>Analytics</span>}
             </button>
           </div>
 

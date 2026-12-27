@@ -6,6 +6,7 @@ import { AdminHeader } from "./components/AdminHeader";
 import { GlobalSearchModal } from "./components/GlobalSearchModal";
 import { WebsitePreviewModal } from "./components/WebsitePreviewModal";
 import { OverviewView } from "./views/OverviewView";
+import { AnalyticsView } from "./views/AnalyticsView";
 import { HomepageView } from "./views/HomepageView";
 import { ProjectsView } from "./views/ProjectsView";
 import { ProjectEditorModal } from "./views/ProjectEditorModal";
@@ -79,7 +80,9 @@ export default function AdminDashboardPage() {
 
 function Dashboard() {
   // Navigation & Layout State
-  const [currentView, setCurrentView] = useState<AdminViewType>("overview");
+  const [currentView, setCurrentView] = useState<AdminViewType>(() =>
+    new URLSearchParams(window.location.search).get("view") === "analytics" ? "analytics" : "overview"
+  );
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
@@ -224,6 +227,10 @@ function Dashboard() {
       handleOpenAddProject();
       return;
     }
+    const url = new URL(window.location.href);
+    if (view === "analytics") url.searchParams.set("view", "analytics");
+    else url.searchParams.delete("view");
+    window.history.replaceState(null, "", url);
     setCurrentView(view);
   };
 
@@ -287,6 +294,8 @@ function Dashboard() {
             </div>
           ) : (
             <AdminErrorBoundary onReset={refreshData}>
+              {currentView === "analytics" && <AnalyticsView />}
+
               {/* Overview View */}
               {currentView === "overview" && (
                 <OverviewView

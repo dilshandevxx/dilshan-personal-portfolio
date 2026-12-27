@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import * as motion from "framer-motion/client";
 import { portfolioProfile, portfolioProjects } from "@/data/content";
 import type { FeaturedProjectItem } from "@/services/cmsDataStore";
@@ -24,7 +23,7 @@ export default function SelectedWork({ featured, images }: SelectedWorkProps) {
         <h2 className={styles.title} id="projects-heading">Projects</h2>
 
         <div className={styles.editorialStaggerContainer}>
-          {cards.map(({ slug, customImage, customImageAlt, customTagline, customVideoUrl }, index) => {
+          {cards.map(({ slug, customImage, customImageAlt, customVideoUrl }, index) => {
             const project = portfolioProjects.find((item) => item.slug === slug);
             if (!project) return null;
             const src = customImage || images[`cover-${slug}`] || project.cardCover?.src || project.image;
@@ -58,13 +57,11 @@ export default function SelectedWork({ featured, images }: SelectedWorkProps) {
                         className={styles.image}
                       />
                     )}
-                  </div>
-                  <div className={styles.caption}>
-                    <h3 id={`showcase-${slug}`} className={styles.cardTitle}>
-                      {project.title}
-                      <ArrowUpRight size={21} aria-hidden="true" />
-                    </h3>
-                    <p className={styles.description}>{customTagline || project.description}</p>
+                    <div className={styles.cardOverlay}>
+                      <h3 id={`showcase-${slug}`} className={styles.cardTitle}>
+                        {project.title}
+                      </h3>
+                    </div>
                   </div>
                 </Link>
               </motion.article>

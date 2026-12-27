@@ -10,7 +10,7 @@ export const portfolioProfile = {
   featured: [
     {
       slug: "foodlence-backend",
-      alt: "A phone frames a blood orange on a blue kitchen counter beside citrus and peanuts.",
+      alt: "A phone frames a sliced red tomato beside a vine of cherry tomatoes on a dark green counter.",
     },
     {
       slug: "production-rag-platform",
@@ -22,7 +22,7 @@ export const portfolioProfile = {
     },
     {
       slug: "familycare-eldercare-system",
-      alt: "A cut-paper portrait of an older woman and her daughter embracing.",
+      alt: "Two interlocking hearts made of coral and pale blue cord on a deep teal card.",
     },
   ],
   writing: [

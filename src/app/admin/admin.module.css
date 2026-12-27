@@ -381,6 +381,27 @@
   gap: 0.75rem;
 }
 
+@media (max-width: 920px), (min-width: 1025px) and (max-width: 1180px) {
+  .topHeader[data-view="analytics"] {
+    padding-inline: 1rem;
+    gap: .5rem;
+  }
+  .topHeader[data-view="analytics"] :is(.headerRight, .headerLeft) { gap: .4rem; }
+  .topHeader[data-view="analytics"] :is(.searchTriggerBtn, .headerActionBtn) { padding: .55rem; }
+  .topHeader[data-view="analytics"] .headerRight :is(kbd, span) { display: none; }
+}
+
+@media (max-width: 460px) {
+  .topHeader[data-view="analytics"] :is(.breadcrumbSegment, .breadcrumbDivider, .headerRight > div) {
+    display: none !important;
+  }
+  .topHeader[data-view="analytics"] { padding-inline: .5rem; }
+}
+
+@media (max-width: 355px) {
+  .topHeader[data-view="analytics"] .breadcrumbNav { display: none; }
+}
+
 .searchTriggerBtn {
   display: flex;
   align-items: center;

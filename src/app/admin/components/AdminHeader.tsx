@@ -33,6 +33,8 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
     switch (currentView) {
       case "overview":
         return { current: "Overview" };
+      case "analytics":
+        return { current: "Analytics" };
       case "homepage-hero":
         return { parent: "Homepage", current: "Hero Section" };
       case "homepage-intro":
@@ -83,7 +85,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
   const breadcrumbs = getBreadcrumbInfo();
 
   return (
-    <header className={styles.topHeader}>
+    <header className={styles.topHeader} data-view={currentView}>
       <div className={styles.headerLeft}>
         <button
           type="button"
