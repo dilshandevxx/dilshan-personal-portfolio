@@ -3,7 +3,7 @@ import { Plus } from "lucide-react";
 import { engineeringJourney } from "@/data/content";
 import styles from "./JourneySection.module.css";
 
-export default function JourneySection() {
+export default function JourneySection({ src, alt }: { src?: string; alt?: string }) {
   return (
     <section id="journey" aria-labelledby="journey-heading" className={styles.journeySection}>
       <div className={styles.journeyContainer}>
@@ -13,8 +13,8 @@ export default function JourneySection() {
           </h2>
           <p>{engineeringJourney.intro}</p>
           <Image
-            src="/images/about/engineering-journey.webp"
-            alt="Afternoon sun falls on a maths notebook, a glass of tea and a laptop beside a window overlooking palm trees."
+            src={src || "/images/about/engineering-journey.webp"}
+            alt={alt ?? "Afternoon sun falls on a maths notebook, a glass of tea and a laptop beside a window overlooking palm trees."}
             width={1536}
             height={1024}
             sizes="(max-width: 840px) 90vw, (max-width: 1422px) 37vw, 522px"

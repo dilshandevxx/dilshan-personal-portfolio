@@ -38,7 +38,6 @@ export const homepageSchema = {
       title: "Hero Background Video URL (Cloudinary / MP4)",
       type: "string",
       fieldset: "hero",
-      initialValue: "/images/skyline_banner.mp4",
       description: "Direct video stream for the looping cinematic hero banner",
     },
     {
@@ -46,7 +45,14 @@ export const homepageSchema = {
       title: "Hero Poster Fallback Image URL",
       type: "string",
       fieldset: "hero",
-      initialValue: "/images/skyline_twilight.jpg",
+    },
+
+    { name: "heroDesktopVideoUrl", title: "Desktop video override", type: "string", fieldset: "hero" },
+    { name: "journeyImageUrl", title: "Engineering Journey image", type: "string", fieldset: "about" },
+    { name: "journeyImageAlt", title: "Engineering Journey image description", type: "string", fieldset: "about" },
+    {
+      name: "imageSlots", title: "Project and article images", type: "array",
+      of: [{ type: "object", fields: [{ name: "url", type: "string", title: "Image URL" }] }],
     },
 
     // 2. Introduction
@@ -82,7 +88,12 @@ export const homepageSchema = {
               title: "Project Reference",
               type: "reference",
               to: [{ type: "project" }],
+              weak: true,
             },
+            {
+              name: "slug", type: "string", title: "Project slug",
+            },
+            { name: "customImageAlt", type: "string", title: "Showcase image description" },
             {
               name: "customImage",
               title: "Independent Homepage Showcase Image URL",

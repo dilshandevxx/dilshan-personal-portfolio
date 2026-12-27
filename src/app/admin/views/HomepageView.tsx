@@ -15,13 +15,15 @@ import {
   EyeOff,
 } from "lucide-react";
 import styles from "../admin.module.css";
-import { HomepageCMSData, FeaturedProjectItem, DEFAULT_HOMEPAGE_DATA } from "@/services/cmsDataStore";
-import { Project, getProjectThumbnail } from "@/data/projects";
+import { CMSMediaAsset, HomepageCMSData, FeaturedProjectItem, DEFAULT_HOMEPAGE_DATA } from "@/services/cmsDataStore";
+import { portfolioProfile, siteConfig } from "@/data/content";
+import { Project, getProjectThumbnail, mergeProjectCatalog, projectsList } from "@/data/projects";
 
 interface HomepageViewProps {
   initialSubTab?: "hero" | "intro" | "featured" | "services" | "about" | "contact";
   data: HomepageCMSData;
   allProjects: Project[];
+  media: CMSMediaAsset[];
   onSave: (data: Partial<HomepageCMSData>) => Promise<void>;
 }
 
@@ -33,7 +35,7 @@ const safeData = (input?: Partial<HomepageCMSData>): HomepageCMSData => ({
       ? input.introBioParagraphs
       : DEFAULT_HOMEPAGE_DATA.introBioParagraphs,
   featuredProjects:
-    Array.isArray(input?.featuredProjects) && input.featuredProjects.length > 0
+    Array.isArray(input?.featuredProjects)
       ? input.featuredProjects
       : DEFAULT_HOMEPAGE_DATA.featuredProjects,
 });
@@ -41,10 +43,13 @@ const safeData = (input?: Partial<HomepageCMSData>): HomepageCMSData => ({
 export const HomepageView: React.FC<HomepageViewProps> = ({
   initialSubTab = "hero",
   data,
-  allProjects,
+  allProjects: savedProjects,
+  media,
   onSave,
 }) => {
-  const [activeTab, setActiveTab] = useState<"hero" | "intro" | "featured" | "services" | "about" | "contact">(initialSubTab);
+  const allProjects = mergeProjectCatalog(savedProjects, projectsList);
+  const [error, setError] = useState("");
+  const [activeTab, setActiveTab] = useState<"images" | "hero" | "intro" | "featured" | "services" | "about" | "contact">(initialSubTab);
   const [formData, setFormData] = useState<HomepageCMSData>(() => safeData(data));
   const [saving, setSaving] = useState(false);
   const [savedSuccess, setSavedSuccess] = useState(false);
@@ -64,7 +69,7 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
     ? formData.featuredProjects
     : [];
 
-  const handleChange = (field: keyof HomepageCMSData, value: any) => {
+  const handleChange = <K extends keyof HomepageCMSData,>(field: K, value: HomepageCMSData[K]) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
@@ -72,10 +77,13 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
     e.preventDefault();
     setSaving(true);
     setSavedSuccess(false);
+    setError("");
     try {
       await onSave(formData);
       setSavedSuccess(true);
       setTimeout(() => setSavedSuccess(false), 3000);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not save to Sanity.");
     } finally {
       setSaving(false);
     }
@@ -109,7 +117,7 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
     handleChange("featuredProjects", updated);
   };
 
-  const updateFeaturedField = (index: number, field: keyof FeaturedProjectItem, value: any) => {
+  const updateFeaturedField = <K extends keyof FeaturedProjectItem,>(index: number, field: K, value: FeaturedProjectItem[K]) => {
     const list = [...featuredProjectsList];
     if (!list[index]) return;
     list[index] = { ...list[index], [field]: value };
@@ -131,8 +139,25 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
     handleChange("featuredProjects", [...featuredProjectsList, newItem]);
   };
 
+  const slotFields = [
+    ...portfolioProfile.writing.map(({ slug, image }) => ({
+      key: `article-${slug}`,
+      label: siteConfig.blogPosts.find((post) => post.slug === slug)?.title || slug,
+      fallback: image,
+    })),
+    ...projectsList.map(({ slug, title, cardCover }) => ({
+      key: `cover-${slug}`, label: title, fallback: cardCover?.src,
+    })),
+  ];
+
+  const setSlot = (key: string, url: string) => {
+    const rest = (formData.imageSlots || []).filter((slot) => slot._key !== key);
+    handleChange("imageSlots", url ? [...rest, { _key: key, url }] : rest);
+  };
+
   return (
     <div>
+      {error && <p role="alert">{error}</p>}
       {/* Header */}
       <div className={styles.viewHeader}>
         <div className={styles.viewTitleGroup}>
@@ -205,7 +230,39 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
         >
           Contact Section
         </button>
+        <button type="button" className={`${styles.tabBtn} ${activeTab === "images" ? styles.tabBtnActive : ""}`} onClick={() => setActiveTab("images")}>
+          Images
+        </button>
       </div>
+
+      {activeTab === "images" && (
+        <div className={styles.formSection}>
+          <h3 className={styles.sectionTitle}>Homepage images</h3>
+          <p className={styles.sectionDescription}>Choose an image from Media Library or paste a URL. Use Featured Projects for the four showcase images.</p>
+          <div className={styles.fieldGrid}>
+            <ImageField label="Projects banner" media={media} value={formData.aboutBannerUrl}
+              onChange={(url) => handleChange("aboutBannerUrl", url)}
+              alt={formData.aboutBannerAlt} onAlt={(alt) => handleChange("aboutBannerAlt", alt)} />
+            <ImageField label="Engineering Journey" media={media} value={formData.journeyImageUrl}
+              onChange={(url) => handleChange("journeyImageUrl", url)}
+              alt={formData.journeyImageAlt} onAlt={(alt) => handleChange("journeyImageAlt", alt)} />
+          </div>
+          {["article", "cover"].map((group) => (
+            <details key={group}>
+              <summary className={styles.sectionTitle} style={{ cursor: "pointer", marginBlock: "1rem" }}>
+                {group === "article" ? "Article images" : "Project and expertise covers"}
+              </summary>
+              <div className={styles.fieldGrid}>
+                {slotFields.filter((slot) => slot.key.startsWith(group + "-")).map(({ key, label, fallback }) => (
+                  <ImageField key={key} label={label} media={media} fallback={fallback}
+                    value={formData.imageSlots?.find((slot) => slot._key === key)?.url}
+                    onChange={(url) => setSlot(key, url)} />
+                ))}
+              </div>
+            </details>
+          ))}
+        </div>
+      )}
 
       {/* Tab 1: Hero Section */}
       {activeTab === "hero" && (
@@ -241,13 +298,16 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
 
           <div className={styles.fieldGrid}>
             <div className={styles.formGroup}>
-              <label className={styles.formLabel}>Background Video URL (MP4 / WebM / Cloudinary)</label>
+              <label className={styles.formLabel}>Desktop video override (optional)</label>
+              <input className={styles.inputField} value={formData.heroDesktopVideoUrl || ""}
+                onChange={(e) => handleChange("heroDesktopVideoUrl", e.target.value)} />
+              <label className={styles.formLabel}>Main video for mobile and desktop fallback</label>
               <input
                 type="text"
                 className={styles.inputField}
                 value={formData.heroVideoUrl || ""}
                 onChange={(e) => handleChange("heroVideoUrl", e.target.value)}
-                placeholder="/images/skyline_banner.mp4 or https://res.cloudinary.com/..."
+                placeholder="https://res.cloudinary.com/..."
               />
               {formData.heroVideoUrl && (
                 <div className={styles.mediaPreviewContainer}>
@@ -391,7 +451,8 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
               featuredProjectsList.map((item, index) => {
                 const project = allProjects.find((p) => p.slug === item.slug);
                 const displayTitle = project ? project.title : item.slug;
-                const defaultImage = getProjectThumbnail(item.slug, project?.image, index);
+                const defaultImage = formData.imageSlots?.find((slot) => slot._key === "cover-" + item.slug)?.url ||
+                  project?.cardCover?.src || getProjectThumbnail(item.slug, project?.image, index);
 
                 return (
                   <div
@@ -492,16 +553,10 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
                         />
                       </div>
 
-                      <div className={styles.formGroup}>
-                        <label className={styles.formLabel}>Independent Showcase Image URL (Overrides default image)</label>
-                        <input
-                          type="text"
-                          className={styles.inputField}
-                          value={item.customImage || ""}
-                          placeholder={defaultImage}
-                          onChange={(e) => updateFeaturedField(index, "customImage", e.target.value)}
-                        />
-                      </div>
+                      <ImageField label="Showcase image" media={media}
+                        value={item.customImage} fallback={defaultImage}
+                        onChange={(url) => updateFeaturedField(index, "customImage", url)}
+                        alt={item.customImageAlt} onAlt={(alt) => updateFeaturedField(index, "customImageAlt", alt)} />
 
                       <div className={styles.formGroup}>
                         <label className={styles.formLabel}>Showcase Video Preview URL (Cloudinary / MP4)</label>
@@ -509,7 +564,7 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
                           type="text"
                           className={styles.inputField}
                           value={item.customVideoUrl || ""}
-                          placeholder="Optional video preview on hover..."
+                          placeholder="Optional video instead of the image"
                           onChange={(e) => updateFeaturedField(index, "customVideoUrl", e.target.value)}
                         />
                       </div>
@@ -668,3 +723,38 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
     </div>
   );
 };
+
+interface ImageFieldProps {
+  label: string;
+  media: CMSMediaAsset[];
+  value?: string;
+  fallback?: string;
+  alt?: string;
+  onChange: (value: string) => void;
+  onAlt?: (alt: string) => void;
+}
+
+function ImageField({ label, media, value, fallback, alt, onChange, onAlt }: ImageFieldProps) {
+  const images = media.filter((item) => item.type === "image");
+  const src = value || fallback;
+  return (
+    <div className={styles.formGroup}>
+      <label className={styles.formLabel}>
+        {label}
+        <select className={styles.selectField} value={images.find((entry) => entry.url === value)?.id ?? ""}
+          onChange={(e) => onChange(images.find((entry) => entry.id === e.target.value)?.url || "")}>
+          <option value="">Use URL or default</option>
+          {images.map((entry) => <option key={entry.id} value={entry.id}>{entry.name}</option>)}
+        </select>
+      </label>
+      <input type="url" aria-label={`${label} URL`} className={styles.inputField}
+        value={value || ""} placeholder={fallback || "https://"} onChange={(e) => onChange(e.target.value)} />
+      {onAlt && <input type="text" aria-label={`${label} image description`} className={styles.inputField}
+        value={alt || ""} placeholder="Describe this image" onChange={(e) => onAlt(e.target.value)} />}
+      {src && /^(https?:\/\/|\/(?!\/))/.test(src) && (
+        <Image src={src} alt="" unoptimized width={320} height={160}
+          style={{ width: "100%", height: "10rem", objectFit: "contain" }} />
+      )}
+    </div>
+  );
+}

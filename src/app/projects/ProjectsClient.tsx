@@ -43,7 +43,7 @@ function PlannedRepositories({ projects }: { projects: Project[] }) {
   );
 }
 
-export default function ProjectsClient() {
+export default function ProjectsClient({ images }: { images: Record<string, string> }) {
   const [selectedFilter, setSelectedFilter] = useState<Filter>("All");
   const [projects, setProjects] = useState<Project[]>(projectsList);
   const [cardConfig, setCardConfig] = useState<Partial<ProjectCardLayoutConfig>>({
@@ -163,6 +163,7 @@ export default function ProjectsClient() {
               <ProjectCard
                 key={project.slug}
                 project={project}
+                coverUrl={images[`cover-${project.slug}`]}
                 index={index}
                 priority={index < 4}
                 config={cardConfig}

@@ -824,7 +824,7 @@ export const MediaLibraryView: React.FC<MediaLibraryViewProps> = ({
                     </div>
 
                     <span style={{ fontSize: "0.75rem", color: "#8a909a" }}>
-                      Auto-converting images to WebP & saving to /public/uploads
+                      Images are optimized as WebP and saved to Sanity.
                     </span>
                   </div>
                 ) : (

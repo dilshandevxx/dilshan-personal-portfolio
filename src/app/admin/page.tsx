@@ -28,6 +28,56 @@ import { isSanityConfigured } from "@/sanity/client";
 import { Check } from "lucide-react";
 
 export default function AdminDashboardPage() {
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    fetch("/api/admin/session", { cache: "no-store" })
+      .then((response) => response.json())
+      .then((data) => setSignedIn(data.signedIn === true))
+      .catch(() => setSignedIn(false));
+  }, []);
+
+  async function login(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const password = new FormData(event.currentTarget).get("password");
+    setBusy(true);
+    setError("");
+    try {
+      const response = await fetch("/api/admin/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      if (response.ok) setSignedIn(true);
+      else setError("Unable to sign in. Check your admin password.");
+    } catch {
+      setError("Unable to reach the server. Try again in a moment.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (signedIn) return <Dashboard />;
+  return (
+    <main className={styles.login}>
+      {signedIn === null ? <p role="status">Checking session…</p> : (
+        <form onSubmit={login}>
+          <h1>Dilshan Works</h1>
+          <label htmlFor="password">Admin password</label>
+          <input className={styles.inputField} name="password" id="password" type="password" autoComplete="current-password" required />
+          {error && <p role="alert">{error}</p>}
+          <button className={`${styles.btn} ${styles.btnPrimary}`} type="submit" disabled={busy}>
+            {busy ? "Signing in…" : "Sign in"}
+          </button>
+        </form>
+      )}
+    </main>
+  );
+}
+
+function Dashboard() {
   // Navigation & Layout State
   const [currentView, setCurrentView] = useState<AdminViewType>("overview");
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
@@ -262,6 +312,7 @@ export default function AdminDashboardPage() {
                   }
                   data={homepageData || DEFAULT_HOMEPAGE_DATA}
                   allProjects={projects}
+                  media={mediaAssets}
                   onSave={handleSaveHomepage}
                 />
               )}

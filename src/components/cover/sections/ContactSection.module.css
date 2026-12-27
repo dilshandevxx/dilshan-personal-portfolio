@@ -1,7 +1,9 @@
 .section {
   --muted: #bcbcc4;
   --line: rgb(200 200 200 / 35%);
-  padding: clamp(3rem, 5.8vw, 5.5rem) 5%;
+  --panel: #171717;
+  --field: #111111;
+  padding: clamp(5.5rem, 8.5vw, 8.5rem) clamp(1.5rem, 4vw, 3.5rem);
   color: #f4f3ef;
   background: #111111;
   border-top: 1px solid rgb(180 180 180 / 15%);
@@ -9,22 +11,24 @@
 :global([data-theme="light"]) .section {
   --muted: #5e5953;
   --line: rgb(50 40 35 / 35%);
+  --panel: #fdfbf6;
+  --field: #f9f7f2;
   color: #24211e;
   background: #f9f7f2;
 }
 .container {
-  max-width: 1280px;
+  max-width: 1200px;
   margin-inline: auto;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 3rem;
-  align-items: center;
+  gap: clamp(3rem, 6vw, 6.5rem);
+  align-items: start;
 }
 .section h2 {
   margin: 0 0 1rem;
   color: inherit;
-  font: 700 clamp(2.2rem, 4vw, 3.5rem)/1.12 var(--font-display);
-  letter-spacing: -0.035em;
+  font: 700 clamp(2.4rem, 4.2vw, 3.6rem)/1.15 var(--font-display);
+  letter-spacing: -0.025em;
 }
 .section p { max-width: 43ch; color: var(--muted); margin: 0; line-height: 1.65; }
 .section p[role="status"]:not(:empty) { margin-top: 0.8rem; font-size: 0.92rem; }
@@ -36,7 +40,15 @@
   text-underline-offset: 0.3em;
   overflow-wrap: anywhere;
 }
-.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.actions { display: flex; margin-top: 1.25rem; }
+.section form {
+  min-width: 0;
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+  border-radius: 16px;
+  border: 1px solid rgb(145 145 145 / 20%);
+  background: var(--panel);
+}
+.section .draftNote { font-size: 0.86rem; margin-top: 0.75rem; }
 .section button, .section .primary {
   display: inline-flex;
   align-items: center;
@@ -58,7 +70,7 @@
   display: grid;
   gap: 1rem;
   border: 0;
-  margin: 1.5rem 0 0;
+  margin: 0;
   padding: 0;
   min-width: 0;
 }
@@ -69,10 +81,11 @@
   min-width: 0;
   padding: 0.75rem;
   margin-top: 0.4rem;
-  border-radius: 6px;
+  box-sizing: border-box;
+  border-radius: 10px;
   color: inherit;
   border: 1px solid var(--line);
-  background: transparent;
+  background: var(--field);
   font: 1rem/1.45 var(--font-body);
   resize: vertical;
 }

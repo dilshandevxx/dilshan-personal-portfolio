@@ -6,7 +6,7 @@
   width: 100%;
   box-sizing: border-box;
   overflow: hidden;
-  padding-bottom: clamp(3rem, 6vw, 6.5rem);
+  padding-bottom: clamp(5rem, 8vw, 8rem);
 }
 
 /* =========================================================================
@@ -21,7 +21,7 @@
   width: 100%;
   padding: clamp(1.5rem, 3.2vw, 2.5rem) clamp(2rem, 5vw, 4.5rem);
   box-sizing: border-box;
-  background: rgb(17 17 17 / 94%);
+  background: transparent;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
               background-color 0.3s ease,
               backdrop-filter 0.3s ease;
@@ -51,7 +51,7 @@
 
 /* Navbar Container: Brand on Left, Navigation Links + CTA Button on Right */
 .navContainer {
-  max-width: 1280px;
+  max-width: 1440px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -703,75 +703,114 @@
   background-color: #f0ebe1;
 }
 
+/* =========================================================================
+   2. Main Hero Content — Left-Aligned Headline Matching Reference
+   ========================================================================= */
 .heroContent {
-  width: min(90%, 1280px);
-  margin-inline: auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 5rem);
-  align-items: center;
-  padding-top: clamp(9rem, 12vw, 11rem);
-  color: #f4f3ef;
-}
-
-.container { min-width: 0; }
-
-.displayHeadline {
-  color: inherit;
-  font: 700 clamp(3.15rem, 5.7vw, 5.6rem)/1.02 var(--font-hero);
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-  margin: 0;
-}
-
-.displayHeadline span { display: block; }
-
-.intro {
-  max-width: 50ch;
-  margin: 1.35rem 0 0;
-  font-size: clamp(1rem, 1.2vw, 1.1rem);
-  line-height: 1.65;
-  color: #bcbcc4;
-}
-
-.actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.8rem;
+  flex-direction: column;
+  padding-top: clamp(8rem, 14vw, 13rem);
+  width: 100%;
+  box-sizing: border-box;
 }
 
-.actions a {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.45rem;
-  font: 700 0.92rem/1.2 var(--font-display);
-  min-height: 48px;
-  padding: 0.8rem 1.45rem;
-  color: inherit;
-  border: 1px solid color-mix(in srgb, currentColor 36%, transparent);
-  text-decoration: none;
-  transition: background-color 180ms, border-color 180ms;
+@media (max-width: 640px) {
+  .heroContent {
+    padding-top: 6.5rem;
+  }
 }
 
-.actions a:first-child {
-  background: #ff8bd2;
-  border-color: transparent;
-  color: #20131b;
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(2rem, 5vw, 4.5rem);
+  width: 100%;
+  box-sizing: border-box;
 }
 
-.actions a:first-child:hover { background: #ffa7dd; }
-.actions a:last-child:hover { border-color: currentColor; }
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+}
 
-.bannerContainer { min-width: 0; overflow: hidden; border-radius: 14px; }
+/* Left-Aligned Massive Display Headline with Condensed Display Typography (Sentence case / simple letters) */
+.displayHeadline {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  color: #ffffff;
+  font-family: var(--font-hero, 'Barlow Condensed', 'Oswald', -apple-system, BlinkMacSystemFont, sans-serif);
+  font-size: clamp(3.2rem, 7.5vw, 6.6rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  text-transform: none;
+  margin: 0 0 clamp(3.5rem, 6vw, 5.5rem) 0;
+  max-width: 1250px;
+}
+
+@media (max-width: 640px) {
+  .displayHeadline {
+    font-size: clamp(2.2rem, 10.5vw, 3.2rem);
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+    margin-bottom: 2rem;
+  }
+}
+
+.headlineMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.headlineRow {
+  display: block;
+  will-change: transform, opacity;
+}
+
+/* =========================================================================
+   3. Cinematic Looping Banner Video
+   ========================================================================= */
+.bannerContainer {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(2rem, 5vw, 4.5rem);
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .bannerContainer {
+    padding: 0 1.25rem;
+  }
+}
 
 .bannerFrame {
+  position: relative;
   width: 100%;
-  aspect-ratio: 1.12;
+  height: clamp(520px, 78vh, 880px);
+  border-radius: 0;
   overflow: hidden;
-  background: #1c1e20;
-  border-radius: 14px;
+  background-color: #0c0d10;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+@media (max-width: 899px) {
+  .bannerFrame {
+    border-radius: 12px;
+    height: clamp(320px, 54vh, 520px);
+  }
+}
+
+@media (max-width: 640px) {
+  .bannerFrame {
+    border-radius: 12px;
+    height: clamp(230px, 44vh, 360px);
+  }
 }
 
 .bannerVideo {
@@ -779,28 +818,15 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  border-radius: 0;
 }
 
-:global([data-theme="light"]) .heroContent { color: #24211e; }
-:global([data-theme="light"]) .intro { color: #5e5953; }
-
-@media (max-width: 840px) {
-  .heroContent {
-    grid-template-columns: minmax(0, 1fr);
-    padding-top: 7.5rem;
-  }
-  .displayHeadline { font-size: clamp(2.65rem, 10.8vw, 4.5rem); }
-  .bannerFrame { aspect-ratio: 2 / 1; }
-}
-
-@media (max-width: 640px) {
-  .heroContent {
-    width: calc(100% - 2 * var(--mobile-gutter));
-    padding-top: 5.9rem;
-    gap: 1.7rem;
-  }
-  .intro { font-size: 0.96rem; margin-top: 1rem; }
-  .actions { margin-top: 1.35rem; gap: 0.6rem; }
-  .actions a { font-size: 0.86rem; padding-inline: 0.7rem; flex: 1 1 auto; }
-  .bannerFrame { aspect-ratio: 16 / 9; }
+.bannerOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at center, transparent 40%, rgba(0, 0, 0, 0.4) 100%);
+  pointer-events: none;
 }

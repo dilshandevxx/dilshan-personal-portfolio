@@ -1931,3 +1931,22 @@
 
 
 
+.login {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  background: #151816;
+  color: #f2eee8;
+}
+
+.login form {
+  display: grid;
+  gap: 1rem;
+  width: min(23rem, 88vw);
+}
+
+.login form h1 { font: 700 2rem/1.2 var(--font-display); }
+.login form input { background: #202320; color: #f2eee8; border: 1px solid #565b55; padding: 0.85rem; }
+.login form button { justify-content: center; background: #ffadd9; color: #201820; padding: 0.85rem; }
+.login form p { color: #ffadd9; }
+

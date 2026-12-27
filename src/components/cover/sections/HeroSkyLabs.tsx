@@ -5,12 +5,19 @@ import Link from "next/link";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { IoPaw } from "react-icons/io5";
+import { BrandWordmark } from "@/components/BrandWordmark";
 import { useTheme } from "@/components/ThemeContext";
 import { cmsDataStore } from "@/services/cmsDataStore";
 import { portfolioProfile } from "@/data/content";
 import styles from "./HeroSkyLabs.module.css";
 
-export default function HeroSkyLabs() {
+interface HeroMedia {
+  videoUrl?: string;
+  desktopVideoUrl?: string;
+  poster?: string;
+}
+
+export default function HeroSkyLabs({ videoUrl, desktopVideoUrl, poster }: HeroMedia) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [navVisible, setNavVisible] = useState(true);
   const [activeSection, setActiveSection] = useState<string>("");
@@ -23,6 +30,7 @@ export default function HeroSkyLabs() {
     offset: ["start start", "end start"],
   });
   const bannerScale = useTransform(scrollYProgress, [0, 1], [1, 1.03]);
+  const bannerY = useTransform(scrollYProgress, [0, 1], [0, -24]);
 
   useEffect(() => {
     async function loadSettings() {
@@ -86,7 +94,7 @@ export default function HeroSkyLabs() {
       lastScrollY = currentScrollY;
 
       // Active section spy
-      const sectionIds = ["projects", "skills", "articles", "contact"];
+      const sectionIds = ["about", "projects", "skills", "journey", "articles", "faq", "contact"];
       const scrollPos = window.scrollY + 240;
       for (let i = sectionIds.length - 1; i >= 0; i--) {
         const id = sectionIds[i];
@@ -181,7 +189,7 @@ export default function HeroSkyLabs() {
               <IoPaw className={styles.brandPawIcon} aria-hidden="true" />
             </motion.button>
             <Link href="/" className={styles.brandTextLink} title="Dilshan Works">
-              <span className={styles.brandWordmark}>Dilshan Works</span>
+              <BrandWordmark className={styles.brandWordmark} />
             </Link>
           </div>
 
@@ -219,11 +227,11 @@ export default function HeroSkyLabs() {
               </Link>
               <Link
                 href="/about"
-                className={`${styles.navLink} ${activeSection === "about-me" ? styles.navLinkActive : ""
+                className={`${styles.navLink} ${activeSection === "about" ? styles.navLinkActive : ""
                   }`}
               >
                 ABOUT
-                {activeSection === "about-me" && (
+                {activeSection === "about" && (
                   <motion.span
                     layoutId="heroNavActiveLine"
                     className={styles.navActiveIndicator}
@@ -337,39 +345,58 @@ export default function HeroSkyLabs() {
         </AnimatePresence>
       </header>
 
+      {/* 2. Main Hero Content — Left-Aligned Headline Matching Reference */}
       <div className={styles.heroContent}>
         <div className={styles.container}>
           <h1 className={styles.displayHeadline}>
-            <span>{portfolioProfile.headline[0]}</span>{" "}
-            <span>{portfolioProfile.headline[1]}</span>
+            <span className={styles.headlineMask}>
+              <motion.span
+                className={styles.headlineRow}
+                initial={{ y: "105%", opacity: 0 }}
+                animate={{ y: "0%", opacity: 1 }}
+                transition={{ duration: 0.78, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+              >
+                {portfolioProfile.headline[0]}{" "}
+              </motion.span>
+            </span>
+            <span className={styles.headlineMask}>
+              <motion.span
+                className={styles.headlineRow}
+                initial={{ y: "105%", opacity: 0 }}
+                animate={{ y: "0%", opacity: 1 }}
+                transition={{ duration: 0.78, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              >
+                {portfolioProfile.headline[1]}
+              </motion.span>
+            </span>
           </h1>
-          <p className={styles.intro}>{portfolioProfile.intro}</p>
-          <div className={styles.actions}>
-            <a href="#projects" onClick={(event) => handleSlowScroll(event, "projects")}>
-              View Projects <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-            <Link href="/resume">View Resume</Link>
-          </div>
         </div>
 
+        {/* 3. Cinematic Looping Banner Video (Retained as Requested) */}
         <motion.div
           className={styles.bannerContainer}
-          initial={false}
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.85, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
         >
           <motion.div
             className={styles.bannerFrame}
-            style={{ scale: bannerScale }}
+            style={{ scale: bannerScale, y: bannerY }}
           >
             <video
+              key={`${videoUrl}-${desktopVideoUrl}`}
               className={styles.bannerVideo}
+              poster={poster || undefined}
               aria-hidden="true"
               autoPlay
               loop
               muted
               playsInline
             >
-              <source src="/videos/hero.mp4" type="video/mp4" />
+              {desktopVideoUrl && <source src={desktopVideoUrl} media="(min-width: 769px)" />}
+              <source src={videoUrl || "https://res.cloudinary.com/dqfcsavwj/video/upload/ac_none,w_1600,vc_h264,q_auto/v1782389244/hero-video_dimbpq.mp4"} />
             </video>
+            <div className={styles.bannerOverlay} />
           </motion.div>
         </motion.div>
       </div>

@@ -140,7 +140,7 @@ export function ProjectDetailView({
                   className={styles.secondaryButton}
                 >
                   <GithubIcon size={15} />
-                  <span>{planned ? "View repository on GitHub" : "Source code"}</span>
+                  <span>GitHub</span>
                 </a>
               )}
 

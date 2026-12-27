@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { IoPaw } from "react-icons/io5";
+import { BrandWordmark } from "@/components/BrandWordmark";
 import { useTheme } from "@/components/ThemeContext";
 import { cmsDataStore } from "@/services/cmsDataStore";
 import styles from "./SkyLabsNavbar.module.css";
@@ -122,7 +123,7 @@ export function SkyLabsNavbar({ activeTab }: SkyLabsNavbarProps) {
             <IoPaw className={styles.brandPawIcon} aria-hidden="true" />
           </motion.button>
           <Link href="/" className={styles.brandTextLink} title="Dilshan Works">
-            <span className={styles.brandWordmark}>Dilshan Works</span>
+            <BrandWordmark className={styles.brandWordmark} />
           </Link>
         </div>
 

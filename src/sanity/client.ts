@@ -73,7 +73,7 @@ export async function sanityFetch<T = any>(
     const res = await fetch(url, {
       method: "GET",
       headers,
-      next: { revalidate: 60 },
+      next: { revalidate: 60, tags: ["homepage-media"] },
     });
 
     if (!res.ok) {

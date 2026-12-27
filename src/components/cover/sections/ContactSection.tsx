@@ -34,6 +34,12 @@ export default function ContactSection({ canSend = false }: { canSend?: boolean 
     if (status === "sending") return;
     const form = event.currentTarget;
     const draft = new FormData(form);
+    if (!canSend) {
+      const subject = encodeURIComponent(`Portfolio enquiry from ${draft.get("name")}`);
+      const body = encodeURIComponent(`${draft.get("message")}\r\n\r\n${draft.get("name")}\r\n${draft.get("email")}`);
+      window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+      return;
+    }
     setStatus("sending");
     try {
       const result = await sendContactMessage(draft);
@@ -48,35 +54,33 @@ export default function ContactSection({ canSend = false }: { canSend?: boolean 
     <section id="contact" className={styles.section} aria-labelledby="contact-title">
       <div className={styles.container}>
         <div>
-          <h2 id="contact-title">Let’s talk.</h2>
-          <p>Have a role in mind or a question about a project? I’d love to hear from you.</p>
+          <h2 id="contact-title">Let’s start a conversation.</h2>
+          <p>Interested in collaborating, discussing distributed systems and AI platforms, or exploring new engineering opportunities?</p>
           <a className={styles.address} href={`mailto:${email}`}>{email}</a>
-        </div>
-        <div>
           <div className={styles.actions}>
-            <a className={styles.primary} href={`mailto:${email}`}>
-              Write an email <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
             <button type="button" onClick={copyEmail}>
               Copy email <Copy size={16} aria-hidden="true" />
             </button>
           </div>
           <p role="status">{copyStatus}</p>
-          {canSend && (
-            <form onSubmit={submit} onChange={() => setStatus("idle")}>
-              <fieldset disabled={status === "sending"}>
-                <label>Name<input required name="name" autoComplete="name" maxLength={100} /></label>
-                <label>Email<input required name="email" type="email" autoComplete="email" maxLength={254} /></label>
-                <label hidden>Website<input name="website" autoComplete="off" tabIndex={-1} /></label>
-                <label>Message<textarea required name="message" rows={4} maxLength={4000} /></label>
-                <button type="submit" className={styles.primary}>
-                  {status === "sending" ? "Sending…" : "Send message"}
-                </button>
-              </fieldset>
-              <p role="status">{feedback[status]}</p>
-            </form>
-          )}
         </div>
+        <form method="post" onSubmit={submit} onChange={() => setStatus("idle")}>
+          <fieldset disabled={status === "sending"}>
+            <label>Name<input required name="name" autoComplete="name" maxLength={100} /></label>
+            <label>Email<input required name="email" type="email" autoComplete="email" maxLength={254} /></label>
+            <label hidden>Website<input name="website" autoComplete="off" tabIndex={-1} /></label>
+            <label>Message<textarea required name="message" rows={4} maxLength={canSend ? 4000 : 1000} /></label>
+            <button type="submit" className={styles.primary}>
+              {canSend ? (status === "sending" ? "Sending…" : "Send message") : "Open email draft"}
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </button>
+          </fieldset>
+          {canSend ? (
+            <p role="status">{feedback[status]}</p>
+          ) : (
+            <p className={styles.draftNote}>Review and send your message in your email app.</p>
+          )}
+        </form>
       </div>
     </section>
   );

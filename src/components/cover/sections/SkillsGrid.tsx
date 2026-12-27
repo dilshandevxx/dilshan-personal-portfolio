@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { expertise } from "@/data/content";
+import { expertise, portfolioProjects } from "@/data/content";
 import { motion, AnimatePresence } from "framer-motion";
 import styles from "./SkillsGrid.module.css";
 
-export default function SkillsGrid() {
+export default function SkillsGrid({ images }: { images: Record<string, string> }) {
   // Never default expand any card — starts completely collapsed
   const [openId, setOpenId] = useState<string | null>(null);
 
@@ -30,6 +31,7 @@ export default function SkillsGrid() {
         <div className={styles.accordionList}>
           {expertise.map((item) => {
             const isOpen = openId === item.id;
+            const cover = portfolioProjects.find((project) => project.slug === item.project)?.cardCover;
             return (
               <div
                 key={item.id}
@@ -86,16 +88,30 @@ export default function SkillsGrid() {
                     >
                       <div className={styles.splitExpandedContainer}>
                         <div className={styles.leftContentCol}>
+                          <h3 className={styles.expandedDomainTitle}>{item.name}</h3>
                           <p className={styles.expandedDescription}>{item.description}</p>
+                          <div className={styles.pillTagGrid}>
+                            {item.tags.map((tag) => (
+                              <span key={tag} className={styles.pillTag}>{tag}</span>
+                            ))}
+                          </div>
                           <Link className={styles.example} href={`/projects/${item.project}`}>
                             Explore the project →
                           </Link>
                         </div>
-                        <div className={styles.pillTagGrid}>
-                          {item.tags.map((tag) => (
-                            <span key={tag} className={styles.pillTag}>{tag}</span>
-                          ))}
-                        </div>
+                        {cover && (
+                          <div className={styles.rightVisualCol}>
+                            <div className={styles.visualCardFrame}>
+                              <Image
+                                src={images[`cover-${item.project}`] || cover.src}
+                                alt={cover.alt}
+                                fill
+                                sizes="(max-width: 860px) 100vw, 460px"
+                                className={styles.visualCardImage}
+                              />
+                            </div>
+                          </div>
+                        )}
                       </div>
                     </motion.div>
                   )}

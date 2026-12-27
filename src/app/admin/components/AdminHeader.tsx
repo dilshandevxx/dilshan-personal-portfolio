@@ -165,6 +165,16 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
           <span>View Site</span>
           <ExternalLink size={13} />
         </Link>
+        <button
+          type="button"
+          className={styles.headerActionBtn}
+          onClick={async () => {
+            const res = await fetch("/api/admin/session", { method: "DELETE" });
+            if (res.ok) window.location.reload();
+          }}
+        >
+          Sign out
+        </button>
       </div>
     </header>
   );

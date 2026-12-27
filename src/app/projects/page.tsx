@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ProjectsClient from "./ProjectsClient";
+import { getHomepageMedia } from "@/sanity/homepage";
 
 export const metadata: Metadata = {
   title: "Works & Engineering Projects — Dilshan",
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ProjectsPage() {
-  return <ProjectsClient />;
+export default async function ProjectsPage() {
+  const { images } = await getHomepageMedia();
+  return <ProjectsClient images={images} />;
 }

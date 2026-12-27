@@ -6,10 +6,12 @@ import Link from "next/link";
 import { type Project, getProjectThumbnail, projectLinkColor } from "@/data/projects";
 import { ProjectCardLayoutConfig } from "@/services/cmsDataStore";
 import { AnimatePresence, motion } from "framer-motion";
+import { GithubIcon } from "@/components/SocialIcons";
 import styles from "./ProjectCard.module.css";
 
 interface ProjectCardProps {
   project: Project;
+  coverUrl?: string;
   index?: number;
   priority?: boolean;
   className?: string;
@@ -18,6 +20,7 @@ interface ProjectCardProps {
 
 export function ProjectCard({
   project,
+  coverUrl,
   index = 0,
   priority = false,
   className,
@@ -124,7 +127,7 @@ export function ProjectCard({
           aria-label={`View details for ${project.title}`}
         >
           <Image
-            src={cover?.src ?? thumbnail}
+            src={cover ? coverUrl || cover.src : thumbnail}
             alt={cover?.alt || project.imageAlt || project.title}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1279px) 33vw, 310px"
@@ -210,9 +213,10 @@ export function ProjectCard({
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.actionLink}
-                  aria-label={planned ? `Open the ${project.title} repository on GitHub` : `View ${project.title} source on GitHub`}
+                  aria-label={`GitHub repository for ${project.title}`}
                 >
-                  {planned ? "GitHub repo" : "Source"}
+                  <GithubIcon size={14} />
+                  GitHub
                 </a>
               )}
 

@@ -7,8 +7,32 @@ export const portfolioProfile = {
   headline: ["I build AI applications.", "And the systems that run them."],
   intro: "I’m a software engineer in Colombo, Sri Lanka. I work on document search, language models and the web apps people use to interact with them.",
   summary: "I build Python services and TypeScript applications. My recent work includes searching documents, matching ingredients from food labels and streaming model responses to the browser.",
-  featured: ["production-rag-platform", "foodlence-backend", "business-idea-generator"],
-  writing: ["production-rag-architectures-and-reranking", "quantizing-open-weights-llms-with-vllm", "zero-downtime-kubernetes-gitops"],
+  featured: [
+    {
+      slug: "foodlence-backend",
+      alt: "A phone frames a blood orange on a blue kitchen counter beside citrus and peanuts.",
+    },
+    {
+      slug: "production-rag-platform",
+      alt: "A reader holds a tabbed reference book with a blue magnifying glass on its cover.",
+    },
+    {
+      slug: "opsmind",
+      alt: "A green signal spikes on a vintage oscilloscope with a red cable.",
+    },
+    {
+      slug: "familycare-eldercare-system",
+      alt: "A cut-paper portrait of an older woman and her daughter embracing.",
+    },
+  ],
+  writing: [
+    { slug: "production-rag-architectures-and-reranking", image: "/images/articles/article_design_thinking.jpg" },
+    { slug: "quantizing-open-weights-llms-with-vllm", image: "/images/articles/article_design_tools.jpg" },
+    { slug: "zero-downtime-kubernetes-gitops", image: "/images/articles/article_side_projects.jpg" },
+    { slug: "enabling-apache-echarts-in-react", image: "/images/articles/article_design_workflows.jpg" },
+    { slug: "zero-dependency-web-design", image: "/images/articles/article_design_systems.jpg" },
+    { slug: "lost-art-of-readable-code", image: "/images/articles/article_personal_growth.jpg" },
+  ],
 } as const;
 
 export const projectBanner = {
@@ -77,25 +101,46 @@ export const engineeringJourney = {
 
 export const expertise = [
   {
+    id: "full-stack",
+    name: "Full-Stack Development",
+    description: "I connect React interfaces to backend services. In IdeaSpark, you can start reading a response while the model is still writing it.",
+    tags: ["TypeScript", "Next.js", "React", "Server-sent events"],
+    project: "business-idea-generator",
+  },
+  {
     id: "ai-ml",
-    name: "Search and language models",
+    name: "Artificial Intelligence & Machine Learning",
     description: "I combine keyword and vector search to find useful passages, then stream answers with references back to the reader.",
     tags: ["Python", "pgvector", "Gemini", "Hybrid search"],
     project: "production-rag-platform",
   },
   {
-    id: "backend",
-    name: "APIs and data",
+    id: "cloud-devops",
+    name: "Cloud Infrastructure & Automation",
+    description: "In OpsMind I simulate service outages and trace Kubernetes pod failures through logs and metrics.",
+    tags: ["Kubernetes", "Docker", "Celery", "RabbitMQ"],
+    project: "opsmind",
+  },
+  {
+    id: "data-engineering",
+    name: "Data Engineering & Business Intelligence",
     description: "I build APIs that turn messy input into structured results. In FoodLence, that means connecting scanned labels to ingredient records and family profiles.",
     tags: ["FastAPI", "PostgreSQL", "SQLAlchemy", "Docker"],
     project: "foodlence-backend",
   },
   {
-    id: "full-stack",
-    name: "Web applications",
-    description: "I connect React interfaces to backend services. In IdeaSpark, you can start reading a response while the model is still writing it.",
-    tags: ["TypeScript", "Next.js", "React", "Server-sent events"],
-    project: "business-idea-generator",
+    id: "app-security",
+    name: "Application Security & Engineering Practices",
+    description: "FamilyCare separates public caregiver profiles from family dashboards. Families sign in to see their own updates and messages.",
+    tags: ["Authentication", "Access control", "Input validation"],
+    project: "familycare-eldercare-system",
+  },
+  {
+    id: "business-strategy",
+    name: "Business Strategy & Project Management",
+    description: "I led platform, OCR and profile integration on FoodLence. The team had to decide how to flag an uncertain ingredient match for a family.",
+    tags: ["Team coordination", "Risk management", "Product decisions"],
+    project: "foodlence-backend",
   },
 ] as const;
 

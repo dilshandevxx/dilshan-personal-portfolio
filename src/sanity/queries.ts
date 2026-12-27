@@ -81,11 +81,12 @@ export const FEATURED_PROJECTS_QUERY = `
 `;
 
 export const HOMEPAGE_SECTIONS_QUERY = `
-  *[_type == "homepage"][0] {
-    _id,
+  *[_id == "homepage"][0] {
+    _rev,
     heroHeadline,
     heroSubheadline,
     heroVideoUrl,
+    heroDesktopVideoUrl,
     heroPosterUrl,
     introStatement,
     introBioParagraphs,
@@ -94,6 +95,7 @@ export const HOMEPAGE_SECTIONS_QUERY = `
       displayOrder,
       isVisible,
       customImage,
+      customImageAlt,
       customVideoUrl,
       customTagline,
       "slug": coalesce(project->slug.current, slug, ""),
@@ -114,6 +116,9 @@ export const HOMEPAGE_SECTIONS_QUERY = `
     aboutStatement,
     aboutBannerUrl,
     aboutBannerAlt,
+    journeyImageUrl,
+    journeyImageAlt,
+    imageSlots[]{_key, url},
     contactHeadline,
     contactEmail,
     contactAvailability,
@@ -123,6 +128,7 @@ export const HOMEPAGE_SECTIONS_QUERY = `
 
 export const MEDIA_ASSETS_QUERY = `
   *[_type == "mediaAsset"] | order(createdAt desc) {
+    "id": _id,
     _id,
     name,
     url,

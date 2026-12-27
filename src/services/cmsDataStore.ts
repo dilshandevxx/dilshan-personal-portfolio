@@ -7,7 +7,7 @@
 
 import { projectsList as initialProjectsList, Project, getProjectThumbnail, DEFAULT_PROJECT_LINK_COLOR } from "@/data/projects";
 import { PROJECTS_DATA } from "@/data/projectsData";
-import { projectBanner } from "@/data/content";
+import { portfolioProfile, projectBanner } from "@/data/content";
 import { isSanityConfigured, sanityFetch, sanityMutate } from "@/sanity/client";
 import { ALL_PROJECTS_QUERY, HOMEPAGE_SECTIONS_QUERY, MEDIA_ASSETS_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/queries";
 
@@ -47,16 +47,44 @@ const allSeedProjects: Project[] = [
   ...projectArticlesAsProjects.filter((p) => !existingSeedSlugs.has(p.slug)),
 ];
 
+function homepageFields(data: HomepageCMSData) {
+  const { _rev, featuredProjects, ...fields } = data;
+  void _rev;
+  return {
+    ...fields,
+    featuredProjects: featuredProjects.map((item, index) => ({
+      ...item,
+      _key: `showcase-${item.slug}`,
+      project: { _type: "reference", _ref: `project-${item.slug}`, _weak: true },
+      displayOrder: index + 1,
+    })),
+  };
+}
+
+async function persistMedia(assets: CMSMediaAsset[]) {
+  if (!isSanityConfigured()) return;
+  const result = await sanityMutate(assets.map(({ id, ...asset }) => ({
+    createIfNotExists: { _type: "mediaAsset", _id: id, ...asset },
+  })));
+  if (!result?.transactionId) throw new Error("Sanity could not save the media library changes.");
+}
+
 export interface FeaturedProjectItem {
   slug: string;
   displayOrder: number;
   isVisible: boolean;
   customImage?: string;
+  customImageAlt?: string;
   customVideoUrl?: string;
   customTagline?: string;
 }
 
 export interface HomepageCMSData {
+  _rev?: string;
+  heroDesktopVideoUrl?: string;
+  journeyImageUrl?: string;
+  journeyImageAlt?: string;
+  imageSlots?: { _key: string; url: string }[];
   heroHeadline: string;
   heroSubheadline: string;
   heroVideoUrl: string;
@@ -212,39 +240,19 @@ const DEFAULT_MEDIA_ASSETS: CMSMediaAsset[] = [
 export const DEFAULT_HOMEPAGE_DATA: HomepageCMSData = {
   heroHeadline: "Designing high-throughput systems, resilient platforms & modern digital software.",
   heroSubheadline: "Full-Stack Engineer & Systems Architect focusing on distributed systems, AI/ML inference runtimes, and sub-second web applications.",
-  heroVideoUrl: "/images/skyline_banner.mp4",
-  heroPosterUrl: "/images/skyline_twilight.jpg",
+  heroVideoUrl: "",
+  heroPosterUrl: "",
   introStatement: "I engineer high-throughput machine learning systems, low-latency model inference runtimes, and resilient cloud infrastructure built to perform deterministically under demanding production scale.",
   introBioParagraphs: [
     "I view computer science not merely as a modern trade, but as an intellectual craft that bridges mechanical discipline with editorial clarity. Over the past several years, I have worked across the stack—from designing event-driven distributed ingestion pipelines to architecting accessible, zero-bloat web clients.",
     "My engineering philosophy is shaped by durable principles: favor explicit architectures over magic abstractions, prioritize deterministic latency over brute computing power, and craft user experiences that respect human attention rather than exploit it.",
   ],
-  featuredProjects: [
-    {
-      slug: "production-rag-platform",
-      displayOrder: 1,
-      isVisible: true,
-      customTagline: "Enterprise hybrid RAG platform with semantic cache",
-    },
-    {
-      slug: "foodlence-backend",
-      displayOrder: 2,
-      isVisible: true,
-      customTagline: "High-throughput restaurant operating system in Go",
-    },
-    {
-      slug: "distributed-llm-inference-platform",
-      displayOrder: 3,
-      isVisible: true,
-      customTagline: "Low-latency vLLM & PagedAttention model serving",
-    },
-    {
-      slug: "cloudwatch-telemetry",
-      displayOrder: 4,
-      isVisible: true,
-      customTagline: "Real-time distributed telemetry with sub-second queries",
-    },
-  ],
+  featuredProjects: portfolioProfile.featured.map(({ slug, alt }, index) => ({
+    slug,
+    displayOrder: index + 1,
+    isVisible: true,
+    customImageAlt: alt,
+  })),
   servicesTitle: "Technical Expertise",
   aboutHeading: "ABOUT ME",
   aboutButtonText: "ABOUT ME",
@@ -560,15 +568,16 @@ class CMSDataStore {
                 ? sanityData.introBioParagraphs
                 : DEFAULT_HOMEPAGE_DATA.introBioParagraphs,
             featuredProjects:
-              Array.isArray(sanityData.featuredProjects) && sanityData.featuredProjects.length > 0
+              Array.isArray(sanityData.featuredProjects)
                 ? sanityData.featuredProjects.map((fp: any, idx: number) => ({
                     slug: fp.slug || fp.project?.slug || `project-${idx}`,
                     displayOrder: fp.displayOrder ?? idx + 1,
                     isVisible: fp.isVisible !== false,
                     customImage: fp.customImage || "",
+                    customImageAlt: fp.customImageAlt || "",
                     customVideoUrl: fp.customVideoUrl || "",
                     customTagline: fp.customTagline || "",
-                  }))
+                  })).sort((a: FeaturedProjectItem, b: FeaturedProjectItem) => a.displayOrder - b.displayOrder)
                 : DEFAULT_HOMEPAGE_DATA.featuredProjects,
           };
         }
@@ -590,7 +599,7 @@ class CMSDataStore {
               ? parsed.introBioParagraphs
               : DEFAULT_HOMEPAGE_DATA.introBioParagraphs,
           featuredProjects:
-            Array.isArray(parsed.featuredProjects) && parsed.featuredProjects.length > 0
+            Array.isArray(parsed.featuredProjects)
               ? parsed.featuredProjects
               : DEFAULT_HOMEPAGE_DATA.featuredProjects,
         };
@@ -602,72 +611,24 @@ class CMSDataStore {
 
   public async saveHomepageData(data: Partial<HomepageCMSData>): Promise<HomepageCMSData> {
     const current = await this.getHomepageData();
-    const updated: HomepageCMSData = {
-      ...current,
-      ...data,
-      introBioParagraphs:
-        Array.isArray(data.introBioParagraphs) && data.introBioParagraphs.length > 0
-          ? data.introBioParagraphs
-          : current.introBioParagraphs,
-      featuredProjects:
-        Array.isArray(data.featuredProjects) && data.featuredProjects.length > 0
-          ? data.featuredProjects
-          : current.featuredProjects,
-    };
-
-    if (typeof window !== "undefined") {
-      localStorage.setItem(STORAGE_KEYS.HOMEPAGE, JSON.stringify(updated));
-      this.addActivityLog({
-        action: "Updated Homepage Content",
-        target: "Hero & Showcase Sections",
-        type: "homepage",
-      });
-      window.dispatchEvent(new CustomEvent("cms_homepage_updated", { detail: updated }));
-    }
+    const updated = { ...current, ...data };
 
     if (isSanityConfigured()) {
-      try {
-        await sanityMutate([
-          {
-            createOrReplace: {
-              _id: "homepage",
-              _type: "homepage",
-              heroHeadline: updated.heroHeadline || "",
-              heroSubheadline: updated.heroSubheadline || "",
-              heroVideoUrl: updated.heroVideoUrl || "",
-              heroPosterUrl: updated.heroPosterUrl || "",
-              introStatement: updated.introStatement || "",
-              introBioParagraphs: updated.introBioParagraphs || [],
-              featuredProjects: (updated.featuredProjects || []).map((fp, idx) => ({
-                _key: `fp-${idx}-${fp.slug}`,
-                project: {
-                  _type: "reference",
-                  _ref: `project-${fp.slug}`,
-                },
-                displayOrder: fp.displayOrder ?? idx + 1,
-                isVisible: fp.isVisible !== false,
-                customImage: fp.customImage || "",
-                customVideoUrl: fp.customVideoUrl || "",
-                customTagline: fp.customTagline || "",
-              })),
-              servicesTitle: updated.servicesTitle || "",
-              aboutHeading: updated.aboutHeading || "",
-              aboutButtonText: updated.aboutButtonText || "",
-              aboutStatement: updated.aboutStatement || "",
-              aboutBannerUrl: updated.aboutBannerUrl || DEFAULT_HOMEPAGE_DATA.aboutBannerUrl,
-              aboutBannerAlt: updated.aboutBannerAlt || DEFAULT_HOMEPAGE_DATA.aboutBannerAlt,
-              contactHeadline: updated.contactHeadline || "",
-              contactEmail: updated.contactEmail || "",
-              contactAvailability: updated.contactAvailability || "",
-              contactLocation: updated.contactLocation || "",
-            },
-          },
-        ]);
-      } catch (err) {
-        console.warn("[CMS] Sanity homepage save error:", err);
+      const fields = homepageFields(updated);
+      const result = await sanityMutate([
+        { createIfNotExists: { _id: "homepage", _type: "homepage" } },
+        { patch: { id: "homepage", ifRevisionID: updated._rev, set: fields } },
+      ]);
+      if (!result?.transactionId) {
+        throw new Error("Sanity could not save these changes. Refresh the page and try again.");
       }
     }
 
+    if (typeof window !== "undefined") {
+      localStorage.setItem(STORAGE_KEYS.HOMEPAGE, JSON.stringify(updated));
+      this.addActivityLog({ action: "Updated Homepage Content", target: "Hero & Showcase Sections", type: "homepage" });
+      window.dispatchEvent(new CustomEvent("cms_homepage_updated", { detail: updated }));
+    }
     return updated;
   }
 
@@ -681,7 +642,7 @@ class CMSDataStore {
 
     if (isSanityConfigured()) {
       const sanityMedia = await sanityFetch<CMSMediaAsset[]>(MEDIA_ASSETS_QUERY);
-      if (sanityMedia && sanityMedia.length > 0) {
+      if (Array.isArray(sanityMedia)) {
         return sanityMedia;
       }
     }
@@ -718,6 +679,7 @@ class CMSDataStore {
       createdAt: new Date().toISOString(),
     };
 
+    await persistMedia([newAsset]);
     const updated = [newAsset, ...list];
     if (typeof window !== "undefined") {
       localStorage.setItem(STORAGE_KEYS.MEDIA, JSON.stringify(updated));
@@ -741,6 +703,7 @@ class CMSDataStore {
       createdAt: new Date().toISOString(),
     }));
 
+    await persistMedia(newAssets);
     const updated = [...newAssets, ...list];
     if (typeof window !== "undefined") {
       localStorage.setItem(STORAGE_KEYS.MEDIA, JSON.stringify(updated));
@@ -757,6 +720,10 @@ class CMSDataStore {
   public async deleteMediaAsset(id: string): Promise<boolean> {
     const list = await this.getMediaAssets();
     const target = list.find((m) => m.id === id);
+    if (target && isSanityConfigured()) {
+      const result = await sanityMutate([{ delete: { id } }]);
+      if (!result?.transactionId) throw new Error("Sanity could not remove this library entry.");
+    }
     const updated = list.filter((m) => m.id !== id);
 
     if (typeof window !== "undefined") {
@@ -1040,34 +1007,7 @@ class CMSDataStore {
       createOrReplace: {
         _id: "homepage",
         _type: "homepage",
-        heroHeadline: homepage.heroHeadline || "",
-        heroSubheadline: homepage.heroSubheadline || "",
-        heroVideoUrl: homepage.heroVideoUrl || "",
-        heroPosterUrl: homepage.heroPosterUrl || "",
-        introStatement: homepage.introStatement || "",
-        introBioParagraphs: homepage.introBioParagraphs || [],
-        featuredProjects: (homepage.featuredProjects || []).map((fp, idx) => ({
-          _key: `fp-${idx}-${fp.slug}`,
-          project: {
-            _type: "reference",
-            _ref: `project-${fp.slug}`,
-          },
-          displayOrder: fp.displayOrder ?? idx + 1,
-          isVisible: fp.isVisible !== false,
-          customImage: fp.customImage || "",
-          customVideoUrl: fp.customVideoUrl || "",
-          customTagline: fp.customTagline || "",
-        })),
-        servicesTitle: homepage.servicesTitle || "",
-        aboutHeading: homepage.aboutHeading || "",
-        aboutButtonText: homepage.aboutButtonText || "",
-        aboutStatement: homepage.aboutStatement || "",
-        aboutBannerUrl: homepage.aboutBannerUrl || DEFAULT_HOMEPAGE_DATA.aboutBannerUrl,
-        aboutBannerAlt: homepage.aboutBannerAlt || DEFAULT_HOMEPAGE_DATA.aboutBannerAlt,
-        contactHeadline: homepage.contactHeadline || "",
-        contactEmail: homepage.contactEmail || "",
-        contactAvailability: homepage.contactAvailability || "",
-        contactLocation: homepage.contactLocation || "",
+        ...homepageFields(homepage),
       },
     });
 

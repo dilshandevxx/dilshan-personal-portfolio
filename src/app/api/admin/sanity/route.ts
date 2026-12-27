@@ -1,52 +1,41 @@
+import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
+import { sanityConfig } from "@/sanity/client";
+import { ALL_PROJECTS_QUERY, HOMEPAGE_SECTIONS_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/queries";
+import { isAdmin, sameOrigin } from "../session";
 
-const PROJECT_ID = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "p8xc6qyp";
-const DATASET = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
-const API_VERSION = process.env.NEXT_PUBLIC_SANITY_API_VERSION || "2024-01-01";
-const TOKEN = process.env.SANITY_API_TOKEN;
+const publicQueries = new Set([ALL_PROJECTS_QUERY, HOMEPAGE_SECTIONS_QUERY, SITE_SETTINGS_QUERY]);
 
 export async function POST(req: Request) {
+  const { projectId, apiVersion, dataset, token } = sanityConfig;
+  if (!token) return NextResponse.json({ error: "Sanity is unavailable." }, { status: 503 });
+
   try {
-    const body = await req.json();
-    const { action, query, params, mutations } = body;
-
-    if (!TOKEN) {
-      return NextResponse.json(
-        { error: "SANITY_API_TOKEN is not configured on the server." },
-        { status: 500 }
-      );
+    const { action, query, mutations } = await req.json();
+    const write = action === "mutate" && Array.isArray(mutations);
+    if (!write && (action !== "query" || typeof query !== "string")) {
+      return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+    }
+    if ((write || !publicQueries.has(query)) && (!sameOrigin(req) || !(await isAdmin()))) {
+      return NextResponse.json({ error: "Sign in to manage your content." }, { status: 401 });
     }
 
-    if (action === "query" && query) {
-      const encodedQuery = encodeURIComponent(query);
-      const url = `https://${PROJECT_ID}.api.sanity.io/v${API_VERSION}/data/query/${DATASET}?query=${encodedQuery}`;
-      const res = await fetch(url, {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${TOKEN}`,
-        },
-        cache: "no-store",
-      });
-      const data = await res.json();
-      return NextResponse.json(data);
+    const api = `https://${projectId}.api.sanity.io/v${apiVersion}/data`;
+    const url = write
+      ? `${api}/mutate/${dataset}?visibility=sync`
+      : `${api}/query/${dataset}?query=${encodeURIComponent(query)}`;
+    const res = await fetch(url, {
+      method: write ? "POST" : "GET",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: write ? JSON.stringify({ mutations }) : undefined,
+      cache: "no-store",
+    });
+    const data = await res.json();
+    if (write && res.ok && data.transactionId) {
+      revalidateTag("homepage-media", { expire: 0 });
     }
-
-    if (action === "mutate" && mutations) {
-      const url = `https://${PROJECT_ID}.api.sanity.io/v${API_VERSION}/data/mutate/${DATASET}`;
-      const res = await fetch(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${TOKEN}`,
-        },
-        body: JSON.stringify({ mutations }),
-      });
-      const data = await res.json();
-      return NextResponse.json(data);
-    }
-
-    return NextResponse.json({ error: "Invalid action" }, { status: 400 });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message || "Sanity API Error" }, { status: 500 });
+    return NextResponse.json(data, { status: res.status });
+  } catch {
+    return NextResponse.json({ error: "Could not reach Sanity." }, { status: 502 });
   }
 }

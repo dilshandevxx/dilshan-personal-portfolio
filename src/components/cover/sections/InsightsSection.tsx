@@ -1,27 +1,54 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import * as motion from "framer-motion/client";
 import { portfolioProfile, siteConfig } from "@/data/content";
 import styles from "./InsightsSection.module.css";
 
-export default function InsightsSection() {
+export default function InsightsSection({ images }: { images: Record<string, string> }) {
   return (
-    <section className={styles.section} id="articles" aria-labelledby="writing-heading">
+    <section className={styles.insightsSection} id="articles" aria-labelledby="writing-heading">
       <div className={styles.container}>
-        <h2 id="writing-heading">Writing</h2>
-        <div className={styles.posts}>
-          {portfolioProfile.writing.map((slug) => {
+        <div className={styles.header}>
+          <h2 id="writing-heading" className={styles.title}>Articles.</h2>
+          <Link href="/blog" className={styles.seeAllLink}>
+            See all articles <span className={styles.arrowIcon} aria-hidden="true">→</span>
+          </Link>
+        </div>
+        <div className={styles.grid}>
+          {portfolioProfile.writing.map(({ slug, image }, index) => {
             const post = siteConfig.blogPosts.find((entry) => entry.slug === slug);
-            return post && (
-              <Link key={slug} className={styles.post} href={`/blog/${post.slug}`}>
-                <h3>{post.title}</h3>
-                <span>{post.readingTime}</span>
-                <ArrowUpRight size={19} aria-hidden="true" />
-              </Link>
+            if (!post) return null;
+
+            return (
+              <motion.article
+                key={slug}
+                className={styles.card}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.45, delay: (index % 3) * 0.06 }}
+              >
+                <Link href={`/blog/${slug}`} className={styles.cardLink}>
+                  <div className={styles.imageFrame}>
+                    <Image
+                      src={images[`article-${slug}`] || image}
+                      alt=""
+                      fill
+                      sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 380px"
+                      className={styles.cardImage}
+                    />
+                  </div>
+                  <div className={styles.cardBody}>
+                    <h3 className={styles.cardTitle}>{post.title}</h3>
+                    <div className={styles.cardMeta}>
+                      <span>{post.tags[0]}</span>
+                      <span>{post.readingTime}</span>
+                    </div>
+                  </div>
+                </Link>
+              </motion.article>
             );
           })}
-          <Link className={styles.more} href="/blog">
-            All articles <ArrowRight size={17} aria-hidden="true" />
-          </Link>
         </div>
       </div>
     </section>

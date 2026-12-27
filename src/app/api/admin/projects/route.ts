@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isAdmin, sameOrigin } from "../session";
 import fs from "fs/promises";
 import path from "path";
 import { projectsList, Project, getProjectThumbnail } from "@/data/projects";
@@ -20,6 +21,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  if (!sameOrigin(request) || !(await isAdmin())) {
+    return NextResponse.json({ error: "Sign in to edit projects." }, { status: 401 });
+  }
   try {
     const body = await request.json();
     const { action, project, slug, projects } = body;

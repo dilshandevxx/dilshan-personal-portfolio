@@ -1,13 +1,17 @@
 import HeroSkyLabs from "@/components/cover/sections/HeroSkyLabs";
+import AboutMe from "@/components/cover/sections/AboutMe";
 import AboutShowcaseBanner from "@/components/cover/sections/AboutShowcaseBanner";
 import SelectedWork from "@/components/cover/sections/SelectedWork";
 import SkillsGrid from "@/components/cover/sections/SkillsGrid";
 import JourneySection from "@/components/cover/sections/JourneySection";
 import InsightsSection from "@/components/cover/sections/InsightsSection";
+import FaqSection from "@/components/cover/sections/FaqSection";
 import ContactSection from "@/components/cover/sections/ContactSection";
+import PreFooterBanner from "@/components/cover/sections/PreFooterBanner";
 import MainFooter from "@/components/MainFooter";
 import { Metadata } from "next";
 import { portfolioProfile } from "@/data/content";
+import { getHomepageMedia } from "@/sanity/homepage";
 
 export const metadata: Metadata = {
   title: "Dilshan — AI Infrastructure & Full-Stack Systems Engineer",
@@ -25,7 +29,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Home() {
+export default async function Home() {
+  const { home, images } = await getHomepageMedia();
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -66,13 +71,16 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
-      <HeroSkyLabs />
-      <AboutShowcaseBanner />
-      <SelectedWork />
-      <SkillsGrid />
-      <JourneySection />
-      <InsightsSection />
+      <HeroSkyLabs videoUrl={home?.heroVideoUrl} desktopVideoUrl={home?.heroDesktopVideoUrl} poster={home?.heroPosterUrl} />
+      <AboutMe />
+      <AboutShowcaseBanner src={home?.aboutBannerUrl} alt={home?.aboutBannerAlt} />
+      <SelectedWork featured={home?.featuredProjects} images={images} />
+      <SkillsGrid images={images} />
+      <JourneySection src={home?.journeyImageUrl} alt={home?.journeyImageAlt} />
+      <InsightsSection images={images} />
+      <FaqSection />
       <ContactSection canSend={Boolean(process.env.RESEND_API_KEY?.trim() && process.env.CONTACT_FROM_EMAIL?.trim())} />
+      <PreFooterBanner />
       <MainFooter />
     </>
   );

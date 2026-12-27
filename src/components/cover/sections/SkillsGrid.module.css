@@ -314,14 +314,9 @@
   }
 
   .visualCardFrame {
-    /* Frame the photo above the source images' caption strips. */
     aspect-ratio: 2.35 / 1;
     max-height: 200px;
     border-radius: 12px;
-  }
-
-  .visualCardImage {
-    object-position: top;
   }
 
   .pillTag {
@@ -402,6 +397,7 @@
 }
 
 .example {
+  margin-top: 1rem;
   font-weight: 600;
   font-size: 0.94rem;
   color: #ff8bd2;
