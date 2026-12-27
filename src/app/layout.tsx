@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeContext";
 import { AudioProvider } from "@/components/AudioContext";
@@ -6,6 +7,13 @@ import { AppShell } from "@/components/AppShell";
 import { SmoothScrollProvider } from "@/components/SmoothScroll";
 import { siteConfig } from "@/data/siteConfig";
 import { Analytics } from "@vercel/analytics/next";
+
+const heroFont = localFont({
+  src: "./fonts/barlow-condensed-latin-700-normal.woff2",
+  weight: "700",
+  display: "swap",
+  variable: "--font-hero",
+});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -99,7 +107,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body suppressHydrationWarning>
+      <body className={heroFont.variable} suppressHydrationWarning>
         <ThemeProvider>
           <AudioProvider>
             <SmoothScrollProvider>
