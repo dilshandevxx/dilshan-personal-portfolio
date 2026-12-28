@@ -524,7 +524,7 @@ export const portfolioProjects: Project[] = [
     category: "AI/ML",
     additionalCategories: ["SaaS", "E-commerce"],
     imageAlt: "A red telephone cord forms a speech bubble around a parcel on a turquoise background.",
-    description: "Turn WhatsApp questions about sizes, stock and delivery into orders a shopper can confirm.",
+    description: "Answer stock questions and take orders on WhatsApp with AI.",
     longDescription: "A customer asks in Singlish whether a black T-shirt is available in medium and how much delivery to Galle will cost. A small shop might keep stock in a spreadsheet and delivery rates in a separate file. KadeFlow would bring both into the conversation, show an itemized quote and ask for confirmation before placing the order.",
     architecture: "A FastAPI webhook would route each conversation to the right store. The language model would identify the product and draft replies in Sinhala, Tamil, English or Singlish. Catalog and delivery services would supply prices and stock. PostgreSQL would record confirmations, with a Next.js inbox for staff to take over.",
     highlights: [
@@ -541,7 +541,7 @@ export const portfolioProjects: Project[] = [
     category: "SaaS",
     additionalCategories: ["Full-Stack", "Backend"],
     imageAlt: "A miniature grocery shop with a striped awning and crates of produce sits in a wire shopping basket.",
-    description: "Run the till, track stock, manage supplier orders and reconcile the cash drawer at closing time.",
+    description: "Track shop sales, stock, suppliers and cash at closing time.",
     longDescription: "A shop owner counts fewer items than the register reports. The missing units might be a damaged delivery, a return or a sale recorded twice. ShelfPilot would let the owner trace each change back to a receipt or a staff decision and see what needs reordering.",
     architecture: "A Next.js point of sale would share a NestJS API with the owner dashboard. A PostgreSQL transaction would record the receipt, payment and stock movements together. Inventory projections would support low-stock alerts, while the movement history would explain each balance.",
     highlights: [
@@ -558,7 +558,7 @@ export const portfolioProjects: Project[] = [
     category: "E-commerce",
     additionalCategories: ["Full-Stack", "SaaS"],
     imageAlt: "A small cinema with velvet curtains and a paper play symbol unfolds from an open book.",
-    description: "Teachers can register and sell video lessons. Students can preview, buy and resume lessons in their library.",
+    description: "Teachers upload video lessons. Students preview and buy them.",
     longDescription: "An independent teacher might want to sell one worked mathematics lesson without setting up a website or asking every student to buy a full course. LessonArc would let any teacher register, upload videos, publish previews and price individual lessons or course bundles. Students would keep purchases together and resume on another device.",
     architecture: "A Next.js marketplace would use a FastAPI service and PostgreSQL to manage teachers, lessons, purchases and access. Private object storage and FFmpeg workers would prepare video streams. A verified payment event would grant access, and the player would request short-lived playback links for paid lessons.",
     highlights: [
@@ -660,7 +660,7 @@ export const portfolioProjects: Project[] = [
     category: "AI/ML",
     additionalCategories: ["SaaS", "Backend"],
     imageAlt: "Loose paper ribbons pass through a glass prism and emerge as orderly colored strips against deep blue.",
-    description: "Extract invoice details, check them against purchase orders and export approved records to a spreadsheet.",
+    description: "Read invoices and flag differences against purchase orders.",
     longDescription: "A supplier can bill for twelve cartons against an order for ten and still calculate the invoice total correctly. DocuFlow AI would help accounting teams trace a mismatch to the exact row on the original page. The first release would focus on invoices and purchase orders, with receipts and bank statement imports planned next.",
     architecture: "A FastAPI service would queue PDFs and scans for text extraction or OCR. Each suggested field would keep a link to its location on the page. A rules engine would compare quantities, prices and tax totals before a reviewer approves an Excel or accounting export.",
     highlights: [
