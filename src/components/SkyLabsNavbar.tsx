@@ -127,26 +127,9 @@ export function SkyLabsNavbar({ activeTab }: SkyLabsNavbarProps) {
           </Link>
         </div>
 
-        {/* Right Column: Desktop Nav Links ("WORKS", "EXPERTISE", "ABOUT") + CTA */}
+        {/* Right Column: Desktop Nav Links ("WORKS", "EXPERTISE", "ABOUT", "BLOG") + CTA */}
         <div className={styles.navRight}>
           <nav className={styles.desktopNav} aria-label="Main Navigation">
-            <Link
-              href="/#skills"
-              className={`${styles.navLink} ${
-                activeTab === "services" || activeTab === "expertise"
-                  ? styles.navLinkActive
-                  : ""
-              }`}
-            >
-              EXPERTISE
-              {(activeTab === "services" || activeTab === "expertise") && (
-                <motion.span
-                  layoutId="navbarActiveLine"
-                  className={styles.navActiveIndicator}
-                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                />
-              )}
-            </Link>
             <Link
               href="/projects"
               className={`${styles.navLink} ${
@@ -165,6 +148,23 @@ export function SkyLabsNavbar({ activeTab }: SkyLabsNavbarProps) {
               )}
             </Link>
             <Link
+              href="/#skills"
+              className={`${styles.navLink} ${
+                activeTab === "services" || activeTab === "expertise"
+                  ? styles.navLinkActive
+                  : ""
+              }`}
+            >
+              EXPERTISE
+              {(activeTab === "services" || activeTab === "expertise") && (
+                <motion.span
+                  layoutId="navbarActiveLine"
+                  className={styles.navActiveIndicator}
+                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                />
+              )}
+            </Link>
+            <Link
               href="/about"
               className={`${styles.navLink} ${
                 activeTab === "about" || pathname === "/about"
@@ -174,6 +174,23 @@ export function SkyLabsNavbar({ activeTab }: SkyLabsNavbarProps) {
             >
               ABOUT
               {(activeTab === "about" || pathname === "/about") && (
+                <motion.span
+                  layoutId="navbarActiveLine"
+                  className={styles.navActiveIndicator}
+                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                />
+              )}
+            </Link>
+            <Link
+              href="/blog"
+              className={`${styles.navLink} ${
+                pathname === "/blog" || pathname.startsWith("/blog/")
+                  ? styles.navLinkActive
+                  : ""
+              }`}
+            >
+              BLOG
+              {(pathname === "/blog" || pathname.startsWith("/blog/")) && (
                 <motion.span
                   layoutId="navbarActiveLine"
                   className={styles.navActiveIndicator}
@@ -216,16 +233,18 @@ export function SkyLabsNavbar({ activeTab }: SkyLabsNavbarProps) {
             <div className={styles.menuContainer}>
               <nav className={styles.menuNav} aria-label="Main Navigation">
                 {[
-                  { label: "EXPERTISE", href: "/#skills", key: "expertise" },
                   { label: "WORKS", href: "/projects", key: "works" },
+                  { label: "EXPERTISE", href: "/#skills", key: "expertise" },
                   { label: "ABOUT", href: "/about", key: "about" },
+                  { label: "BLOG", href: "/blog", key: "blog" },
                 ].map((item, idx) => {
                   const isActive =
                     ((item.key === "expertise" || item.key === "services") &&
                       (activeTab === "expertise" || activeTab === "services")) ||
                     ((item.key === "works" || item.key === "projects") &&
                       (activeTab === "works" || activeTab === "projects" || pathname.startsWith("/projects"))) ||
-                    (item.key === "about" && (activeTab === "about" || pathname === "/about"));
+                    (item.key === "about" && (activeTab === "about" || pathname === "/about")) ||
+                    (item.key === "blog" && (pathname === "/blog" || pathname.startsWith("/blog/")));
 
                   return (
                     <motion.div

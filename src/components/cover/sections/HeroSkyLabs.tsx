@@ -193,9 +193,23 @@ export default function HeroSkyLabs({ videoUrl, desktopVideoUrl, poster }: HeroM
             </Link>
           </div>
 
-          {/* Right Navigation: Desktop Nav Links ("WORKS", "EXPERTISE", "ABOUT") + CTA */}
+          {/* Right Navigation: Desktop Nav Links ("WORKS", "EXPERTISE", "ABOUT", "BLOG") + CTA */}
           <div className={styles.navRight}>
             <nav className={styles.desktopNav} aria-label="Main Navigation">
+              <Link
+                href="/projects"
+                className={`${styles.navLink} ${activeSection === "projects" ? styles.navLinkActive : ""
+                  }`}
+              >
+                WORKS
+                {activeSection === "projects" && (
+                  <motion.span
+                    layoutId="heroNavActiveLine"
+                    className={styles.navActiveIndicator}
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                  />
+                )}
+              </Link>
               <a
                 href="#skills"
                 onClick={(e) => handleSlowScroll(e, "skills")}
@@ -212,12 +226,12 @@ export default function HeroSkyLabs({ videoUrl, desktopVideoUrl, poster }: HeroM
                 )}
               </a>
               <Link
-                href="/projects"
-                className={`${styles.navLink} ${activeSection === "projects" ? styles.navLinkActive : ""
+                href="/about"
+                className={`${styles.navLink} ${activeSection === "about" ? styles.navLinkActive : ""
                   }`}
               >
-                WORKS
-                {activeSection === "projects" && (
+                ABOUT
+                {activeSection === "about" && (
                   <motion.span
                     layoutId="heroNavActiveLine"
                     className={styles.navActiveIndicator}
@@ -226,12 +240,12 @@ export default function HeroSkyLabs({ videoUrl, desktopVideoUrl, poster }: HeroM
                 )}
               </Link>
               <Link
-                href="/about"
-                className={`${styles.navLink} ${activeSection === "about" ? styles.navLinkActive : ""
+                href="/blog"
+                className={`${styles.navLink} ${activeSection === "articles" ? styles.navLinkActive : ""
                   }`}
               >
-                ABOUT
-                {activeSection === "about" && (
+                BLOG
+                {activeSection === "articles" && (
                   <motion.span
                     layoutId="heroNavActiveLine"
                     className={styles.navActiveIndicator}
@@ -282,9 +296,10 @@ export default function HeroSkyLabs({ videoUrl, desktopVideoUrl, poster }: HeroM
               <div className={styles.menuContainer}>
                 <nav className={styles.menuNav} aria-label="Overlay Navigation">
                   {[
-                    { label: "EXPERTISE", href: "#skills", isAnchor: true },
                     { label: "WORKS", href: "/projects", isAnchor: false },
+                    { label: "EXPERTISE", href: "#skills", isAnchor: true },
                     { label: "ABOUT", href: "/about", isAnchor: false },
+                    { label: "BLOG", href: "/blog", isAnchor: false },
                   ].map((item, idx) => (
                     <motion.div
                       key={item.label}
