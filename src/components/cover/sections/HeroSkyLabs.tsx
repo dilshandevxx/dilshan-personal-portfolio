@@ -94,7 +94,7 @@ export default function HeroSkyLabs({ videoUrl, desktopVideoUrl, poster }: HeroM
       lastScrollY = currentScrollY;
 
       // Active section spy
-      const sectionIds = ["about", "projects", "skills", "journey", "articles", "faq", "contact"];
+      const sectionIds = ["about", "projects", "skills", "articles", "faq", "contact"];
       const scrollPos = window.scrollY + 240;
       for (let i = sectionIds.length - 1; i >= 0; i--) {
         const id = sectionIds[i];

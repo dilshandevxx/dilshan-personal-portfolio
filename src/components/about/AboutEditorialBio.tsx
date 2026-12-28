@@ -16,6 +16,7 @@ import {
 } from "react-icons/si";
 
 import TechMascot from "./TechMascot";
+import JourneySection from "@/components/cover/sections/JourneySection";
 import NewsletterModal from "./NewsletterModal";
 import {
   RetroFloppyIcon,
@@ -171,74 +172,14 @@ export default function AboutEditorialBio({
       {/* Subtle Horizontal Divider */}
       <hr className={styles.sectionDivider} aria-hidden="true" />
 
-      {/* -------------------------------------------------------------
-          2. A BRIEF TIMELINE BLOCK
-          ------------------------------------------------------------- */}
-      <motion.section
-        className={styles.contentBlock}
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-        aria-label="A brief timeline"
-      >
-        <h2 className={styles.sectionTitle}>A brief timeline</h2>
+      <JourneySection />
 
-        <div className={styles.timelineList}>
-          {/* Row 1: 2018-2020 */}
-          <div className={styles.timelineRow}>
-            <span className={styles.timelineYear}>2018–2020</span>
-            <p className={styles.timelineDesc}>
-              I started studying computer science, with a focus on operating systems, networks and algorithms.
-            </p>
-          </div>
-
-          {/* Row 2: 2020-2022 */}
-          <div className={styles.timelineRow}>
-            <span className={styles.timelineYear}>2020–2022</span>
-            <p className={styles.timelineDesc}>
-              I built Linux utilities and services in Go and completed my degree with first class honours.
-            </p>
-          </div>
-
-          {/* Row 3: 2022-2024 */}
-          <div className={styles.timelineRow}>
-            <span className={styles.timelineYear}>2022–2024</span>
-            <p className={styles.timelineDesc}>
-              I worked on typed APIs, container deployments with Kubernetes and pipelines for releasing software.
-            </p>
-          </div>
-
-          {/* Row 4: 2024-now */}
-          <div className={styles.timelineRow}>
-            <span className={styles.timelineYear}>2024–now</span>
-            <p className={styles.timelineDesc}>
-              I’ve been working on document search, streaming responses and ingredient matching. I share my{" "}
-              <Link href="/blog" className={styles.greenHighlightLink}>
-                technical essays
-              </Link>{" "}
-              and{" "}
-              <a
-                href="https://github.com/dilshandevxx"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.greenHighlightLink}
-              >
-                open-source code on GitHub
-              </a>
-              .
-            </p>
-          </div>
-
-          {/* Summary / Also Line */}
-          <div className={styles.alsoRow}>
-            <p className={styles.alsoText}>
-              <strong className={styles.alsoLabel}>Also:</strong> city explorer, weight-lifter,
-              mechanical keyboard tinkerer, pour-over coffee brewer, Linux enthusiast, webmaster.
-            </p>
-          </div>
-        </div>
-      </motion.section>
+      <div className={styles.alsoRow}>
+        <p className={styles.alsoText}>
+          <strong className={styles.alsoLabel}>Also:</strong> city explorer, weight-lifter,
+          mechanical keyboard tinkerer, pour-over coffee brewer, Linux enthusiast, webmaster.
+        </p>
+      </div>
 
       {/* Subtle Horizontal Divider */}
       <hr className={styles.sectionDivider} aria-hidden="true" />

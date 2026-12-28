@@ -2,38 +2,34 @@
   --rule: color-mix(in srgb, currentColor 13%, transparent);
   --muted: color-mix(in srgb, var(--color-text-heading) 68%, var(--color-background));
   --row: clamp(4rem, 5.45vw, 4.85rem);
-  background: var(--color-background);
+  scroll-margin-top: 6rem;
   color: var(--color-text-heading);
-  border-top: 1px solid color-mix(in srgb, currentColor 6%, transparent);
-  padding: clamp(3rem, 5.8vw, 5.5rem) 5%;
 }
 
 .journeyContainer {
-  max-width: 1280px;
   margin-inline: auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  row-gap: clamp(2rem, 3.5vw, 3rem);
+  row-gap: 1.75rem;
   align-items: start;
 }
 
 .introduction {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
+  flex-direction: column;
+  gap: .8rem;
 }
 
 .journeyHeadline {
   margin: 0;
-  font: 600 clamp(2.2rem, 3.8vw, 3.2rem)/1.15 var(--font-display);
+  font: 700 clamp(1.75rem, 2.75vw, 2.25rem)/1.2 var(--font-display);
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
 .introduction p {
   color: var(--muted);
-  max-width: min(42ch, 39%);
+  max-width: 68ch;
   font: 400 clamp(1rem, 1.2vw, 1.1rem)/1.55 var(--font-body);
   text-wrap: pretty;
 }
@@ -112,33 +108,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .year, .chapter summary svg {
     transition: color 180ms ease, transform 220ms ease;
-  }
-}
-
-@media (max-width: 960px) {
-  .journeyContainer {
-    gap: 1.75rem;
-  }
-
-  .introduction {
-    flex-direction: column;
-    align-items: start;
-    gap: .9rem;
-  }
-
-  .introduction p {
-    max-width: 48ch;
-  }
-
-}
-
-@media (max-width: 768px) {
-  .journeySection {
-    padding: var(--mobile-section-space) var(--mobile-gutter);
-  }
-
-  .journeyHeadline {
-    font-size: var(--mobile-heading);
   }
 }
 
