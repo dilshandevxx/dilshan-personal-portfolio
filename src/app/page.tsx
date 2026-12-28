@@ -1,6 +1,5 @@
 import HeroSkyLabs from "@/components/cover/sections/HeroSkyLabs";
 import AboutMe from "@/components/cover/sections/AboutMe";
-import AboutShowcaseBanner from "@/components/cover/sections/AboutShowcaseBanner";
 import SelectedWork from "@/components/cover/sections/SelectedWork";
 import SkillsGrid from "@/components/cover/sections/SkillsGrid";
 import JourneySection from "@/components/cover/sections/JourneySection";
@@ -73,7 +72,6 @@ export default async function Home() {
       />
       <HeroSkyLabs videoUrl={home?.heroVideoUrl} desktopVideoUrl={home?.heroDesktopVideoUrl} poster={home?.heroPosterUrl} />
       <AboutMe />
-      <AboutShowcaseBanner src={home?.aboutBannerUrl} alt={home?.aboutBannerAlt} />
       <SelectedWork featured={home?.featuredProjects} images={images} />
       <SkillsGrid images={images} />
       <JourneySection src={home?.journeyImageUrl} alt={home?.journeyImageAlt} />
