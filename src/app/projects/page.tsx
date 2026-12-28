@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ProjectsClient from "./ProjectsClient";
-import { getHomepageMedia } from "@/sanity/homepage";
+import { getHomepageMedia, getProjectCovers } from "@/sanity/homepage";
 
 export const metadata: Metadata = {
   title: "Works & Engineering Projects — Dilshan",
@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ProjectsPage() {
-  const { images } = await getHomepageMedia();
-  return <ProjectsClient images={images} />;
+  const [{ images }, covers] = await Promise.all([getHomepageMedia(), getProjectCovers()]);
+  const slots = Object.fromEntries(Object.entries(covers).map(([slug, url]) => [`cover-${slug}`, url]));
+  return <ProjectsClient images={{ ...slots, ...images }} />;
 }

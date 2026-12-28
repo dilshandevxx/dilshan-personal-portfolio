@@ -184,7 +184,7 @@ function projectPlan(plan: Pick<Project,
     status: "Planned",
     date: "Roadmap",
     tagline: plan.description,
-    image: `/images/projects/${plan.slug}.svg`,
+    image: plan.cardCover ? `/images/projects/${plan.slug}.svg` : "",
     githubUrl: plannedRepository(plan.slug),
     stars: 0,
     metricsDetail: [],
@@ -518,6 +518,19 @@ export const portfolioProjects: Project[] = [
     status: "Existing",
     imageAlt: "Caregiver and family accounts connect through a protected dashboard."
   },
+  projectPlan({
+    slug: "veyra",
+    title: "Veyra",
+    category: "E-commerce",
+    additionalCategories: ["Full-Stack", "AI/ML", "Backend"],
+    imageAlt: "Champagne headphones in a deep teal box with an orange pull ribbon.",
+    description: "Find electronics by describing what you need, then reserve the last item without overselling it.",
+    longDescription: "Two shoppers can see the same pair of headphones in stock and check out seconds apart. Veyra is a planned headless electronics store that separates product discovery from the decision to accept an order. A shopper could ask for headphones under $250 with a replaceable battery and check the matching specifications before buying.",
+    architecture: "A Next.js storefront and operations console will share a Spring Boot API. PostgreSQL will hold stock reservations, orders and an outbox for background work. A FastAPI search service will rank OpenSearch results and ground comparisons in catalog facts. Checkout will recheck availability and prices before contacting Stripe in test mode.",
+    highlights: ["Race two checkouts for the last unit and verify that exactly one reservation succeeds.", "Handle expired holds, duplicate payment events and refunds before adding multi-warehouse fulfillment.", "Compare keyword and semantic search on the same product questions and publish reproducible flash-sale tests."],
+    challenges: "A payment confirmation can arrive after a stock hold expires. The order must reserve stock again or trigger a refund without shipping twice.",
+    tags: ["Next.js", "Spring Boot", "PostgreSQL", "FastAPI", "OpenSearch", "Stripe", "Kafka", "AWS"],
+  }),
   {
     slug: "distributed-llm-inference-platform",
     cardCover: {

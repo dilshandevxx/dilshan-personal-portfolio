@@ -4,6 +4,7 @@ import { projectsList, Project } from "@/data/projects";
 import { siteConfig } from "@/data/siteConfig";
 import { PROJECTS_DATA, convertArticleToProject } from "@/data/projectsData";
 import { ProjectDetailView } from "./ProjectDetailView";
+import { getProjectCovers } from "@/sanity/homepage";
 
 // Unified project pool across both deep engineering proposals and product showcases
 function getAllAvailableProjects(): Project[] {
@@ -66,7 +67,8 @@ export default async function ProjectDetailPage({
     notFound();
   }
 
-  const project = all[index];
+  const entry = all[index];
+  const project = entry.image ? entry : { ...entry, image: (await getProjectCovers())[entry.slug] || "" };
   const previous = index > 0 ? all[index - 1] : null;
   const next = index < all.length - 1 ? all[index + 1] : null;
 

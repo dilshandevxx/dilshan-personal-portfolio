@@ -85,7 +85,7 @@ export function ProjectCard({
 
   const thumbnail = getProjectThumbnail(
     project.slug,
-    project.image,
+    project.image || project.coverImage || coverUrl,
     index,
     project.coverImage
   );
