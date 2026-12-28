@@ -12,14 +12,12 @@
   max-width: 1280px;
   margin-inline: auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr);
-  column-gap: clamp(2rem, 5vw, 5rem);
+  grid-template-columns: minmax(0, 1fr);
   row-gap: clamp(2rem, 3.5vw, 3rem);
   align-items: start;
 }
 
 .introduction {
-  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -38,17 +36,6 @@
   max-width: min(42ch, 39%);
   font: 400 clamp(1rem, 1.2vw, 1.1rem)/1.55 var(--font-body);
   text-wrap: pretty;
-}
-
-.journeyImage {
-  display: block;
-  width: 100%;
-  height: auto;
-  align-self: stretch;
-  min-height: 0;
-  max-height: calc(7 * var(--row) + 1px);
-  object-fit: cover;
-  border-radius: var(--border-radius-lg);
 }
 
 .chapters {
@@ -111,6 +98,7 @@
 
 .story {
   margin-inline: calc(var(--date-width) + var(--gap)) 1.5rem;
+  max-width: 70ch;
   padding-bottom: 1.5rem;
   color: var(--muted);
   font: 400 clamp(.96rem, 1.1vw, 1rem)/1.65 var(--font-body);
@@ -129,7 +117,6 @@
 
 @media (max-width: 960px) {
   .journeyContainer {
-    grid-template-columns: minmax(0, 1fr);
     gap: 1.75rem;
   }
 
@@ -143,10 +130,6 @@
     max-width: 48ch;
   }
 
-  .journeyImage {
-    aspect-ratio: 16 / 9;
-    max-height: 360px;
-  }
 }
 
 @media (max-width: 768px) {
@@ -162,10 +145,6 @@
 @media (max-width: 540px) {
   .journeyContainer {
     gap: 1.5rem;
-  }
-
-  .journeyImage {
-    aspect-ratio: 3 / 2;
   }
 
   .chapter summary {

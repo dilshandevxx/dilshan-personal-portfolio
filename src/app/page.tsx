@@ -74,7 +74,7 @@ export default async function Home() {
       <AboutMe />
       <SelectedWork featured={home?.featuredProjects} images={images} />
       <SkillsGrid images={images} />
-      <JourneySection src={home?.journeyImageUrl} alt={home?.journeyImageAlt} />
+      <JourneySection />
       <InsightsSection images={images} />
       <FaqSection />
       <ContactSection canSend={Boolean(process.env.RESEND_API_KEY?.trim() && process.env.CONTACT_FROM_EMAIL?.trim())} />

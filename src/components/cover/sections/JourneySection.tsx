@@ -1,9 +1,8 @@
-import Image from "next/image";
 import { Plus } from "lucide-react";
 import { engineeringJourney } from "@/data/content";
 import styles from "./JourneySection.module.css";
 
-export default function JourneySection({ src, alt }: { src?: string; alt?: string }) {
+export default function JourneySection() {
   return (
     <section id="journey" aria-labelledby="journey-heading" className={styles.journeySection}>
       <div className={styles.journeyContainer}>
@@ -13,15 +12,6 @@ export default function JourneySection({ src, alt }: { src?: string; alt?: strin
           </h2>
           <p>{engineeringJourney.intro}</p>
         </header>
-
-        <Image
-          src={src || "/images/about/engineering-journey.webp"}
-          alt={alt ?? "Afternoon sun falls on a maths notebook, a glass of tea and a laptop beside a window overlooking palm trees."}
-          width={1536}
-          height={1024}
-          sizes="(max-width: 960px) 90vw, (max-width: 1422px) 40vw, 560px"
-          className={styles.journeyImage}
-        />
 
         <ol className={styles.chapters}>
           {engineeringJourney.milestones.map(({ year, title, paragraphs }) => (
