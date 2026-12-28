@@ -9,18 +9,19 @@ export default function JourneySection({ src, alt }: { src?: string; alt?: strin
       <div className={styles.journeyContainer}>
         <header className={styles.introduction}>
           <h2 id="journey-heading" className={styles.journeyHeadline}>
-            My Engineering <em>Journey</em>
+            My Engineering Journey
           </h2>
           <p>{engineeringJourney.intro}</p>
-          <Image
-            src={src || "/images/about/engineering-journey.webp"}
-            alt={alt ?? "Afternoon sun falls on a maths notebook, a glass of tea and a laptop beside a window overlooking palm trees."}
-            width={1536}
-            height={1024}
-            sizes="(max-width: 840px) 90vw, (max-width: 1422px) 37vw, 522px"
-            className={styles.journeyImage}
-          />
         </header>
+
+        <Image
+          src={src || "/images/about/engineering-journey.webp"}
+          alt={alt ?? "Afternoon sun falls on a maths notebook, a glass of tea and a laptop beside a window overlooking palm trees."}
+          width={1536}
+          height={1024}
+          sizes="(max-width: 960px) 90vw, (max-width: 1422px) 40vw, 560px"
+          className={styles.journeyImage}
+        />
 
         <ol className={styles.chapters}>
           {engineeringJourney.milestones.map(({ year, title, paragraphs }) => (
@@ -29,7 +30,7 @@ export default function JourneySection({ src, alt }: { src?: string; alt?: strin
                 <summary>
                   <span className={styles.year}>{year}</span>
                   <span className={styles.title}>{title}</span>
-                  <Plus size={20} strokeWidth={1.5} aria-hidden="true" />
+                  <Plus size={24} strokeWidth={1.5} aria-hidden="true" />
                 </summary>
                 <div className={styles.story}>
                   {paragraphs.map((paragraph) => (
